@@ -1,0 +1,10 @@
+{
+ "script_sha256": "053fa93f997e9987f665bdf5c86b8956cc62739e5c3932f268c36352c41284ce",
+ "files": {
+  "bootstrap_strict_masked_and_clipped.csv": "2d07641ae1a111c0ae09733b4e0f889615aaf05750cc23dea337fae9cff0773c",
+  "final_audit_checks.csv": "bc45b85895e134407b896c0080ed76215f5e531cad9292be5ff560bc7425bf9c",
+  "final_audit_summary.json": "de2ec5b96428132ec888e9a9efade586043a339b84f7b9cadf777938b1dce2a3",
+  "strict_inner_ranking.csv": "e034727f30997d8a09ee3f315be7154139ed93b4e95d0d5b675ffd0bdfd7f60d",
+  "zero_true_class_rows.csv": "dcef15fd7bb8f1907910f75d2123e248259ea99dd244688b8e9e5097d43bb493"
+ }
+}

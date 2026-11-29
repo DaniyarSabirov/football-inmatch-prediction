@@ -95,3 +95,6 @@ CLAUDE.md
 CLAUDE.local.md
 .claude/
 *.claude-session*
+
+# Experiment 7: large row-level raw-JSON reconstruction (kept locally; SHA-256 in checksums_supplementary.json)
+results/random_forest_h5_experiment7_actions15_360current_v1_2026-11-26/independent_audit/raw_reconstruction_60_matches.csv

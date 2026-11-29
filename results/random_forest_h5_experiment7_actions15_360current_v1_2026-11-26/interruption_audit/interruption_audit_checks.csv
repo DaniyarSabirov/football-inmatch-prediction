@@ -1,0 +1,16 @@
+check,result,value
+"full run: exactly one experiment attempt (no restart), exit code 0",PASS,"{""run_id"": ""exp7-20261126T163217-cc5a43da"", ""started"": ""2026-11-26T16:32:17"", ""ended"": ""2026-11-26T18:45:52"", ""pid"": 60105}"
+"run log: 'nested CV complete: 175 fits computed, 0 loaded from checkpoints' (once)",PASS,"[[""175"", ""0""]]"
+run log: exactly one runner start (one data load) and no 'resumed' message,PASS,
+"run metadata: computed_fits = 175, resumed_fits = 0",PASS,"{""computed_fits"": 175, ""resumed_fits"": 0}"
+"fit log: 175 fits, no duplicated fit key, unique seeds",PASS,175
+"175 completed-fit checkpoints, nothing else in the checkpoint directory except 5 fold summaries (no temp / partial files)",PASS,"{""done"": 175, ""other"": []}"
+"every checkpoint written (metadata timestamp and file mtime) inside the run window, i.e. AFTER the launch: none pre-existed",PASS,"{""first"": ""2026-11-26T16:32:56"", ""last"": ""2026-11-26T18:37:05""}"
+"checkpoint write times strictly increasing in fit order (sequential single pass, no overwrite)",PASS,
+run log begins at the launch (no earlier entries); the session interruption predates it,PASS,2026-11-26 16:32:22
+protocol frozen before the launch (protocol_freeze.json) = protocol executed (hashes recorded by the run),PASS,"{""config"": true, ""model module"": true, ""runner"": true, ""supervisor (as executed)"": true}"
+freeze record precedes the launch,PASS,2026-11-26T16:32:08
+"benchmark attempt 1 (crashed at the final dense/sparse step) and attempt 2: identical model outputs (all fits, all convergence points; only wall-clock times differ)",PASS,34
+benchmark and smoke runs used only fold-0 INNER data and wrote no checkpoint (checkpoint dir created by the full run),PASS,
+"fresh refit of the fold-2 primary forest (C, seed 1766623564): probabilities bit-identical to the stored ones, the same exact-zero rows",PASS,"{""max_abs_diff"": 0.0, ""zero_rows"": [60325, 81304]}"
+"prediction file: 690,147 rows, unique event ids, every row exactly once; fold-2 rows equal the refit",PASS,

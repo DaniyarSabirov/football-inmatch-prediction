@@ -1,0 +1,85 @@
+check,result,value
+experiment 5 manifest: event-id hash equals this run's rows (n = 690147),PASS,690147
+experiment 5 manifest: target hash equals this run's targets,PASS,
+experiment 5 manifest: fold-of-row hash equals this run's folds,PASS,
+experiment 6A manifest: event-id hash equals this run's rows (n = 690147),PASS,690147
+experiment 6A manifest: target hash equals this run's targets,PASS,
+experiment 6A manifest: fold-of-row hash equals this run's folds,PASS,
+experiment 6A manifest: five-event history hash equals this run's history,PASS,
+experiment 6B manifest: event-id hash equals this run's rows (n = 690147),PASS,690147
+experiment 6B manifest: target hash equals this run's targets,PASS,
+experiment 6B manifest: fold-of-row hash equals this run's folds,PASS,
+experiment 6B manifest: five-event history hash equals this run's history,PASS,
+experiment 6C manifest: event-id hash equals this run's rows (n = 690147),PASS,690147
+experiment 6C manifest: target hash equals this run's targets,PASS,
+experiment 6C manifest: fold-of-row hash equals this run's folds,PASS,
+experiment 6C manifest: five-event history hash equals this run's history,PASS,
+experiment 5 predictions: event_id identical row by row,PASS,
+experiment 5 predictions: match_id identical row by row,PASS,
+experiment 5 predictions: y identical row by row,PASS,
+experiment 5 predictions: fold_id identical row by row,PASS,
+experiment 5 predictions: unique row ids,PASS,690147
+experiment 5B predictions: event_id identical row by row,PASS,
+experiment 5B predictions: match_id identical row by row,PASS,
+experiment 5B predictions: y identical row by row,PASS,
+experiment 5B predictions: fold_id identical row by row,PASS,
+experiment 5B predictions: unique row ids,PASS,690147
+experiment 6A predictions: event_id identical row by row,PASS,
+experiment 6A predictions: match_id identical row by row,PASS,
+experiment 6A predictions: y identical row by row,PASS,
+experiment 6A predictions: fold_id identical row by row,PASS,
+experiment 6A predictions: unique row ids,PASS,690147
+experiment 6B predictions: event_id identical row by row,PASS,
+experiment 6B predictions: match_id identical row by row,PASS,
+experiment 6B predictions: y identical row by row,PASS,
+experiment 6B predictions: fold_id identical row by row,PASS,
+experiment 6B predictions: unique row ids,PASS,690147
+experiment 6C predictions: event_id identical row by row,PASS,
+experiment 6C predictions: match_id identical row by row,PASS,
+experiment 6C predictions: y identical row by row,PASS,
+experiment 6C predictions: fold_id identical row by row,PASS,
+experiment 6C predictions: unique row ids,PASS,690147
+"RF design = experiment 6A's 79-column one-hot on all 690,147 rows (same column order as XGB-H5)",PASS,
+exactly 5 active binary columns per row (one per history position); no ordinal encoding,PASS,
+<START> at lag l exactly when seq_pos < l; E_t never <START>,PASS,
+"history identical to XGB-H5 / two construction paths agree; (E_t, y) = canonical baseline rows",PASS,
+"raw-JSON rebuild of 707 rows (history, one-hot names, <START>, target, causality)",PASS,"{""random"": 300, ""rare_class"": 50, ""seq_pos_0"": 50, ""after_companion"": 50, ""period_end"": 50, ""excluded_raw_between"": 40, ""seq_pos_1"": 40, ""seq_pos_2_3"": 40, ""repeated_timestamp"": 40, ""match_last_row"": 25, ""match_first_row"": 25}"
+no warning raised during training / prediction,PASS,[]
+fold of every row identical to experiments 5 / 5B / 6A / 6B / 6C,PASS,
+"690,147 rows and 304 matches",PASS,690147
+every outer fold completed,PASS,
+fit count = 5 x 4 x 8 inner + 5 x 3 outer = 175,PASS,"175 fits (175 computed, 0 loaded)"
+"every fit has a distinct (fold, stage, held fold, candidate, seed) key and a distinct seed per fold/candidate/replicate",PASS,
+every row predicted exactly once (one validation fold per row),PASS,
+"primary probabilities finite, >= 0, 15 columns, rows sum to 1 (tol 1e-9)",PASS,1.6653345369377348e-15
+"replicate 1 probabilities finite, >= 0, 15 columns, rows sum to 1 (tol 1e-9)",PASS,1.3322676295501878e-15
+"replicate 2 probabilities finite, >= 0, 15 columns, rows sum to 1 (tol 1e-9)",PASS,1.4432899320127035e-15
+all 15 outer forests: own array-based traversal reproduces predict_proba bit-identically,PASS,0.0
+all 15 outer forests: own mean-decrease-in-impurity recomputation = feature_importances_ (<1e-12),PASS,1.1102230246251565e-16
+every forest trained on a bootstrap pool equal to its full permitted training rows (m = N_train),PASS,
+fold 0 log loss reproduces from assembled predictions,PASS,0.0
+fold 1 log loss reproduces from assembled predictions,PASS,0.0
+fold 2 log loss reproduces from assembled predictions,PASS,inf
+fold 3 log loss reproduces from assembled predictions,PASS,0.0
+fold 4 log loss reproduces from assembled predictions,PASS,0.0
+no outer-validation match in any inner-train / inner-validation / outer-train set,PASS,325 data sets audited
+inner-validation matches never in the paired inner-training set,PASS,160 pairs
+"no final-test match in the data, folds or any data set used",PASS,83 final-test ids checked
+selected candidate = argmin pooled inner log loss (ties: lower index) in every fold,PASS,
+fresh refit of fold 0's primary forest reproduces all trees and probabilities bit-identically,PASS,max |dp| = 0; 32 s
+warnings during evaluation (expected only if RF-H5 has true-class zeros: log(0)),INFO,"[""RuntimeWarning: divide by zero encountered in log"", ""RuntimeWarning: invalid value encountered in scalar subtract""]"
+all 10 prior models' metrics and CIs recomputed from saved predictions equal experiment 6C's tables (1e-12),PASS,4.4769309787140443e-14
+RF-H5 primary: rows whose observed class has probability exactly 0 (canonical log loss +inf if > 0),INFO,2
+clipped sensitivity log loss of RF-H5 = sklearn.metrics.log_loss (1.9) on the same probabilities (<1e-12),PASS,0.0
+clipping changes no prior model's per-row loss (no true-class p < eps or > 1 - eps),PASS,
+robustness seeds: pooled log-loss range across 3 refit seeds (canonical),INFO,inf .. inf
+current-class decomposition vs XGB-H5: sum of contributions = pooled difference,PASS,inf
+current-class decomposition vs LSTM-H5: sum of contributions = pooled difference,PASS,inf
+current-class decomposition vs MLP-H5: sum of contributions = pooled difference,PASS,inf
+current-class decomposition vs MLR-H5: sum of contributions = pooled difference,PASS,inf
+current-class decomposition vs markov2: sum of contributions = pooled difference,PASS,inf
+permutation importance: unpermuted base log loss of the array predictor = stored fold log loss,PASS,300 s
+"saved prediction file round-trips bit-identically (raw probabilities, no clipping / renormalisation)",PASS,
+raw source digest equals the canonical manifest,PASS,79821dfe4129ead844a256f750f4ceb81ff91e5e02e272ddbd0737cacff86c70
+"historical results unchanged (baselines, experiments 5, 5B, 6A, 6B, 6C, audits: checksums, full file trees, predictions, models, dataset)",PASS,181
+run status,INFO,fits computed: 175; fits loaded from checkpoints: 0

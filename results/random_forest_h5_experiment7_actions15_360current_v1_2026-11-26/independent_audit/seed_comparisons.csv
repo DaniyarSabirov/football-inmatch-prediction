@@ -1,0 +1,4 @@
+replicate,log_loss,true_class_zero_rows,diff_vs_XGB-H5,diff_vs_LSTM-H5,diff_vs_MLP-H5,diff_vs_MLR-H5
+0,inf,2,inf,inf,inf,inf
+1,inf,1,inf,inf,inf,inf
+2,inf,1,inf,inf,inf,inf

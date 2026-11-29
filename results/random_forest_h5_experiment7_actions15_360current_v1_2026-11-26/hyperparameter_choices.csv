@@ -1,0 +1,6 @@
+fold_id,candidate,candidate_index,inner_log_loss,n_estimators,max_depth,min_samples_leaf,max_features,train_matches,train_rows,bootstrap_sample_size_per_tree,validation_matches,validation_rows
+0,D,3,1.078163157398,200,16.0,5,sqrt,244,552724,552724,60,137423
+1,C,2,1.07095673494,200,,20,sqrt,243,552322,552322,61,137825
+2,C,2,1.069789531294,200,,20,sqrt,243,551095,551095,61,139052
+3,C,2,1.070129893303,200,,20,sqrt,243,552457,552457,61,137690
+4,D,3,1.079557230351,200,16.0,5,sqrt,243,551990,551990,61,138157

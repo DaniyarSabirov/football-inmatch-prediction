@@ -1,0 +1,79 @@
+# Experiment 7: Random Forest with a five-event history (RF-H5) on the canonical task
+# actions15_360current_v1. Read by scripts/run_random_forest_h5_experiment7.py and copied into the
+# result directory. EVERYTHING below is frozen before the full run; nothing is chosen from
+# outer-validation results, and the search space is not expanded after the run.
+
+experiment_name: random_forest_h5_experiment7_v1
+task_config: configs/actions15_360current_v1.yaml        # used unchanged (loader refuses drift)
+baseline_results_dir: results/canonical_baselines_actions15_360current_v1_2026-11-19   # read only
+experiment5_config: configs/xgboost_experiment5_v1.yaml                                # read only
+experiment5_results_dir: results/xgboost_experiment5_actions15_360current_v1_2026-11-20 # read only
+experiment5_predictions: data/interim/xgboost_experiment5/oof_predictions.parquet      # read only
+experiment5b_results_dir: results/xgboost_experiment5b_h2_actions15_360current_v1_2026-11-21  # read only
+experiment5b_predictions: data/interim/xgboost_experiment5b/oof_predictions_h2.parquet        # read only
+experiment6a_config: configs/logistic_h5_experiment6a_v1.yaml                                # read only (raw-verification strata)
+experiment6a_results_dir: results/logistic_h5_experiment6a_actions15_360current_v1_2026-11-23 # read only
+experiment6a_predictions: data/interim/logistic_h5_experiment6a/oof_predictions_mlr_h5.parquet # read only
+experiment6b_results_dir: results/mlp_h5_experiment6b_actions15_360current_v1_2026-11-23      # read only
+experiment6b_predictions: data/interim/mlp_h5_experiment6b/oof_predictions_mlp_h5.parquet     # read only
+experiment6c_results_dir: results/lstm_h5_experiment6c_actions15_360current_v1_2026-11-25     # read only
+experiment6c_predictions: data/interim/lstm_h5_experiment6c/oof_predictions_lstm_h5.parquet   # read only
+audit_6a_6b_dir: results/audit_experiments6a_6b_2026-11-24                                     # read only
+audit_6c_dir: results/audit_experiment6c_2026-11-26                                            # read only
+output_dir: results/random_forest_h5_experiment7_actions15_360current_v1_2026-11-26
+artefact_dir: data/interim/random_forest_h5_experiment7          # git-ignored: predictions, forests, logs, status
+checkpoint_dir: data/interim/random_forest_h5_experiment7/checkpoints
+
+# RF-H5 input: X_t = (E_{t-4}, ..., E_t), the XGB-H5 / MLR-H5 / MLP-H5 / LSTM-H5 history
+# (event_history.py, unchanged), encoded by event_history.encode (the XGB-H5 encoder) as the
+# position-specific one-hot x_t in {0,1}^79 (lags 4..1: 16 categories incl. <START>; E_t: 15),
+# dense float32 (scikit-learn converts every input to float32). No ordinal integer encoding.
+feature_set: {name: RF-H5, n_previous: 4, n_columns: 79}
+
+random_forest:
+  implementation: sklearn.ensemble.RandomForestClassifier (scikit-learn 1.9.0)
+  n_classes: 15
+  # Shared settings (validated against random_forest_h5_experiment.REQUIRED_SHARED).
+  shared:
+    criterion: gini
+    bootstrap: true                 # per tree: m = N_train draws with replacement -> integer sample weights
+    max_samples: null               # m = N_train (full-size bootstrap)
+    class_weight: null              # no class weighting / resampling / cost-sensitive training
+    oob_score: false                # OOB is not match-grouped; never used
+    warm_start: false
+    min_samples_split: 2            # effective value max(2, 2 * min_samples_leaf) (scikit-learn rule)
+    min_weight_fraction_leaf: 0.0
+    max_leaf_nodes: null
+    min_impurity_decrease: 0.0
+    ccp_alpha: 0.0
+  # Prespecified candidate list (8 configurations; a structured subset, not a Cartesian
+  # product): depth sweep at leaf 20 (A-C), smaller leaves (D-E), more candidate features
+  # per split (F-G), and bagged trees with all features and large leaves (H).
+  candidates:
+    - {name: A, n_estimators: 200, max_depth: 8,    min_samples_leaf: 20, max_features: sqrt}
+    - {name: B, n_estimators: 200, max_depth: 16,   min_samples_leaf: 20, max_features: sqrt}
+    - {name: C, n_estimators: 200, max_depth: null, min_samples_leaf: 20, max_features: sqrt}
+    - {name: D, n_estimators: 200, max_depth: 16,   min_samples_leaf: 5,  max_features: sqrt}
+    - {name: E, n_estimators: 200, max_depth: null, min_samples_leaf: 5,  max_features: sqrt}
+    - {name: F, n_estimators: 200, max_depth: 16,   min_samples_leaf: 20, max_features: 0.5}
+    - {name: G, n_estimators: 200, max_depth: null, min_samples_leaf: 20, max_features: 0.5}
+    - {name: H, n_estimators: 200, max_depth: null, min_samples_leaf: 50, max_features: 1.0}
+
+training:
+  seed: 20261123                # base of all forest random states (6B derivation convention)
+  robustness_seeds: 2           # extra refit seeds (replicates 1..2) of the SELECTED configuration per outer fold;
+                                # replicate 0 is the primary prediction (prespecified, never the best seed)
+  n_jobs: 4                     # threads used to build the trees of one forest (fits run sequentially)
+  predict_n_jobs: 1             # probabilities always with 1 thread (fixed float64 summation order)
+  selection: pooled inner-validation log loss, canonical UNCLIPPED (+inf allowed); ties -> lower candidate index
+
+evaluation:
+  bootstrap_replicates: 1000
+  bootstrap_seed: 7             # identical to the baselines and experiments 5/5B/6A/6B/6C
+  probability_tolerance: 1.0e-9
+  permutation_repeats: 10
+  permutation_seed: 11
+  log_loss_convention: canonical unclipped natural log (evaluation_v2.log_loss_sum); a zero true-class probability gives +inf
+  # Researcher decision 2026-11-26: prespecified DESCRIPTIVE sensitivity analysis only.
+  clipped_sensitivity: {epsilon: float64 machine epsilon (2.220446049250313e-16), rule: "-log(clip(p_y, eps, 1 - eps)) as sklearn 1.9 log_loss",
+                        applied_to: all models, used_for_selection: false}

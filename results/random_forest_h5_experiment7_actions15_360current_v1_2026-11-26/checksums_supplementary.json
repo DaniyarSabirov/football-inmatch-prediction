@@ -1,0 +1,12 @@
+{
+ "note": "independent audit outputs, written after checksums.json",
+ "files": {
+  "independent_audit/audit_checks.csv": "0cbb22f6c96550a21b995452d2e1be1594b84716d2891c3481ce01ded3d4b60c",
+  "independent_audit/audit_summary.json": "860d48387c39da1f29c307971b4f5855b79b872884023bd9a1880b7ce99a459f",
+  "independent_audit/decomposition_by_current_class_recomputed.csv": "64d6c16e78701f434aedb358740fd1ee26bb0da14c2288b8d0afc73da452da84",
+  "independent_audit/metrics_recomputed.csv": "81f3f06208c0f6e48ca35bc3e889729bfe9d453ee42b068219af16f1deff03bd",
+  "independent_audit/paired_differences_recomputed.csv": "9d111fe380bd22008c926a69d6324e3b0eb42dc24f7414ae127ed1f1748d851d",
+  "independent_audit/raw_reconstruction_60_matches.csv": "f4fda51d53c4223fcf6e6e3606e6aa9a2ca1da96cece7a4fc5b6bb89330ddb0c",
+  "independent_audit/seed_comparisons.csv": "1b7a0f8f0a792fbf5d4401ea1e5e9582be0a750ee74b3d7505a4f86851052cfe"
+ }
+}
