@@ -1,0 +1,3 @@
+row,event_id,match_id,fold_id,period,seq_pos,history_e_t-4..e_t,target,fold2_outer_train_rows_same_history_and_target,fold2_outer_train_rows_same_history,fold2_outer_train_rows_with_target_class,fold2_validation_rows_same_history_and_target,all_folds_rows_same_history_and_target,trees_whose_leaf_has_target_fraction_0,n_trees,own_leaf_average_equals_stored_row
+372093,f00fcca2-902f-4b1e-af2f-927bb66bc887,3869220,2,4,0,"['START', 'START', 'START', 'START', 'Pass']",Shot,0,456,5798,1,1,200,200,True
+456920,cf91ce98-84f9-4a67-9aec-6c57888d6953,3893825,2,1,935,"['Duel', 'Clearance', 'Pass', 'Pass', 'Pass']",Dribble,0,32,6527,1,1,200,200,True

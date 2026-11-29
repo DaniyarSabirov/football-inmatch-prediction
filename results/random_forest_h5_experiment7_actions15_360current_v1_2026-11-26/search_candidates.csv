@@ -1,0 +1,9 @@
+index,name,n_estimators,max_depth,min_samples_leaf,max_features,m_try
+0,A,200,8.0,20,sqrt,8
+1,B,200,16.0,20,sqrt,8
+2,C,200,,20,sqrt,8
+3,D,200,16.0,5,sqrt,8
+4,E,200,,5,sqrt,8
+5,F,200,16.0,20,0.5,39
+6,G,200,,20,0.5,39
+7,H,200,,50,1.0,79

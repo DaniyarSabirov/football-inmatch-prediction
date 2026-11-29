@@ -1,0 +1,9 @@
+{
+ "note": "descriptive supplementary analysis (clipped sensitivity); written after checksums.json / checksums_supplementary.json",
+ "script_sha256": "0a40f310fdbe35d130aecd9ed80bf4c6d8cbc75c08ca8a5864492e6f29f73b43",
+ "files": {
+  "decomposition_by_current_class_clipped_sensitivity.csv": "af882d70186261754447202eba652ed3840ce9158f80b465a60e1901a3f6a17a",
+  "permutation_importance_rf_h5_clipped_sensitivity.csv": "017f74282278ad47c67203b551830197bef42b15cfd9de1dc159651bed802a20",
+  "true_class_zero_rows.csv": "576537dac302656e42c57e86660bac6a966face450873e1a111cdab759f96f2e"
+ }
+}
