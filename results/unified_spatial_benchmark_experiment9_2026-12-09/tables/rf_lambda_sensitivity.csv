@@ -1,0 +1,3 @@
+configuration,status,strict_nll_oob_lambda,strict_nll_inner_cv_lambda,lambda_oob_by_fold,lambda_inner_cv_by_fold,delta_spatial_H5_inner_cv_lambda
+H5,completed,1.0682272268316009,1.0682264166688524,"[1e-05, 1e-05, 1e-05, 1e-06, 1e-05]","[1e-05, 1e-06, 1e-06, 1e-06, 1e-05]",0.09309632503872922
+H5+S-GEO,completed,0.975234370252746,0.9751300916301232,"[0.001, 0.001, 0.001, 0.0001, 0.0001]","[0.0001, 0.0001, 0.0001, 0.0001, 1e-05]",0.09309632503872922

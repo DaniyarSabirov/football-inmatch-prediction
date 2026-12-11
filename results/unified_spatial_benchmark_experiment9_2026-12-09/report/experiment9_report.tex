@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,caption,float,longtable,pdflscape,array}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern}
+\captionsetup{font=small}
+\emergencystretch=3em
+\setlength{\LTcapwidth}{\textwidth}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+\graphicspath{{../figures/}}
+\input{generated/numbers.tex}
+\title{Experiment 9: A unified spatial benchmark --- does current-snapshot information help\\every model family predict the next event?}
+\author{Football in-match prediction project --- development-set report}
+\date{\input{sections/date.tex}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract.tex}
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%=====================================================================================================
+\section{Research objective and relationship to previous experiments}
+Experiments 5--7 and the unified benchmark compared model families on the canonical task
+\texttt{actions15\_360current\_v1} using event history only. Experiment 8 added a 50-dimensional, strictly
+causal description $\phi(s_t)$ of the current 360 snapshot and showed, for XGBoost (XGB) and multinomial
+logistic regression (MLR), that space reduces the strict log loss at every history window. Experiment 9 asks
+whether this conclusion holds for \emph{every} model family. Each family is given every feature
+configuration it can represent mathematically, under one matched protocol, on the same rows and folds.
+Experiment 9 re-uses experiment 8's feature table and its XGB/MLR protocol unchanged; 28 experiment-8 cells and
+7 unified-benchmark cells are re-used after exact verification (Section~\ref{sec:reuse}). It re-analyses the
+same 304 development matches, so its comparisons are \emph{exploratory} with respect to experiment 8 and do not
+independently confirm it. The 83 final-test matches were not loaded.
+
+\section{Canonical dataset and problem formulation}
+\paragraph{Rows.} 690{,}147 canonical rows from 304 Tier-B development matches: every event $e_t$ whose 360
+snapshot $s_t$ is usable (Protocol B), StatsBomb \texttt{index} order, period 5 excluded, no cross-period or
+cross-match targets, Ball Receipt* excluded. The target $y_t=e_{t+1}\in\{1,\dots,15\}$ (\texttt{actions15}).
+\paragraph{Splits.} Experiment 2's five match-grouped outer folds; every selection (hyper-parameters,
+temperatures, $\lambda$, early stopping) uses outer-training matches only.
+\paragraph{Objective.} For model variant $m$ and feature configuration $c$,
+\[
+L_m(c)=-\frac{1}{N}\sum_{i=1}^{N}\log \hat p^{(-k(i))}_{m,c}\bigl(y_i\mid x_i\bigr),\qquad N=690{,}147,
+\]
+where $k(i)$ is the outer fold of row $i$'s match and $\hat p^{(-k)}$ the model fitted without fold $k$
+(strict: $\log 0=-\infty$ is reported, never hidden). The spatial effect and its relative size are
+\[
+\Delta_{m,w}=L_m(H_w)-L_m(H_w+\text{S-GEO}),\qquad R_{m,w}=100\,\Delta_{m,w}/L_m(H_w)\ (\%),
+\]
+with $H_w=(e_{t-w+1},\dots,e_t)$ (START padding) and $w\in\{1,2,5\}$.
+
+\section{Model families, variants and feature sets}
+A \emph{family} is a model class (e.g.\ random forest); a \emph{variant} is one fully specified estimator of
+it (e.g.\ RF-orig vs RF-mix); a \emph{feature configuration} is the information given to it. These three
+axes are kept separate in every table. Table~\ref{tab:families} lists the families and
+Table~\ref{tab:variants} the variants.
+\paragraph{Spatial features (experiment 8, unchanged).} S-GEO $=$ S-ACTOR (9: position, distance and angle to
+goal, zone) $+$ S-LOCAL (10: counts and distances of visible players within 5/10/15\,m) $+$ S-DIRECTIONAL (7:
+players ahead/behind, goal-corridor occupancy) $+$ S-SHAPE (14: visible team hulls, centroids, lines);
+S-VIS (10: camera coverage, local visible fractions, two missingness indicators).
+\paragraph{Configurations.} 31 continuous configurations: 3 history-only ($H_1,H_2,H_5$), 7 spatial-only (each
+group, S-GEO, S-GEO+S-VIS), 15 history$\times$single group, 6 history$\times$complete set
+(Table~\ref{tab:configs}); plus 12 discrete S-DISC configurations for the count models (below) and the
+unconditional \texttt{none}.
+\paragraph{Compatibility.} A cell is applicable only if the variant can represent the configuration
+(Tables~\ref{tab:coverage} and \ref{tab:coverage_disc}); e.g.\ a Markov chain has no representation of 40
+continuous columns, an LSTM needs $w\geq1$ (its spatial-only cells use the FusionHead), FREQ has no inputs.
+
+\section{Model-specific mathematical adaptations}
+\subsection{Neural fusion (MLP, LSTM, FusionHead)}
+$\phi(s_t)$: the experiment-8 preprocessing fitted on the fit partition (mean imputation, missingness
+indicators for partially missing columns, standardisation, one-hot categorical columns). The MLP sees
+$x_t=[\mathrm{onehot}(H_w);\phi(s_t)]$ (6B candidate F: 128--64 ReLU, dropout 0.1). The LSTM reads the window
+event by event (2$\times$64 units, zero state per window) and fuses its final state with the snapshot of the
+\emph{current} event only: $u_t=[h_t;\phi(s_t)]\to$ 64 ReLU $\to$ 15 logits (late fusion; the snapshot is not
+repeated at earlier steps because earlier events' snapshots are not part of the task). Training: AdamW,
+batch 512, early stopping (patience 5) on the 6B/6C stopping matches (10\,\% of the outer-training matches),
+deterministic seeds. Figure~\ref{fig:arch}.
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{fig12_architectures.pdf}
+\caption{Fusion architectures.}\label{fig:arch}\end{figure}
+
+\subsection{Markov spatial-state representation (SMARKOV)}
+Count models need a finite state. S-DISC maps $s_t$ to a level $q_t$ with fixed, registered cut points:
+ZONE ($3\times3$ grid, 9 levels), PRESS (opponents within 5\,m $\in\{0,1,\geq2,\text{missing}\}$, 4 levels),
+ZP $=$ ZONE$\times$PRESS (36 levels). The spatial Markov chain estimates
+\[
+\hat p(y\mid H_w,q)=\frac{n(H^{(j)},q,y)+\alpha}{n(H^{(j)},q)+15\alpha}
+\]
+for the longest history suffix $H^{(j)}$ ($j=w,\dots,1$) whose $(H^{(j)},q)$ context occurs at least 20 times in
+the training rows, and otherwise backs off to the original history-only Markov chain; $\alpha$ by nested inner
+CV. With a single level ($q\equiv0$) it equals the original chain (unit test). Figure~\ref{fig:pitch}.
+\begin{figure}[H]\centering\includegraphics[width=0.75\textwidth]{fig13_pitch_sdisc.pdf}
+\caption{S-DISC zones and pressure levels on 4{,}000 random rows.}\label{fig:pitch}\end{figure}
+
+\subsection{Hybrid naive Bayes (HNB)}
+\[
+\log \hat p(y\mid H_w,s_t)=\log\pi_y+\sum_{j=1}^{w}\log P(e_{t-w+j}\mid y)+\sum_{f}\log P(s_{t,f}\mid y)-\log Z,
+\]
+with Lidstone-smoothed categorical likelihoods for history positions, zones, capped counts and binaries, and
+either 10-bin equal-frequency histograms (HNB-hist) or Gaussians (HNB-gauss) for continuous columns; missing
+values have their own level (hist) or a Bernoulli indicator (gauss). The prior is counted once (HNB with no
+spatial column equals the original categorical NB; unit test against scikit-learn). Because the 40 S-GEO
+columns are strongly correlated, the sum over-counts evidence; the registered amendment variants HNB-hist-T /
+HNB-gauss-T use $\mathrm{softmax}(z/T)$ with $T$ fitted on inner out-of-fold joint log-likelihoods.
+
+\subsection{Random-forest probability smoothing}
+A forest's leaf frequencies can be exactly zero, so the strict log loss of RF-orig can be $+\infty$. RF-mix uses
+$\tilde p=(1-\lambda)\hat p_{\mathrm{RF}}+\lambda\pi$, $\pi$ the Laplace class prior of the outer-training rows,
+$\lambda$ chosen on the out-of-bag strict log loss of the outer-training rows (sensitivity: inner CV).
+
+\subsection{Hidden Markov model (exploratory)}
+An 8-state categorical HMM is fitted by Baum--Welch on all canonical events of the training matches; the
+spatial version emits $(e_t,\text{zone}_t)$ with a factorised emission, the zone used only at time $t$. Prediction
+filters the last $w$ observations from the stationary distribution (or the start distribution at the
+sequence start): $\hat p(e_{t+1})=\alpha_t^{\top}AB^{E}$.
+
+\section{Training and cross-validation protocol}
+Every configuration of a family receives the same tuning opportunity (fixed registered candidate, same grids,
+same stopping matches, seeds derived identically), so the protocol cannot favour the spatial cells. History-only
+baselines are re-run under this protocol; historical numbers are mapped in Table~\ref{tab:historical}. One
+family per process; at most two heavy workers on the 8\,GB machine; every fold is checkpointed atomically with a
+SHA-256 of its probabilities. Selected hyper-parameters: Table~\ref{tab:hyper}; convergence:
+Table~\ref{tab:convergence}; time: Table~\ref{tab:time}.
+
+%=====================================================================================================
+\section{Results}
+\input{sections/findings.tex}
+
+\subsection{Complete benchmark tables}
+\input{generated/t_strict_nll_a.tex}
+\input{generated/t_strict_nll_b.tex}
+\input{generated/t_clipped_nll_a.tex}
+\input{generated/t_clipped_nll_b.tex}
+\input{generated/t_brier_a.tex}
+\input{generated/t_brier_b.tex}
+\input{generated/t_accuracy_a.tex}
+\input{generated/t_accuracy_b.tex}
+\input{generated/t_macro_f1_a.tex}
+\input{generated/t_macro_f1_b.tex}
+\input{generated/t_weighted_f1_a.tex}
+\input{generated/t_weighted_f1_b.tex}
+\input{generated/t_shot_ap_a.tex}
+\input{generated/t_shot_ap_b.tex}
+\input{generated/t15_spatial_only.tex}
+\input{generated/t16_groups.tex}
+\input{generated/t13_per_class.tex}
+\input{generated/t18_calibration.tex}
+
+\section{Statistical uncertainty}
+\input{generated/t19_per_fold.tex}
+\input{generated/t20_per_match.tex}
+\input{generated/t21_tests.tex}
+
+\section{Robustness checks}
+\input{sections/robustness.tex}
+
+\section{Independent audits and programming verification}\label{sec:audits}
+\input{sections/audits.tex}
+
+\section{Reproducibility}\label{sec:reuse}
+\input{sections/reproducibility.tex}
+\input{generated/t26_reuse.tex}
+\input{generated/t27_historical.tex}
+\input{generated/t22_hyper.tex}
+\input{generated/t23_convergence.tex}
+\input{generated/t24_rf_zero.tex}
+\input{generated/t25_time.tex}
+
+\section{Limitations}
+\input{sections/limitations.tex}
+
+\section{Conclusions and future temporal extensions}
+\input{sections/conclusions.tex}
+
+\appendix
+\section{Inventories, registry and coverage}
+\input{generated/t01_families.tex}
+\input{generated/t02_variants.tex}
+\input{generated/t03_configurations.tex}
+\input{generated/t05_coverage.tex}
+\input{generated/t05b_coverage_discrete.tex}
+
+\end{document}

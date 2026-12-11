@@ -1,0 +1,45 @@
+name,window,spatial_groups,discrete,temporal,category,kind,n_spatial_columns
+none,0,,,,no input,baseline,0
+H1,1,,,,history only,primary,0
+H2,2,,,,history only,primary,0
+H5,5,,,,history only,primary,0
+S-ACTOR,0,S-ACTOR,,,spatial only,primary,9
+S-LOCAL,0,S-LOCAL,,,spatial only,primary,10
+S-DIRECTIONAL,0,S-DIRECTIONAL,,,spatial only,primary,7
+S-SHAPE,0,S-SHAPE,,,spatial only,primary,14
+S-VIS,0,S-VIS,,,spatial only,primary,10
+S-GEO,0,S-GEO,,,spatial only,primary,40
+S-GEO+S-VIS,0,S-GEO+S-VIS,,,spatial only,primary,50
+H1+S-ACTOR,1,S-ACTOR,,,history + single group,primary,9
+H1+S-LOCAL,1,S-LOCAL,,,history + single group,primary,10
+H1+S-DIRECTIONAL,1,S-DIRECTIONAL,,,history + single group,primary,7
+H1+S-SHAPE,1,S-SHAPE,,,history + single group,primary,14
+H1+S-VIS,1,S-VIS,,,history + single group,primary,10
+H2+S-ACTOR,2,S-ACTOR,,,history + single group,primary,9
+H2+S-LOCAL,2,S-LOCAL,,,history + single group,primary,10
+H2+S-DIRECTIONAL,2,S-DIRECTIONAL,,,history + single group,primary,7
+H2+S-SHAPE,2,S-SHAPE,,,history + single group,primary,14
+H2+S-VIS,2,S-VIS,,,history + single group,primary,10
+H5+S-ACTOR,5,S-ACTOR,,,history + single group,primary,9
+H5+S-LOCAL,5,S-LOCAL,,,history + single group,primary,10
+H5+S-DIRECTIONAL,5,S-DIRECTIONAL,,,history + single group,primary,7
+H5+S-SHAPE,5,S-SHAPE,,,history + single group,primary,14
+H5+S-VIS,5,S-VIS,,,history + single group,primary,10
+H1+S-GEO,1,S-GEO,,,history + complete spatial,primary,40
+H1+S-GEO+S-VIS,1,S-GEO+S-VIS,,,history + complete spatial,primary,50
+H2+S-GEO,2,S-GEO,,,history + complete spatial,primary,40
+H2+S-GEO+S-VIS,2,S-GEO+S-VIS,,,history + complete spatial,primary,50
+H5+S-GEO,5,S-GEO,,,history + complete spatial,primary,40
+H5+S-GEO+S-VIS,5,S-GEO+S-VIS,,,history + complete spatial,primary,50
+S-DISC-ZONE,0,,S-DISC-ZONE,,discrete spatial only,discrete,0
+H1+S-DISC-ZONE,1,,S-DISC-ZONE,,history + discrete spatial,discrete,0
+H2+S-DISC-ZONE,2,,S-DISC-ZONE,,history + discrete spatial,discrete,0
+H5+S-DISC-ZONE,5,,S-DISC-ZONE,,history + discrete spatial,discrete,0
+S-DISC-PRESS,0,,S-DISC-PRESS,,discrete spatial only,discrete,0
+H1+S-DISC-PRESS,1,,S-DISC-PRESS,,history + discrete spatial,discrete,0
+H2+S-DISC-PRESS,2,,S-DISC-PRESS,,history + discrete spatial,discrete,0
+H5+S-DISC-PRESS,5,,S-DISC-PRESS,,history + discrete spatial,discrete,0
+S-DISC-ZP,0,,S-DISC-ZP,,discrete spatial only,discrete,0
+H1+S-DISC-ZP,1,,S-DISC-ZP,,history + discrete spatial,discrete,0
+H2+S-DISC-ZP,2,,S-DISC-ZP,,history + discrete spatial,discrete,0
+H5+S-DISC-ZP,5,,S-DISC-ZP,,history + discrete spatial,discrete,0

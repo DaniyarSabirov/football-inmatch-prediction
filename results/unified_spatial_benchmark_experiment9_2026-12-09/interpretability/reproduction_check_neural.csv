@@ -1,0 +1,11 @@
+variant,fold,max_abs_dp
+MLP,0,0.0
+MLP,1,0.0
+MLP,2,0.0
+MLP,3,0.0
+MLP,4,0.0
+LSTM,0,0.0
+LSTM,1,0.0
+LSTM,2,0.0
+LSTM,3,0.0
+LSTM,4,0.0

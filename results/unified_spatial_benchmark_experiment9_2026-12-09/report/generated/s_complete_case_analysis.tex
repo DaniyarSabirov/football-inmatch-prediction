@@ -1,0 +1,51 @@
+{\tiny\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{lllllll}
+\caption{Complete-case re-analysis of $\Delta_{m,w}$.}\label{tab:cc}\\
+\toprule
+variant & window & subset & n rows & strict nll H w & strict nll H w+S-GEO & delta spatial \\
+\midrule
+\endfirsthead
+\toprule
+variant & window & subset & n rows & strict nll H w & strict nll H w+S-GEO & delta spatial \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+XGB & 1 & complete case (no missing S-GEO value) & 620357 & 1.1186 & 0.9817 & 0.1369 \\
+XGB & 1 & rows with $\geq$ 1 missing S-GEO value & 69790 & 1.5146 & 1.1822 & 0.3324 \\
+XGB & 2 & complete case (no missing S-GEO value) & 620357 & 1.0326 & 0.9261 & 0.1066 \\
+XGB & 2 & rows with $\geq$ 1 missing S-GEO value & 69790 & 1.3796 & 1.1023 & 0.2772 \\
+XGB & 5 & complete case (no missing S-GEO value) & 620357 & 1.0179 & 0.9211 & 0.0969 \\
+XGB & 5 & rows with $\geq$ 1 missing S-GEO value & 69790 & 1.3577 & 1.0952 & 0.2625 \\
+MLR & 1 & complete case (no missing S-GEO value) & 620357 & 1.1185 & 1.0348 & 0.0837 \\
+MLR & 1 & rows with $\geq$ 1 missing S-GEO value & 69790 & 1.5143 & 1.3033 & 0.2109 \\
+MLR & 2 & complete case (no missing S-GEO value) & 620357 & 1.0766 & 1.0055 & 0.0711 \\
+MLR & 2 & rows with $\geq$ 1 missing S-GEO value & 69790 & 1.4334 & 1.2566 & 0.1768 \\
+MLR & 5 & complete case (no missing S-GEO value) & 620357 & 1.0672 & 1.0016 & 0.0655 \\
+MLR & 5 & rows with $\geq$ 1 missing S-GEO value & 69790 & 1.4211 & 1.2524 & 0.1687 \\
+MLP & 1 & complete case (no missing S-GEO value) & 620357 & 1.1192 & 0.9797 & 0.1395 \\
+MLP & 1 & rows with $\geq$ 1 missing S-GEO value & 69790 & 1.5167 & 1.1843 & 0.3324 \\
+MLP & 2 & complete case (no missing S-GEO value) & 620357 & 1.0332 & 0.9251 & 0.1081 \\
+MLP & 2 & rows with $\geq$ 1 missing S-GEO value & 69790 & 1.3862 & 1.1059 & 0.2803 \\
+MLP & 5 & complete case (no missing S-GEO value) & 620357 & 1.0175 & 0.9200 & 0.0975 \\
+MLP & 5 & rows with $\geq$ 1 missing S-GEO value & 69790 & 1.3605 & 1.1010 & 0.2595 \\
+LSTM & 1 & complete case (no missing S-GEO value) & 620357 & 1.1192 & 0.9882 & 0.1310 \\
+LSTM & 1 & rows with $\geq$ 1 missing S-GEO value & 69790 & 1.5195 & 1.1998 & 0.3197 \\
+LSTM & 2 & complete case (no missing S-GEO value) & 620357 & 1.0334 & 0.9305 & 0.1030 \\
+LSTM & 2 & rows with $\geq$ 1 missing S-GEO value & 69790 & 1.3828 & 1.1161 & 0.2667 \\
+LSTM & 5 & complete case (no missing S-GEO value) & 620357 & 1.0170 & 0.9249 & 0.0921 \\
+LSTM & 5 & rows with $\geq$ 1 missing S-GEO value & 69790 & 1.3574 & 1.1098 & 0.2475 \\
+RF-mix & 1 & complete case (no missing S-GEO value) & 620357 & 1.1186 & 0.9919 & 0.1266 \\
+RF-mix & 1 & rows with $\geq$ 1 missing S-GEO value & 69790 & 1.5144 & 1.1992 & 0.3152 \\
+RF-mix & 2 & complete case (no missing S-GEO value) & 620357 & 1.0492 & 0.9427 & 0.1065 \\
+RF-mix & 2 & rows with $\geq$ 1 missing S-GEO value & 69790 & 1.3981 & 1.1311 & 0.2671 \\
+RF-mix & 5 & complete case (no missing S-GEO value) & 620357 & 1.0336 & 0.9550 & 0.0785 \\
+RF-mix & 5 & rows with $\geq$ 1 missing S-GEO value & 69790 & 1.3763 & 1.1547 & 0.2216 \\
+HNB-hist-T & 1 & complete case (no missing S-GEO value) & 620357 & 1.1185 & 1.8146 & -0.6961 \\
+HNB-hist-T & 1 & rows with $\geq$ 1 missing S-GEO value & 69790 & 1.5142 & 2.7471 & -1.2328 \\
+HNB-hist-T & 2 & complete case (no missing S-GEO value) & 620357 & 1.1405 & 1.7894 & -0.6489 \\
+HNB-hist-T & 2 & rows with $\geq$ 1 missing S-GEO value & 69790 & 1.5392 & 2.7276 & -1.1884 \\
+HNB-hist-T & 5 & complete case (no missing S-GEO value) & 620357 & 1.2037 & 1.7846 & -0.5809 \\
+HNB-hist-T & 5 & rows with $\geq$ 1 missing S-GEO value & 69790 & 1.6201 & 2.7187 & -1.0986 \\
+\end{longtable}
+}

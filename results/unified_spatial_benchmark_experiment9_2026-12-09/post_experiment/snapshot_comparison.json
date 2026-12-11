@@ -1,0 +1,37 @@
+{
+ "pre": "results/unified_spatial_benchmark_experiment9_2026-12-09/pre_experiment/repository_state_pre.json",
+ "post": "results/unified_spatial_benchmark_experiment9_2026-12-09/post_experiment/repository_state_post.json",
+ "git_head_pre": "ec6785ba5ad5c7f99cd695263aa4806332987da3",
+ "git_head_post": "ec6785ba5ad5c7f99cd695263aa4806332987da3",
+ "differences": [
+  {
+   "kind": "added",
+   "path": "config_files/configs/unified_spatial_benchmark_experiment9_v1.yaml",
+   "explanation": "experiment-9 registered configuration (created at registration, after the pre snapshot)"
+  },
+  {
+   "kind": "changed",
+   "path": "created",
+   "explanation": "snapshot timestamp"
+  },
+  {
+   "kind": "changed",
+   "path": "git/status_porcelain",
+   "explanation": "only new untracked experiment-9 paths added: ?? configs/unified_spatial_benchmark_experiment9_v1.yaml, ?? src/unified_spatial_experiment9/, ?? tests/test_unified_spatial_experiment9.py"
+  }
+ ],
+ "unchanged": [
+  "historical_result_dirs",
+  "development_raw_files",
+  "data_raw_metadata",
+  "data_files",
+  "experiment8_extra_dirs",
+  "experiment8_extra_files",
+  "experiment9_protected_dirs",
+  "experiment9_protected_files",
+  "tracked files (git diff empty)"
+ ],
+ "final_test_files_opened": false,
+ "pass": true,
+ "git_status_entries_removed": []
+}

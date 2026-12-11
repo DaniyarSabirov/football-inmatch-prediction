@@ -1,0 +1,69 @@
+\paragraph{Leakage audit.}
+Five parts, all passed (\texttt{audit/leakage\_audit\_*.json}):
+\begin{enumerate}
+\item \emph{History.} All 690{,}147 rows were rebuilt from the canonical event table:
+  \begin{itemize}
+  \item every window ends at the current event and its lags agree;
+  \item the target is the next canonical event and never lies inside the window;
+  \item no context crosses a period;
+  \item ordering follows the StatsBomb \texttt{index};
+  \item period~5 is absent;
+  \item no row belongs to a final-test match.
+  \end{itemize}
+\item \emph{Features.} For 8 matches and 48 cut points, the spatial features were recomputed from event and
+  snapshot data truncated at the cut point, and again after the future was mutated. All 7{,}729{,}700 values
+  were identical, and the zone assignment agreed on all 18{,}219 rows.
+\item \emph{Population.} All 1{,}825 fold checkpoints of all five arms were checked: training row counts,
+  validation rows equal to the outer fold, validation matches disjoint from training, early-stopping
+  matches drawn from the training matches only, and no final-test match.
+\item \emph{Neural.} The MLP and LSTM fold models were reloaded and reproduce their stored predictions
+  exactly. Randomly mutating the inputs of every other row, which includes all later events, leaves the
+  predictions of 2{,}000 probe rows unchanged (maximum difference~0). The models therefore have no
+  cross-row or future dependence.
+\item \emph{XGBoost.} The same reproduction and future-mutation checks were run on two configurations,
+  with maximum difference~0.
+\end{enumerate}
+
+\paragraph{Audit 1: independent reference implementations (99/99 passed).}
+Each check rebuilds a quantity from raw arrays with separate, deliberately simple code; no production
+function is used to produce the reference value. The checks:
+\begin{itemize}
+\item class order;
+\item history windows, rebuilt by explicit per-period loops (exact);
+\item discrete spatial states (exact);
+\item feature-group membership;
+\item preprocessing (deviation~0; tolerance $10^{-12}$);
+\item MLP and LSTM forward passes in float64 NumPy (maximum deviation $4.8\times10^{-7}$ in probability, from float32 rounding;
+  tolerance $2\times10^{-5}$);
+\item RF-mix mixing (30 folds; deviation~0) and HNB temperature scaling (36 folds;
+  $\le1.6\times10^{-15}$);
+\item HMM forward filtering ($6\times10^{-16}$);
+\item \emph{check~K}: a refit of HNB-hist and HNB-gauss from the model definition on five
+  (configuration, fold) pairs ($\le1.4\times10^{-14}$).
+\end{itemize}
+Check~K was added after the full evaluation, because the HNB result (F5) needed an independent
+confirmation of the base likelihood, not only of the temperature.
+
+\paragraph{Audit 2: independent metric reconstruction (passed).}
+A separate script that imports nothing from the production code re-assembled all 335 prediction sets from
+their files and recomputed every metric. It agrees with production as follows:
+\begin{itemize}
+\item maximum metric deviation $4.4\times10^{-16}$, and $2.2\times10^{-16}$ per class;
+\item all 413 comparisons: point differences within $1.2\times10^{-15}$;
+\item its own paired match bootstrap (1{,}000 replicates, different random stream): interval endpoints
+  within 0.11 of the interval width, with the same zero-exclusion decision in every comparison;
+\item the Holm adjustment, the per-configuration rankings and the coverage counts;
+\item no final-test row.
+\end{itemize}
+Two definitional points surfaced in the first run and were resolved in the audit, not in production:
+\begin{itemize}
+\item Top-class confidences that lie exactly on an ECE bin edge, which occur only for the exact count ratios
+  of SMARKOV, fall into adjacent bins under the two equivalent right-closed conventions. Both conventions
+  are now computed, and the number of edge rows is recorded.
+\item NB versus HNB-hist without spatial columns is a numerical tie: every per-match difference is below
+  $10^{-12}$. It is now checked as a tie rather than by the signs of rounding noise.
+\end{itemize}
+
+\paragraph{Evaluation determinism.}
+The full evaluation was run twice; the second run followed a fix to the status summary. Both runs produced
+byte-identical \texttt{model\_comparison.csv} and \texttt{comparisons.csv}.

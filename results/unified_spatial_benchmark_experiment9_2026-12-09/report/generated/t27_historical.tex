@@ -1,0 +1,37 @@
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lrrrrr}
+\caption{Historical (unified benchmark, family-specific tuning) versus experiment-9 matched-protocol strict log loss (table 27). Same 690,147 rows.}\label{tab:historical}\\
+\toprule
+family & config. & unified benchmark & experiment 9 & difference & experiment-9 source \\
+\midrule
+\endfirsthead
+\toprule
+family & config. & unified benchmark & experiment 9 & difference & experiment-9 source \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+FREQ & none & 1.5962 & 1.5962 & +0.0000 & unified \\
+MARKOV & H1 & 1.1585 & 1.1585 & +0.0000 & unified \\
+MARKOV & H2 & 1.0678 & 1.0678 & +0.0000 & unified \\
+MARKOV & H5 & 1.0669 & 1.0669 & +0.0000 & unified \\
+MLR & H1 & 1.1585 & 1.1585 & +0.0000 & exp8 \\
+MLR & H2 & 1.1127 & 1.1127 & -0.0000 & exp8 \\
+MLR & H5 & 1.1030 & 1.1030 & -0.0000 & exp8 \\
+XGB & H1 & 1.1585 & 1.1586 & +0.0001 & exp8 \\
+XGB & H2 & 1.0676 & 1.0677 & +0.0001 & exp8 \\
+XGB & H5 & 1.0518 & 1.0523 & +0.0004 & exp8 \\
+MLP & H1 & 1.1590 & 1.1594 & +0.0003 & exp9 \\
+MLP & H2 & 1.0690 & 1.0689 & -0.0002 & exp9 \\
+MLP & H5 & 1.0527 & 1.0522 & -0.0004 & exp9 \\
+LSTM & H1 & 1.1592 & 1.1597 & +0.0005 & exp9 \\
+LSTM & H2 & 1.0688 & 1.0688 & -0.0000 & exp9 \\
+LSTM & H5 & 1.0515 & 1.0514 & -0.0001 & exp9 \\
+RF-orig & H1 & 1.1805 & $+\infty$ & -- & exp9 \\
+RF-orig & H2 & 1.0755 & $+\infty$ & -- & exp9 \\
+RF-orig & H5 & $+\infty$ & 1.0682 & -- & exp9 \\
+NB & H1 & 1.1585 & 1.1585 & +0.0000 & unified \\
+NB & H2 & 1.1902 & 1.1902 & +0.0000 & unified \\
+NB & H5 & 1.2810 & 1.2810 & +0.0000 & unified \\
+\end{longtable}
+}

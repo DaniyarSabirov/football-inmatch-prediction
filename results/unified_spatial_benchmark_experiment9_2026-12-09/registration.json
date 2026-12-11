@@ -1,0 +1,7 @@
+{
+ "registered": "2026-12-09T16:40:50+01:00",
+ "config": "configs/unified_spatial_benchmark_experiment9_v1.yaml",
+ "sha256": "15424c2b4612a4e3ce8d60cd754e780a49610b7b679428a13f77291b9b8810ba",
+ "note": "registered before any experiment-9 PRIMARY outer-fold prediction existed (only fold-0 smoke runs, deleted). HNB temperature variants added after the HNB smoke run (amendment in the file).",
+ "experiment8_config_sha256": "a356251f491fac9ce7a30a5616881ae570e25f6b751f32c07613cd306cd1886b"
+}

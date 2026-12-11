@@ -1,0 +1,29 @@
+number,table,files,all_files_exist
+1,Model-family inventory,tables/model_family_inventory.csv,True
+2,Model-variant inventory,tables/model_variant_inventory.csv,True
+3,Feature registry,spatial_feature_registry_exp9.csv; tables/feature_configuration_registry.csv,True
+4,Model-feature compatibility matrix,tables/model_feature_compatibility.csv,True
+5,Experiment coverage matrix,tables/coverage_matrix_final.csv; tables/coverage_matrix_final_wide.csv,True
+6,Unified strict log loss,tables/unified_strict_nll_wide.csv,True
+7,Unified clipped log loss,tables/unified_clipped_nll_wide.csv,True
+8,Unified Brier score,tables/unified_brier_wide.csv,True
+9,Unified accuracy,tables/unified_accuracy_wide.csv,True
+10,Unified macro-F1,tables/unified_macro_f1_wide.csv,True
+11,Unified weighted-F1,tables/unified_weighted_f1_wide.csv,True
+12,Unified Shot AP,tables/unified_shot_ap_wide.csv,True
+13,Per-class metrics,per_class_metrics.csv,True
+14,History-only vs spatial improvement,spatial_improvements.csv,True
+15,Spatial-only comparison,tables/spatial_only_comparison.csv,True
+16,Feature-group comparison,tables/feature_group_comparison.csv,True
+17,Leave-one-group-out ablation,exploratory_logo.csv,True
+18,Calibration comparison,calibration_results.csv; tables/calibration_bins.csv,True
+19,Per-fold results,tables/model_comparison_by_fold.csv; tables/per_fold_delta_spatial.csv,True
+20,Per-match results,tables/per_match_nll.csv; tables/per_match_summary.csv,True
+21,Confidence intervals and tests,comparisons.csv; tables/statistical_tests.csv,True
+22,Hyperparameter selection,tables/hyperparameter_selection.csv; tables/neural_tuning_sensitivity.csv,True
+23,Solver convergence diagnostics,tables/convergence_diagnostics.csv,True
+24,RF zero-probability diagnostics,tables/rf_zero_probability_diagnostics.csv,True
+25,Training time and resources,tables/training_time.csv; tables/training_time_summary.csv,True
+26,Artifact reuse and compatibility,tables/artifact_reuse_compatibility.csv; tables/reuse_verification.json,True
+27,Historical vs canonical mapping,tables/historical_vs_canonical_mapping.csv,True
+28,Limitations and not-applicable configurations,tables/not_applicable_and_limitations.csv; limitations.md,True

@@ -1,0 +1,11 @@
+{
+ "matches": 8,
+ "cut_points": 48,
+ "values_checked": 7729700,
+ "values_different_truncated": 0,
+ "values_different_future_mutated": 0,
+ "zone_rows": 18219,
+ "zone_agreement": 1.0,
+ "zone_disagreements": [],
+ "pass": true
+}

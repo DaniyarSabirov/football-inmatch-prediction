@@ -1,0 +1,58 @@
+\paragraph{Strict versus clipped log loss.}
+For XGB, MLR, MLP, RF-mix and the count models, the clipped loss (machine epsilon) equals the strict
+loss. The exceptions are:
+\begin{itemize}
+\item One LSTM cell, which differs by $3\times10^{-6}$.
+\item HNB cells with probabilities below machine epsilon: up to 0.19~nats for HNB-gauss and 0.03 for
+  HNB-hist and HNB-gauss-T. Neither metric changes the conclusion about HNB.
+\item RF-orig, whose leaves assign exact zeros. Its strict loss is infinite in 23 of its 31 configurations
+  (it is finite for H5 and 7 others); for example, 12 validation rows at H5+S-GEO have true-class
+  probability~0. Its clipped loss (0.9755 at H5+S-GEO) is within 0.0003 of RF-mix.
+\end{itemize}
+The registered remedy, RF-mix, mixes RF-orig with the class prior at a $\lambda$ chosen per fold on OOB
+predictions. It selected $\lambda$ from $10^{-6}$ to $10^{-1}$; most folds chose $\le10^{-3}$, and the larger
+values (at least $10^{-2}$) occur only in the 7 spatial-only configurations and H1+S-ACTOR. It removes every zero without changing the ranking.
+Choosing $\lambda$ by match-grouped inner CV instead of OOB (sensitivity arm, H5 and H5+S-GEO) changes RF-mix
+by less than $10^{-4}$~nats and leaves $\Delta_{\text{spatial}}(H5)=0.093$ unchanged
+(\texttt{tables/rf\_lambda\_sensitivity.csv}).
+
+\paragraph{Neural hyperparameters and seeds.}
+\begin{itemize}
+\item The two alternative registered candidates of MLP and LSTM change H5+S-GEO by at most 0.004~nats, and
+  $\Delta_{\text{spatial}}(H5)$ stays within $0.108$--$0.114$.
+\item Selecting the candidate by early-stopping loss would pick the primary candidate for MLP, and
+  candidate~0 for LSTM, which is 0.0017~nats better at H5+S-GEO than the primary.
+\item Two further seed replicates move $\Delta_{\text{spatial}}(H5)$ by at most 0.0011~nats for both
+  families.
+\end{itemize}
+Sources: \texttt{tables/neural\_tuning\_sensitivity.csv}, \texttt{neural\_tuning\_selection.csv} and
+\texttt{neural\_seed\_sensitivity.csv}.
+
+\paragraph{Missing spatial values.}
+69{,}790 rows (10.1\,\%) have at least one missing S-GEO value, for example from an unresolved snapshot
+orientation or an empty player set. At $w=5$:
+\begin{itemize}
+\item On these rows the spatial gain is larger: XGB 0.263 and MLP 0.260~nats.
+\item On the 620{,}357 complete-case rows it is 0.097 for both.
+\item The missingness indicators are therefore informative, as registered, but the conclusion does not rest
+  on them: on complete cases every discriminative family still gains 0.066--0.098~nats
+  (\texttt{tables/complete\_case\_analysis.csv}).
+\end{itemize}
+
+\paragraph{Goalkeeper exclusion.}
+Excluding goalkeepers from the local-pressure features (S-LOCAL-exclGK) changes H1+S-LOCAL by at most
+0.003~nats; the version that includes goalkeepers is slightly better for MLP and RF-mix
+(\texttt{tables/goalkeeper\_exclusion\_sensitivity.csv}).
+
+\paragraph{Secondary metrics.}
+The Brier score and accuracy give the same broad ordering. XGB is marginally ahead of MLP on both at
+H5+S-GEO (Brier 0.4438 vs 0.4447), whereas MLP is marginally ahead on log loss. Accuracy at H5 rises with
+S-GEO from 0.667 to 0.682 for XGB. The largest change is in Shot average precision: 0.077 rises to 0.422 for XGB, and 0.075
+to 0.406 for MLP. This is consistent with shot likelihood depending strongly on location. Top-class ECE stays below
+0.005 for XGB, MLP and LSTM and at most 0.031 for MLR and RF-mix. HNB-hist with S-GEO has ECE 0.35; after
+temperature scaling it has 0.08.
+
+\paragraph{Reused artefacts.}
+35 cells reuse verified out-of-fold predictions: 28 from experiment~8 (14 MLR and 14 XGB cells) and 7 from the
+unified benchmark (FREQ, and MARKOV and NB at $w=1,2,5$). Re-scoring them on the canonical rows reproduces their stored probabilities (maximum difference $2.2\times10^{-16}$),
+and audit~2 reads them from their original files.

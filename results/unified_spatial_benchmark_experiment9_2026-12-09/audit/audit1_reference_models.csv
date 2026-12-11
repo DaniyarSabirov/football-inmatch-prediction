@@ -1,0 +1,100 @@
+check,item,pass,max_abs_deviation,tolerance,note
+A class order,CLASSES vs task config,True,0.0,0.0,
+A class order,manifest target names,True,0.0,0.0,
+B history windows,"H1 (20,000 random rows)",True,0.0,0.0,number of differing rows
+B history windows,"H2 (20,000 random rows)",True,0.0,0.0,number of differing rows
+B history windows,"H5 (20,000 random rows)",True,0.0,0.0,number of differing rows
+B history windows,"seq_pos == position in the (match, period) sequence",True,0.0,0.0,
+C S-DISC,ZONE,True,0.0,0.0,
+C S-DISC,PRESS,True,0.0,0.0,
+C S-DISC,ZP,True,0.0,0.0,
+D groups,group sizes,True,0.0,0.0,"{'S-ACTOR': 9, 'S-LOCAL': 10, 'S-DIRECTIONAL': 7, 'S-SHAPE': 14, 'S-VIS': 10}"
+D groups,31 configurations: columns == union of groups,True,0.0,0.0,
+D groups,31 configurations,True,31.0,0.0,
+E preprocessing,numeric + indicators (87 of 99 columns),True,0.0,1e-12,
+E preprocessing,categorical one-hot block is 0/1 with one 1 per categorical column,True,0.0,0.0,
+F MLP forward,"H5+S-GEO+S-VIS fold 0 (3,000 rows)",True,3.8358201837063177e-07,2e-05,d_spatial 99
+F MLP forward,"H5+S-GEO+S-VIS fold 3 (3,000 rows)",True,3.950182584366857e-07,2e-05,d_spatial 99
+F MLP forward,"H2+S-GEO fold 0 (3,000 rows)",True,3.607388929793842e-07,2e-05,d_spatial 81
+F MLP forward,"H2+S-GEO fold 3 (3,000 rows)",True,4.842098817459117e-07,2e-05,d_spatial 81
+G LSTM forward,"H5+S-GEO+S-VIS fold 0 (3,000 rows)",True,2.716399557511906e-07,2e-05,d_spatial 99
+G LSTM forward,"H5+S-GEO+S-VIS fold 3 (3,000 rows)",True,3.489499990072531e-07,2e-05,d_spatial 99
+G LSTM forward,"H1+S-GEO fold 0 (3,000 rows)",True,4.0923856048369345e-07,2e-05,d_spatial 81
+G LSTM forward,"H1+S-GEO fold 3 (3,000 rows)",True,2.8089660386587667e-07,2e-05,d_spatial 81
+G LSTM forward,"H5 fold 0 (3,000 rows)",True,1.770766399622481e-07,2e-05,d_spatial 0
+G LSTM forward,"H5 fold 3 (3,000 rows)",True,2.099286657841759e-07,2e-05,d_spatial 0
+H RF-mix,H1 fold 0,True,0.0,1e-12,lambda 0.0001
+H RF-mix,H1 fold 1,True,0.0,1e-12,lambda 0.0001
+H RF-mix,H1 fold 2,True,0.0,1e-12,lambda 0.0001
+H RF-mix,H1 fold 3,True,0.0,1e-12,lambda 0.0001
+H RF-mix,H1 fold 4,True,0.0,1e-12,lambda 0.0001
+H RF-mix,H5 fold 0,True,0.0,1e-12,lambda 1e-05
+H RF-mix,H5 fold 1,True,0.0,1e-12,lambda 1e-05
+H RF-mix,H5 fold 2,True,0.0,1e-12,lambda 1e-05
+H RF-mix,H5 fold 3,True,0.0,1e-12,lambda 1e-06
+H RF-mix,H5 fold 4,True,0.0,1e-12,lambda 1e-05
+H RF-mix,H5+S-GEO fold 0,True,0.0,1e-12,lambda 0.001
+H RF-mix,H5+S-GEO fold 1,True,0.0,1e-12,lambda 0.001
+H RF-mix,H5+S-GEO fold 2,True,0.0,1e-12,lambda 0.001
+H RF-mix,H5+S-GEO fold 3,True,0.0,1e-12,lambda 0.0001
+H RF-mix,H5+S-GEO fold 4,True,0.0,1e-12,lambda 0.0001
+H RF-mix,H1+S-GEO fold 0,True,0.0,1e-12,lambda 0.001
+H RF-mix,H1+S-GEO fold 1,True,0.0,1e-12,lambda 0.001
+H RF-mix,H1+S-GEO fold 2,True,0.0,1e-12,lambda 0.001
+H RF-mix,H1+S-GEO fold 3,True,0.0,1e-12,lambda 0.001
+H RF-mix,H1+S-GEO fold 4,True,0.0,1e-12,lambda 0.001
+H RF-mix,S-GEO fold 0,True,0.0,1e-12,lambda 0.01
+H RF-mix,S-GEO fold 1,True,0.0,1e-12,lambda 0.01
+H RF-mix,S-GEO fold 2,True,0.0,1e-12,lambda 0.01
+H RF-mix,S-GEO fold 3,True,0.0,1e-12,lambda 0.01
+H RF-mix,S-GEO fold 4,True,0.0,1e-12,lambda 0.01
+H RF-mix,H5+S-GEO+S-VIS fold 0,True,0.0,1e-12,lambda 0.001
+H RF-mix,H5+S-GEO+S-VIS fold 1,True,0.0,1e-12,lambda 0.001
+H RF-mix,H5+S-GEO+S-VIS fold 2,True,0.0,1e-12,lambda 0.001
+H RF-mix,H5+S-GEO+S-VIS fold 3,True,0.0,1e-12,lambda 0.001
+H RF-mix,H5+S-GEO+S-VIS fold 4,True,0.0,1e-12,lambda 0.001
+I HNB temperature,HNB-hist H1 fold 0,True,1.6653345369377348e-16,1e-09,T = 1.0001
+I HNB temperature,HNB-hist H1 fold 2,True,2.220446049250313e-16,1e-09,T = 1.0001
+I HNB temperature,HNB-hist H1 fold 4,True,2.220446049250313e-16,1e-09,T = 1.0002
+I HNB temperature,HNB-hist H5 fold 0,True,7.216449660063518e-16,1e-09,T = 1.2551
+I HNB temperature,HNB-hist H5 fold 2,True,7.771561172376096e-16,1e-09,T = 1.2541
+I HNB temperature,HNB-hist H5 fold 4,True,6.106226635438361e-16,1e-09,T = 1.2540
+I HNB temperature,HNB-hist H1+S-GEO fold 0,True,9.43689570931383e-16,1e-09,T = 4.9419
+I HNB temperature,HNB-hist H1+S-GEO fold 2,True,8.881784197001252e-16,1e-09,T = 4.9087
+I HNB temperature,HNB-hist H1+S-GEO fold 4,True,8.881784197001252e-16,1e-09,T = 4.9159
+I HNB temperature,HNB-hist H5+S-GEO fold 0,True,9.992007221626409e-16,1e-09,T = 5.0956
+I HNB temperature,HNB-hist H5+S-GEO fold 2,True,8.881784197001252e-16,1e-09,T = 5.0643
+I HNB temperature,HNB-hist H5+S-GEO fold 4,True,8.881784197001252e-16,1e-09,T = 5.0689
+I HNB temperature,HNB-hist S-ACTOR fold 0,True,4.440892098500626e-16,1e-09,T = 2.0358
+I HNB temperature,HNB-hist S-ACTOR fold 2,True,3.885780586188048e-16,1e-09,T = 2.0264
+I HNB temperature,HNB-hist S-ACTOR fold 4,True,3.885780586188048e-16,1e-09,T = 2.0208
+I HNB temperature,HNB-hist H5+S-GEO+S-VIS fold 0,True,8.881784197001252e-16,1e-09,T = 5.3455
+I HNB temperature,HNB-hist H5+S-GEO+S-VIS fold 2,True,9.992007221626409e-16,1e-09,T = 5.3094
+I HNB temperature,HNB-hist H5+S-GEO+S-VIS fold 4,True,8.881784197001252e-16,1e-09,T = 5.3176
+I HNB temperature,HNB-gauss H1 fold 0,True,1.6653345369377348e-16,1e-09,T = 1.0001
+I HNB temperature,HNB-gauss H1 fold 2,True,2.220446049250313e-16,1e-09,T = 1.0001
+I HNB temperature,HNB-gauss H1 fold 4,True,2.220446049250313e-16,1e-09,T = 1.0002
+I HNB temperature,HNB-gauss H5 fold 0,True,7.216449660063518e-16,1e-09,T = 1.2551
+I HNB temperature,HNB-gauss H5 fold 2,True,7.771561172376096e-16,1e-09,T = 1.2541
+I HNB temperature,HNB-gauss H5 fold 4,True,6.106226635438361e-16,1e-09,T = 1.2540
+I HNB temperature,HNB-gauss H1+S-GEO fold 0,True,1.1657341758564144e-15,1e-09,T = 5.1115
+I HNB temperature,HNB-gauss H1+S-GEO fold 2,True,1.2212453270876722e-15,1e-09,T = 5.0957
+I HNB temperature,HNB-gauss H1+S-GEO fold 4,True,1.5543122344752192e-15,1e-09,T = 5.1055
+I HNB temperature,HNB-gauss H5+S-GEO fold 0,True,1.1102230246251565e-15,1e-09,T = 5.2556
+I HNB temperature,HNB-gauss H5+S-GEO fold 2,True,1.4988010832439613e-15,1e-09,T = 5.2392
+I HNB temperature,HNB-gauss H5+S-GEO fold 4,True,1.3322676295501878e-15,1e-09,T = 5.2466
+I HNB temperature,HNB-gauss S-ACTOR fold 0,True,8.326672684688674e-16,1e-09,T = 1.7860
+I HNB temperature,HNB-gauss S-ACTOR fold 2,True,8.881784197001252e-16,1e-09,T = 1.7913
+I HNB temperature,HNB-gauss S-ACTOR fold 4,True,7.771561172376096e-16,1e-09,T = 1.7851
+I HNB temperature,HNB-gauss H5+S-GEO+S-VIS fold 0,True,1.1102230246251565e-15,1e-09,T = 6.0278
+I HNB temperature,HNB-gauss H5+S-GEO+S-VIS fold 2,True,9.43689570931383e-16,1e-09,T = 6.0360
+I HNB temperature,HNB-gauss H5+S-GEO+S-VIS fold 4,True,8.881784197001252e-16,1e-09,T = 6.0303
+J HMM filtering,"H1 fold 1 (2,000 rows)",True,6.106226635438361e-16,1e-09,
+J HMM filtering,"H2 fold 1 (2,000 rows)",True,5.551115123125783e-16,1e-09,
+J HMM filtering,"H5 fold 1 (2,000 rows)",True,4.440892098500626e-16,1e-09,
+J HMM filtering,"H5+S-DISC-ZONE fold 1 (2,000 rows)",True,5.551115123125783e-16,1e-09,
+K HNB refit,HNB-hist H1+S-GEO fold 0,True,0.0,1e-09,alpha 3.0; 40 spatial cols; fold NLL 3.9965; mean max p 0.7721
+K HNB refit,HNB-gauss H1+S-GEO fold 0,True,0.0,1e-09,alpha 0.1; 40 spatial cols; fold NLL 4.1145; mean max p 0.7670
+K HNB refit,HNB-hist S-ACTOR fold 2,True,0.0,1e-09,alpha 3.0; 9 spatial cols; fold NLL 2.2720; mean max p 0.4590
+K HNB refit,HNB-hist H5+S-GEO+S-VIS fold 4,True,1.404432126150823e-14,1e-09,alpha 3.0; 50 spatial cols; fold NLL 4.3608; mean max p 0.7955
+K HNB refit,HNB-gauss H5+S-GEO fold 3,True,1.432187701766452e-14,1e-09,alpha 0.1; 40 spatial cols; fold NLL 4.2593; mean max p 0.7878

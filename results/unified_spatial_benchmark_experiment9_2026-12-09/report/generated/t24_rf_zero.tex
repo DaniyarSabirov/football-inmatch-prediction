@@ -1,0 +1,46 @@
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lrrl}
+\caption{Random-forest zero probabilities (table 24; summed over folds).}\label{tab:rfzero}\\
+\toprule
+configuration & zero probabilities & true class zero & $\lambda$ (folds) \\
+\midrule
+\endfirsthead
+\toprule
+configuration & zero probabilities & true class zero & $\lambda$ (folds) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+H1 & 512453 & 17 & 0.0001 \\
+H2 & 22671 & 3 & 1e-05, 0.0001 \\
+H5 & 4731 & 0 & 1e-06, 1e-05 \\
+S-ACTOR & 1110088 & 1078 & 0.1 \\
+S-LOCAL & 434566 & 115 & 0.1 \\
+S-DIRECTIONAL & 501855 & 124 & 0.1 \\
+S-SHAPE & 328126 & 65 & 0.03 \\
+S-VIS & 28 & 0 & 0.03 \\
+S-GEO & 567796 & 61 & 0.01 \\
+S-GEO+S-VIS & 525143 & 48 & 0.01 \\
+H1+S-ACTOR & 416501 & 30 & 0.01 \\
+H1+S-LOCAL & 401445 & 29 & 0.001, 0.003 \\
+H1+S-DIRECTIONAL & 116526 & 7 & 0.001 \\
+H1+S-SHAPE & 1382461 & 88 & 0.003 \\
+H1+S-VIS & 26936 & 0 & 1e-05, 0.0001 \\
+H2+S-ACTOR & 19989 & 3 & 0.0001, 0.001 \\
+H2+S-LOCAL & 21733 & 0 & 1e-05, 0.0001 \\
+H2+S-DIRECTIONAL & 14081 & 1 & 1e-05, 0.0001 \\
+H2+S-SHAPE & 53786 & 1 & 0.0001 \\
+H2+S-VIS & 3809 & 0 & 1e-06, 1e-05 \\
+H5+S-ACTOR & 37922 & 3 & 1e-05, 0.0001 \\
+H5+S-LOCAL & 43989 & 1 & 1e-05, 0.0001 \\
+H5+S-DIRECTIONAL & 18246 & 0 & 1e-05 \\
+H5+S-SHAPE & 59775 & 0 & 1e-05, 0.0001 \\
+H5+S-VIS & 9773 & 0 & 1e-06, 1e-05 \\
+H1+S-GEO & 1651923 & 73 & 0.001 \\
+H1+S-GEO+S-VIS & 1606779 & 60 & 0.001 \\
+H2+S-GEO & 1451113 & 44 & 0.001 \\
+H2+S-GEO+S-VIS & 1487649 & 37 & 0.001 \\
+H5+S-GEO & 770458 & 12 & 0.0001, 0.001 \\
+H5+S-GEO+S-VIS & 1027242 & 16 & 0.001 \\
+\end{longtable}
+}

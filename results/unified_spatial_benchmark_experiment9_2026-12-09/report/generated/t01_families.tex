@@ -1,0 +1,24 @@
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{6.4cm}}
+\caption{Model-family inventory (table 1).}\label{tab:families}\\
+\toprule
+family & status & variants & notes \\
+\midrule
+\endfirsthead
+\toprule
+family & status & variants & notes \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Empirical Frequency & canonical & FREQ & unified benchmark FREQ (unconditional); re-used after verification \\
+Hidden Markov Model & historical + exploratory\_adapted & HMM & historical HMMs (pilot / v2: filtered8 / scenarioD15 tasks, Tier A selection) NOT imported; canonical windowed-filtering HMM trained as an exploratory adapted family \\
+Long Short-Term Memory & canonical & LSTM, FusionHead & 6C LSTM (candidate F) + late-fusion head; 24 cells + 7 FusionHead \\
+Markov Chain & canonical & MARKOV, SMARKOV & unified MarkovBackoff on H1/H2/H5 (re-used); SMARKOV = adapted spatial version (S-DISC) \\
+Multilayer Perceptron & canonical & MLP & 6B architecture (candidate F) with fused spatial input; 31 cells trained \\
+Multinomial Logistic Regression & canonical & MLR & experiment-8 protocol; 14 cells re-used, 17 trained \\
+Naive Bayes & canonical & NB, HNB-hist, HNB-gauss, HNB-hist-T, HNB-gauss-T & categorical NB (unified, history only, re-used) + hybrid NB variants (adapted) \\
+Random Forest & canonical & RF-orig, RF-mix & exp. 7 candidate C; RF-orig and RF-mix from the same forests; 31 cells \\
+XGBoost & canonical & XGB & experiment-8 protocol; 14 cells re-used, 17 trained \\
+\end{longtable}
+}

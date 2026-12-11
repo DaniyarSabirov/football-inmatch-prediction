@@ -1,0 +1,15 @@
+{
+ "rows": 690147,
+ "matches": 304,
+ "all_rows_found": true,
+ "window_e_t_equal": true,
+ "window_lags_equal": true,
+ "target_is_next_canonical_event": true,
+ "no_cross_period_context": true,
+ "start_padding_rows_h5": 2376,
+ "target_never_in_window": true,
+ "index_order_increasing_within_sequence": true,
+ "period5_absent": true,
+ "final_test_rows": 0,
+ "pass": true
+}

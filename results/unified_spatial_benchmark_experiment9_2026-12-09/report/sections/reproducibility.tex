@@ -1,0 +1,27 @@
+The registered configuration (\texttt{configs/unified\_spatial\_benchmark\_experiment9\_v1.yaml}) was frozen
+before training: its SHA-256 is recorded in \texttt{registration.json}, together with the canonical task
+version \texttt{actions15\_360current\_v1}, the five outer folds of experiment~2 and the base seeds.
+Every fold seed is derived deterministically from the base seed, the outer fold, the chunk or replicate,
+and a hash of the configuration name (\texttt{common.derive\_seed}).
+
+Each (arm, variant, configuration, fold) cell is stored as an atomic checkpoint. The directory is first
+written as \texttt{<dir>.tmp} and then renamed, and \texttt{meta.complete} is set last. The checkpoint holds
+the validation probabilities, the selected hyperparameters, the inner-CV scores, the thread settings and
+the fit times. Evaluation reads only these checkpoints.
+
+The performance amendments made during the run (fold-claim locks, worker pools, single-thread torch lanes,
+the order-fixed Random Forest probability sum, and an adaptive-concurrency supervisor) change only the
+scheduling. Bitwise equivalence was checked directly:
+\begin{itemize}
+\item A re-run of LSTM H1 fold~0 with one thread reproduced the stored two-thread checkpoint exactly, with
+  the same prediction SHA-256 and the same best epoch.
+\item Random Forest probabilities were identical for \texttt{n\_jobs} $\in\{1,3,6\}$.
+\item The MLR folds all ran with the same BLAS thread count.
+\end{itemize}
+Details are in \texttt{performance/README.md}.
+
+The file-level reproducibility manifest (\texttt{reproducibility\_manifest.json}) lists the hashes of the
+code, configuration, inputs and outputs, and the package versions. Repository snapshots taken before and
+after the experiment (\texttt{pre\_experiment/}, \texttt{post\_experiment/}) show that the historical
+results, the raw data and the canonical task configuration were not modified, and that no final-test match
+was read.

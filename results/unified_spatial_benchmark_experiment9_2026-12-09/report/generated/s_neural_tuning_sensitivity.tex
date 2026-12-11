@@ -1,0 +1,27 @@
+{\tiny\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{llllllllll}
+\caption{Neural tuning sensitivity (candidate 1 = primary).}\label{tab:tuning}\\
+\toprule
+family & candidate & settings & configuration & status & strict nll & mean best stop log loss & mean best epoch & n parameters & delta spatial H5 \\
+\midrule
+\endfirsthead
+\toprule
+family & candidate & settings & configuration & status & strict nll & mean best stop log loss & mean best epoch & n parameters & delta spatial H5 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+MLP & 0 & {"hidden": [64, 32], "dropout": 0.1, "weight\_decay": 0.0001, "lr": 0.001} & H5 & completed & 1.0529 & 1.0453 & 22.0000 & 7695 & 0.1103 \\
+MLP & 0 & {"hidden": [64, 32], "dropout": 0.1, "weight\_decay": 0.0001, "lr": 0.001} & H5+S-GEO & completed & 0.9426 & 0.9337 & 35.8000 & 12879 & 0.1103 \\
+MLP & 1 & {"hidden": [128, 64], "dropout": 0.1, "weight\_decay": 0.0001, "lr": 0.001} & H5 & completed & 1.0522 & 1.0447 & 16.0000 & 19471 & 0.1139 \\
+MLP & 1 & {"hidden": [128, 64], "dropout": 0.1, "weight\_decay": 0.0001, "lr": 0.001} & H5+S-GEO & completed & 0.9383 & 0.9293 & 18.8000 & 29839 & 0.1139 \\
+MLP & 2 & {"hidden": [256, 128], "dropout": 0.1, "weight\_decay": 0.0001, "lr": 0.001} & H5 & completed & 1.0525 & 1.0449 & 13.0000 & 55311 & 0.1139 \\
+MLP & 2 & {"hidden": [256, 128], "dropout": 0.1, "weight\_decay": 0.0001, "lr": 0.001} & H5+S-GEO & completed & 0.9386 & 0.9294 & 13.8000 & 76047 & 0.1139 \\
+LSTM & 0 & {"hidden": 32, "layers": 2} & H5 & completed & 1.0515 & 1.0436 & 24.4000 & 17935 & 0.1097 \\
+LSTM & 0 & {"hidden": 32, "layers": 2} & H5+S-GEO & completed & 0.9419 & 0.9332 & 30.6000 & 23119 & 0.1097 \\
+LSTM & 1 & {"hidden": 64, "layers": 2} & H5 & completed & 1.0514 & 1.0438 & 13.2000 & 59407 & 0.1078 \\
+LSTM & 1 & {"hidden": 64, "layers": 2} & H5+S-GEO & completed & 0.9436 & 0.9350 & 17.8000 & 64591 & 0.1078 \\
+LSTM & 2 & {"hidden": 128, "layers": 1} & H5 & completed & 1.0514 & 1.0438 & 16.0000 & 83983 & 0.1079 \\
+LSTM & 2 & {"hidden": 128, "layers": 1} & H5+S-GEO & completed & 0.9434 & 0.9345 & 19.4000 & 89167 & 0.1079 \\
+\end{longtable}
+}

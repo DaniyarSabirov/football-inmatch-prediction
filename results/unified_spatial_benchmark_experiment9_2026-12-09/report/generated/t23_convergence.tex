@@ -1,0 +1,20 @@
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lrrrr}
+\caption{Solver convergence (table 23): MLR float64 gradient, early stopping (best epoch), HMM EM iterations.}\label{tab:convergence}\\
+\toprule
+variant & diagnostic & fold fits & converged & max value \\
+\midrule
+\endfirsthead
+\toprule
+variant & diagnostic & fold fits & converged & max value \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+FusionHead & early stopping & 35 & 30 & 60 \\
+HMM & HMM Baum-Welch & 30 & 15 & 200 \\
+LSTM & early stopping & 120 & 120 & 55 \\
+MLP & early stopping & 155 & 155 & 54 \\
+MLR & MLR float64 gradient & 155 & 146 & 6.15e-06 \\
+\end{longtable}
+}

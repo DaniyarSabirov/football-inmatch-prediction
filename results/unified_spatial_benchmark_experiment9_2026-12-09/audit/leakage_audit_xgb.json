@@ -1,0 +1,17 @@
+{
+ "checks": [
+  {
+   "configuration": "H2+S-GEO+S-VIS",
+   "status": "checked",
+   "max_abs_diff_vs_stored": 0.0,
+   "max_abs_diff_probe_rows_after_mutation": 0.0
+  },
+  {
+   "configuration": "S-GEO+S-VIS",
+   "status": "checked",
+   "max_abs_diff_vs_stored": 0.0,
+   "max_abs_diff_probe_rows_after_mutation": 0.0
+  }
+ ],
+ "pass": true
+}

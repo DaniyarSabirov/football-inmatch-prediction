@@ -1,0 +1,496 @@
+variant,configuration,fold,kind,value,converged
+MLR,H1,0,MLR float64 gradient,2.1957600769266885e-07,True
+MLR,H1,1,MLR float64 gradient,2.297530102060773e-07,True
+MLR,H1,2,MLR float64 gradient,1.990680822630169e-07,True
+MLR,H1,3,MLR float64 gradient,2.703836750612177e-07,True
+MLR,H1,4,MLR float64 gradient,2.1394215321959856e-07,True
+MLR,H2,0,MLR float64 gradient,1.691057858348416e-07,True
+MLR,H2,1,MLR float64 gradient,2.164547178176485e-07,True
+MLR,H2,2,MLR float64 gradient,1.098504807311928e-07,True
+MLR,H2,3,MLR float64 gradient,1.1226613346236385e-07,True
+MLR,H2,4,MLR float64 gradient,5.392020103050675e-08,True
+MLR,H5,0,MLR float64 gradient,2.235987549924954e-07,True
+MLR,H5,1,MLR float64 gradient,2.4135922607723134e-07,True
+MLR,H5,2,MLR float64 gradient,2.3562111484556293e-07,True
+MLR,H5,3,MLR float64 gradient,2.493093062533427e-07,True
+MLR,H5,4,MLR float64 gradient,2.1956002464339084e-07,True
+MLR,S-ACTOR,0,MLR float64 gradient,4.942566433605993e-10,True
+MLR,S-ACTOR,1,MLR float64 gradient,2.3398158385934775e-07,True
+MLR,S-ACTOR,2,MLR float64 gradient,2.746478053133295e-10,True
+MLR,S-ACTOR,3,MLR float64 gradient,5.893165400533983e-10,True
+MLR,S-ACTOR,4,MLR float64 gradient,2.101709749485145e-07,True
+MLR,S-LOCAL,0,MLR float64 gradient,5.633992792590756e-08,True
+MLR,S-LOCAL,1,MLR float64 gradient,1.4082353354839797e-07,True
+MLR,S-LOCAL,2,MLR float64 gradient,7.501794063734441e-08,True
+MLR,S-LOCAL,3,MLR float64 gradient,6.341954224612893e-08,True
+MLR,S-LOCAL,4,MLR float64 gradient,2.1313575630927105e-07,True
+MLR,S-DIRECTIONAL,0,MLR float64 gradient,3.626502527619812e-08,True
+MLR,S-DIRECTIONAL,1,MLR float64 gradient,4.7400697479134346e-08,True
+MLR,S-DIRECTIONAL,2,MLR float64 gradient,6.359000416180413e-08,True
+MLR,S-DIRECTIONAL,3,MLR float64 gradient,2.2627724575063493e-07,True
+MLR,S-DIRECTIONAL,4,MLR float64 gradient,2.3022217416907147e-08,True
+MLR,S-SHAPE,0,MLR float64 gradient,1.577158281569807e-07,True
+MLR,S-SHAPE,1,MLR float64 gradient,8.408587424496883e-08,True
+MLR,S-SHAPE,2,MLR float64 gradient,1.530175599829752e-07,True
+MLR,S-SHAPE,3,MLR float64 gradient,1.7925442929587474e-07,True
+MLR,S-SHAPE,4,MLR float64 gradient,1.7902858405266412e-07,True
+MLR,S-VIS,0,MLR float64 gradient,8.882371103824769e-08,True
+MLR,S-VIS,1,MLR float64 gradient,1.340085652405064e-07,True
+MLR,S-VIS,2,MLR float64 gradient,2.1757681523819899e-07,True
+MLR,S-VIS,3,MLR float64 gradient,9.771770628205265e-08,True
+MLR,S-VIS,4,MLR float64 gradient,2.3793909343543586e-07,True
+MLR,S-GEO,0,MLR float64 gradient,3.950943382654169e-08,True
+MLR,S-GEO,1,MLR float64 gradient,7.483310552769531e-08,True
+MLR,S-GEO,2,MLR float64 gradient,3.05373737348835e-08,True
+MLR,S-GEO,3,MLR float64 gradient,6.962234747250378e-08,True
+MLR,S-GEO,4,MLR float64 gradient,2.388583541986453e-07,True
+MLR,S-GEO+S-VIS,0,MLR float64 gradient,4.4361312048495974e-08,True
+MLR,S-GEO+S-VIS,1,MLR float64 gradient,1.105474883522972e-07,True
+MLR,S-GEO+S-VIS,2,MLR float64 gradient,1.0727238418761631e-07,True
+MLR,S-GEO+S-VIS,3,MLR float64 gradient,3.001290483199621e-08,True
+MLR,S-GEO+S-VIS,4,MLR float64 gradient,3.915168188719013e-09,True
+MLR,H1+S-ACTOR,0,MLR float64 gradient,4.464289792590593e-09,True
+MLR,H1+S-ACTOR,1,MLR float64 gradient,1.2372018946604227e-08,True
+MLR,H1+S-ACTOR,2,MLR float64 gradient,4.649462863820497e-08,True
+MLR,H1+S-ACTOR,3,MLR float64 gradient,1.4027450646253773e-08,True
+MLR,H1+S-ACTOR,4,MLR float64 gradient,7.036596801778161e-09,True
+MLR,H1+S-LOCAL,0,MLR float64 gradient,1.1906884897947875e-07,True
+MLR,H1+S-LOCAL,1,MLR float64 gradient,8.8741343124166e-09,True
+MLR,H1+S-LOCAL,2,MLR float64 gradient,1.1934186927712452e-07,True
+MLR,H1+S-LOCAL,3,MLR float64 gradient,1.6756310251676895e-07,True
+MLR,H1+S-LOCAL,4,MLR float64 gradient,1.4241346082220703e-08,True
+MLR,H1+S-DIRECTIONAL,0,MLR float64 gradient,3.753259994186527e-08,True
+MLR,H1+S-DIRECTIONAL,1,MLR float64 gradient,1.7969459849365228e-07,True
+MLR,H1+S-DIRECTIONAL,2,MLR float64 gradient,1.964004619662426e-08,True
+MLR,H1+S-DIRECTIONAL,3,MLR float64 gradient,1.5040763120992108e-08,True
+MLR,H1+S-DIRECTIONAL,4,MLR float64 gradient,2.166656914063601e-08,True
+MLR,H1+S-SHAPE,0,MLR float64 gradient,2.290377077786682e-09,True
+MLR,H1+S-SHAPE,1,MLR float64 gradient,1.4595231926984786e-08,True
+MLR,H1+S-SHAPE,2,MLR float64 gradient,3.198547108286385e-09,True
+MLR,H1+S-SHAPE,3,MLR float64 gradient,8.531358233130834e-09,True
+MLR,H1+S-SHAPE,4,MLR float64 gradient,8.586352025417038e-09,True
+MLR,H1+S-VIS,0,MLR float64 gradient,1.0217600371888709e-07,True
+MLR,H1+S-VIS,1,MLR float64 gradient,7.805461622102196e-09,True
+MLR,H1+S-VIS,2,MLR float64 gradient,2.089508121127393e-07,True
+MLR,H1+S-VIS,3,MLR float64 gradient,1.1319363320362298e-07,True
+MLR,H1+S-VIS,4,MLR float64 gradient,1.4403664915625154e-07,True
+MLR,H2+S-ACTOR,0,MLR float64 gradient,2.8974459899065085e-08,True
+MLR,H2+S-ACTOR,1,MLR float64 gradient,3.972238574447189e-08,True
+MLR,H2+S-ACTOR,2,MLR float64 gradient,1.7977469117110812e-07,True
+MLR,H2+S-ACTOR,3,MLR float64 gradient,1.607372073440463e-08,True
+MLR,H2+S-ACTOR,4,MLR float64 gradient,3.241678236728761e-08,True
+MLR,H2+S-LOCAL,0,MLR float64 gradient,1.843943504231389e-08,True
+MLR,H2+S-LOCAL,1,MLR float64 gradient,2.396522056925031e-07,True
+MLR,H2+S-LOCAL,2,MLR float64 gradient,2.115293499998095e-07,True
+MLR,H2+S-LOCAL,3,MLR float64 gradient,2.101718868968426e-07,True
+MLR,H2+S-LOCAL,4,MLR float64 gradient,8.108987503219105e-09,True
+MLR,H2+S-DIRECTIONAL,0,MLR float64 gradient,1.9304838530315183e-08,True
+MLR,H2+S-DIRECTIONAL,1,MLR float64 gradient,1.5943485146531143e-08,True
+MLR,H2+S-DIRECTIONAL,2,MLR float64 gradient,2.2285145331923432e-07,True
+MLR,H2+S-DIRECTIONAL,3,MLR float64 gradient,8.666682958328536e-09,True
+MLR,H2+S-DIRECTIONAL,4,MLR float64 gradient,3.84087886473683e-08,True
+MLR,H2+S-SHAPE,0,MLR float64 gradient,1.0345059179001478e-08,True
+MLR,H2+S-SHAPE,1,MLR float64 gradient,9.389005839363107e-09,True
+MLR,H2+S-SHAPE,2,MLR float64 gradient,1.134992612436073e-08,True
+MLR,H2+S-SHAPE,3,MLR float64 gradient,2.113867422949803e-08,True
+MLR,H2+S-SHAPE,4,MLR float64 gradient,7.392936344604513e-09,True
+MLR,H2+S-VIS,0,MLR float64 gradient,2.341663136428972e-08,True
+MLR,H2+S-VIS,1,MLR float64 gradient,1.5742919412792707e-09,True
+MLR,H2+S-VIS,2,MLR float64 gradient,1.0605144669911297e-07,True
+MLR,H2+S-VIS,3,MLR float64 gradient,6.908458582623155e-08,True
+MLR,H2+S-VIS,4,MLR float64 gradient,2.1672820108186533e-07,True
+MLR,H5+S-ACTOR,0,MLR float64 gradient,1.920247966881677e-07,True
+MLR,H5+S-ACTOR,1,MLR float64 gradient,5.424897232104339e-08,True
+MLR,H5+S-ACTOR,2,MLR float64 gradient,3.966569991643588e-08,True
+MLR,H5+S-ACTOR,3,MLR float64 gradient,3.525301788017297e-08,True
+MLR,H5+S-ACTOR,4,MLR float64 gradient,1.6297309533837393e-07,True
+MLR,H5+S-LOCAL,0,MLR float64 gradient,1.7347050982432258e-08,True
+MLR,H5+S-LOCAL,1,MLR float64 gradient,2.661984357695829e-08,True
+MLR,H5+S-LOCAL,2,MLR float64 gradient,1.3232739011780898e-08,True
+MLR,H5+S-LOCAL,3,MLR float64 gradient,2.3920790182883035e-08,True
+MLR,H5+S-LOCAL,4,MLR float64 gradient,1.589800004431178e-08,True
+MLR,H5+S-DIRECTIONAL,0,MLR float64 gradient,4.675624505212127e-08,True
+MLR,H5+S-DIRECTIONAL,1,MLR float64 gradient,5.786562535610992e-08,True
+MLR,H5+S-DIRECTIONAL,2,MLR float64 gradient,2.8425750882346527e-08,True
+MLR,H5+S-DIRECTIONAL,3,MLR float64 gradient,5.040161865110901e-08,True
+MLR,H5+S-DIRECTIONAL,4,MLR float64 gradient,3.168029650596873e-08,True
+MLR,H5+S-SHAPE,0,MLR float64 gradient,2.668009293573704e-08,True
+MLR,H5+S-SHAPE,1,MLR float64 gradient,2.473900156294715e-08,True
+MLR,H5+S-SHAPE,2,MLR float64 gradient,1.3355389635627214e-07,True
+MLR,H5+S-SHAPE,3,MLR float64 gradient,9.281449847582188e-08,True
+MLR,H5+S-SHAPE,4,MLR float64 gradient,2.2503174339724926e-08,True
+MLR,H5+S-VIS,0,MLR float64 gradient,1.0585953034857664e-08,True
+MLR,H5+S-VIS,1,MLR float64 gradient,5.291706666947055e-08,True
+MLR,H5+S-VIS,2,MLR float64 gradient,6.376371439016435e-08,True
+MLR,H5+S-VIS,3,MLR float64 gradient,5.609980219531634e-08,True
+MLR,H5+S-VIS,4,MLR float64 gradient,9.619136038902116e-08,True
+MLR,H1+S-GEO,0,MLR float64 gradient,1.0031811427310555e-06,False
+MLR,H1+S-GEO,1,MLR float64 gradient,9.269078714317327e-07,True
+MLR,H1+S-GEO,2,MLR float64 gradient,1.915404047827588e-06,False
+MLR,H1+S-GEO,3,MLR float64 gradient,1.68039784784459e-06,False
+MLR,H1+S-GEO,4,MLR float64 gradient,1.3942091622683995e-06,False
+MLR,H1+S-GEO+S-VIS,0,MLR float64 gradient,1.39850771691578e-07,True
+MLR,H1+S-GEO+S-VIS,1,MLR float64 gradient,1.8004758337727505e-08,True
+MLR,H1+S-GEO+S-VIS,2,MLR float64 gradient,1.861109998757491e-08,True
+MLR,H1+S-GEO+S-VIS,3,MLR float64 gradient,9.056409546281971e-09,True
+MLR,H1+S-GEO+S-VIS,4,MLR float64 gradient,2.3282425896558048e-07,True
+MLR,H2+S-GEO,0,MLR float64 gradient,8.693936883165653e-09,True
+MLR,H2+S-GEO,1,MLR float64 gradient,8.570918992549717e-09,True
+MLR,H2+S-GEO,2,MLR float64 gradient,4.458483355236571e-08,True
+MLR,H2+S-GEO,3,MLR float64 gradient,1.24953964070807e-08,True
+MLR,H2+S-GEO,4,MLR float64 gradient,2.365074139539767e-07,True
+MLR,H2+S-GEO+S-VIS,0,MLR float64 gradient,2.171458889175588e-08,True
+MLR,H2+S-GEO+S-VIS,1,MLR float64 gradient,2.9096694424284687e-08,True
+MLR,H2+S-GEO+S-VIS,2,MLR float64 gradient,5.633218383678448e-08,True
+MLR,H2+S-GEO+S-VIS,3,MLR float64 gradient,1.3477859293249799e-08,True
+MLR,H2+S-GEO+S-VIS,4,MLR float64 gradient,3.993874532335983e-09,True
+MLR,H5+S-GEO,0,MLR float64 gradient,2.726430508429598e-06,False
+MLR,H5+S-GEO,1,MLR float64 gradient,6.145964273236871e-06,False
+MLR,H5+S-GEO,2,MLR float64 gradient,3.7065021648402277e-06,False
+MLR,H5+S-GEO,3,MLR float64 gradient,2.2163645198161664e-06,False
+MLR,H5+S-GEO,4,MLR float64 gradient,1.964105766166001e-06,False
+MLR,H5+S-GEO+S-VIS,0,MLR float64 gradient,6.418668859784631e-08,True
+MLR,H5+S-GEO+S-VIS,1,MLR float64 gradient,1.983044582157504e-07,True
+MLR,H5+S-GEO+S-VIS,2,MLR float64 gradient,2.33113314226826e-07,True
+MLR,H5+S-GEO+S-VIS,3,MLR float64 gradient,2.2794906716592007e-07,True
+MLR,H5+S-GEO+S-VIS,4,MLR float64 gradient,1.5098373695578943e-07,True
+MLP,H1,0,early stopping,14.0,True
+MLP,H1,1,early stopping,12.0,True
+MLP,H1,2,early stopping,8.0,True
+MLP,H1,3,early stopping,8.0,True
+MLP,H1,4,early stopping,8.0,True
+MLP,H2,0,early stopping,14.0,True
+MLP,H2,1,early stopping,9.0,True
+MLP,H2,2,early stopping,17.0,True
+MLP,H2,3,early stopping,14.0,True
+MLP,H2,4,early stopping,18.0,True
+MLP,H5,0,early stopping,19.0,True
+MLP,H5,1,early stopping,10.0,True
+MLP,H5,2,early stopping,18.0,True
+MLP,H5,3,early stopping,17.0,True
+MLP,H5,4,early stopping,16.0,True
+MLP,S-ACTOR,0,early stopping,36.0,True
+MLP,S-ACTOR,1,early stopping,22.0,True
+MLP,S-ACTOR,2,early stopping,32.0,True
+MLP,S-ACTOR,3,early stopping,16.0,True
+MLP,S-ACTOR,4,early stopping,36.0,True
+MLP,S-LOCAL,0,early stopping,29.0,True
+MLP,S-LOCAL,1,early stopping,29.0,True
+MLP,S-LOCAL,2,early stopping,20.0,True
+MLP,S-LOCAL,3,early stopping,36.0,True
+MLP,S-LOCAL,4,early stopping,20.0,True
+MLP,S-DIRECTIONAL,0,early stopping,27.0,True
+MLP,S-DIRECTIONAL,1,early stopping,26.0,True
+MLP,S-DIRECTIONAL,2,early stopping,32.0,True
+MLP,S-DIRECTIONAL,3,early stopping,26.0,True
+MLP,S-DIRECTIONAL,4,early stopping,41.0,True
+MLP,S-SHAPE,0,early stopping,33.0,True
+MLP,S-SHAPE,1,early stopping,39.0,True
+MLP,S-SHAPE,2,early stopping,49.0,True
+MLP,S-SHAPE,3,early stopping,49.0,True
+MLP,S-SHAPE,4,early stopping,45.0,True
+MLP,S-VIS,0,early stopping,39.0,True
+MLP,S-VIS,1,early stopping,19.0,True
+MLP,S-VIS,2,early stopping,28.0,True
+MLP,S-VIS,3,early stopping,15.0,True
+MLP,S-VIS,4,early stopping,8.0,True
+MLP,S-GEO,0,early stopping,43.0,True
+MLP,S-GEO,1,early stopping,24.0,True
+MLP,S-GEO,2,early stopping,38.0,True
+MLP,S-GEO,3,early stopping,29.0,True
+MLP,S-GEO,4,early stopping,38.0,True
+MLP,S-GEO+S-VIS,0,early stopping,37.0,True
+MLP,S-GEO+S-VIS,1,early stopping,28.0,True
+MLP,S-GEO+S-VIS,2,early stopping,48.0,True
+MLP,S-GEO+S-VIS,3,early stopping,32.0,True
+MLP,S-GEO+S-VIS,4,early stopping,54.0,True
+MLP,H1+S-ACTOR,0,early stopping,11.0,True
+MLP,H1+S-ACTOR,1,early stopping,28.0,True
+MLP,H1+S-ACTOR,2,early stopping,33.0,True
+MLP,H1+S-ACTOR,3,early stopping,17.0,True
+MLP,H1+S-ACTOR,4,early stopping,20.0,True
+MLP,H1+S-LOCAL,0,early stopping,23.0,True
+MLP,H1+S-LOCAL,1,early stopping,36.0,True
+MLP,H1+S-LOCAL,2,early stopping,31.0,True
+MLP,H1+S-LOCAL,3,early stopping,25.0,True
+MLP,H1+S-LOCAL,4,early stopping,34.0,True
+MLP,H1+S-DIRECTIONAL,0,early stopping,19.0,True
+MLP,H1+S-DIRECTIONAL,1,early stopping,15.0,True
+MLP,H1+S-DIRECTIONAL,2,early stopping,26.0,True
+MLP,H1+S-DIRECTIONAL,3,early stopping,19.0,True
+MLP,H1+S-DIRECTIONAL,4,early stopping,28.0,True
+MLP,H1+S-SHAPE,0,early stopping,22.0,True
+MLP,H1+S-SHAPE,1,early stopping,35.0,True
+MLP,H1+S-SHAPE,2,early stopping,35.0,True
+MLP,H1+S-SHAPE,3,early stopping,26.0,True
+MLP,H1+S-SHAPE,4,early stopping,22.0,True
+MLP,H1+S-VIS,0,early stopping,35.0,True
+MLP,H1+S-VIS,1,early stopping,29.0,True
+MLP,H1+S-VIS,2,early stopping,14.0,True
+MLP,H1+S-VIS,3,early stopping,17.0,True
+MLP,H1+S-VIS,4,early stopping,25.0,True
+MLP,H2+S-ACTOR,0,early stopping,39.0,True
+MLP,H2+S-ACTOR,1,early stopping,22.0,True
+MLP,H2+S-ACTOR,2,early stopping,21.0,True
+MLP,H2+S-ACTOR,3,early stopping,9.0,True
+MLP,H2+S-ACTOR,4,early stopping,14.0,True
+MLP,H2+S-LOCAL,0,early stopping,24.0,True
+MLP,H2+S-LOCAL,1,early stopping,21.0,True
+MLP,H2+S-LOCAL,2,early stopping,25.0,True
+MLP,H2+S-LOCAL,3,early stopping,31.0,True
+MLP,H2+S-LOCAL,4,early stopping,25.0,True
+MLP,H2+S-DIRECTIONAL,0,early stopping,32.0,True
+MLP,H2+S-DIRECTIONAL,1,early stopping,28.0,True
+MLP,H2+S-DIRECTIONAL,2,early stopping,41.0,True
+MLP,H2+S-DIRECTIONAL,3,early stopping,28.0,True
+MLP,H2+S-DIRECTIONAL,4,early stopping,29.0,True
+MLP,H2+S-SHAPE,0,early stopping,22.0,True
+MLP,H2+S-SHAPE,1,early stopping,34.0,True
+MLP,H2+S-SHAPE,2,early stopping,29.0,True
+MLP,H2+S-SHAPE,3,early stopping,31.0,True
+MLP,H2+S-SHAPE,4,early stopping,21.0,True
+MLP,H2+S-VIS,0,early stopping,25.0,True
+MLP,H2+S-VIS,1,early stopping,16.0,True
+MLP,H2+S-VIS,2,early stopping,20.0,True
+MLP,H2+S-VIS,3,early stopping,22.0,True
+MLP,H2+S-VIS,4,early stopping,19.0,True
+MLP,H5+S-ACTOR,0,early stopping,25.0,True
+MLP,H5+S-ACTOR,1,early stopping,16.0,True
+MLP,H5+S-ACTOR,2,early stopping,28.0,True
+MLP,H5+S-ACTOR,3,early stopping,16.0,True
+MLP,H5+S-ACTOR,4,early stopping,16.0,True
+MLP,H5+S-LOCAL,0,early stopping,20.0,True
+MLP,H5+S-LOCAL,1,early stopping,23.0,True
+MLP,H5+S-LOCAL,2,early stopping,28.0,True
+MLP,H5+S-LOCAL,3,early stopping,34.0,True
+MLP,H5+S-LOCAL,4,early stopping,19.0,True
+MLP,H5+S-DIRECTIONAL,0,early stopping,27.0,True
+MLP,H5+S-DIRECTIONAL,1,early stopping,27.0,True
+MLP,H5+S-DIRECTIONAL,2,early stopping,20.0,True
+MLP,H5+S-DIRECTIONAL,3,early stopping,27.0,True
+MLP,H5+S-DIRECTIONAL,4,early stopping,22.0,True
+MLP,H5+S-SHAPE,0,early stopping,17.0,True
+MLP,H5+S-SHAPE,1,early stopping,30.0,True
+MLP,H5+S-SHAPE,2,early stopping,22.0,True
+MLP,H5+S-SHAPE,3,early stopping,26.0,True
+MLP,H5+S-SHAPE,4,early stopping,22.0,True
+MLP,H5+S-VIS,0,early stopping,33.0,True
+MLP,H5+S-VIS,1,early stopping,15.0,True
+MLP,H5+S-VIS,2,early stopping,21.0,True
+MLP,H5+S-VIS,3,early stopping,15.0,True
+MLP,H5+S-VIS,4,early stopping,22.0,True
+MLP,H1+S-GEO,0,early stopping,28.0,True
+MLP,H1+S-GEO,1,early stopping,33.0,True
+MLP,H1+S-GEO,2,early stopping,27.0,True
+MLP,H1+S-GEO,3,early stopping,21.0,True
+MLP,H1+S-GEO,4,early stopping,27.0,True
+MLP,H1+S-GEO+S-VIS,0,early stopping,23.0,True
+MLP,H1+S-GEO+S-VIS,1,early stopping,22.0,True
+MLP,H1+S-GEO+S-VIS,2,early stopping,19.0,True
+MLP,H1+S-GEO+S-VIS,3,early stopping,25.0,True
+MLP,H1+S-GEO+S-VIS,4,early stopping,30.0,True
+MLP,H2+S-GEO,0,early stopping,38.0,True
+MLP,H2+S-GEO,1,early stopping,13.0,True
+MLP,H2+S-GEO,2,early stopping,14.0,True
+MLP,H2+S-GEO,3,early stopping,19.0,True
+MLP,H2+S-GEO,4,early stopping,30.0,True
+MLP,H2+S-GEO+S-VIS,0,early stopping,23.0,True
+MLP,H2+S-GEO+S-VIS,1,early stopping,32.0,True
+MLP,H2+S-GEO+S-VIS,2,early stopping,30.0,True
+MLP,H2+S-GEO+S-VIS,3,early stopping,28.0,True
+MLP,H2+S-GEO+S-VIS,4,early stopping,33.0,True
+MLP,H5+S-GEO,0,early stopping,23.0,True
+MLP,H5+S-GEO,1,early stopping,24.0,True
+MLP,H5+S-GEO,2,early stopping,15.0,True
+MLP,H5+S-GEO,3,early stopping,18.0,True
+MLP,H5+S-GEO,4,early stopping,14.0,True
+MLP,H5+S-GEO+S-VIS,0,early stopping,26.0,True
+MLP,H5+S-GEO+S-VIS,1,early stopping,22.0,True
+MLP,H5+S-GEO+S-VIS,2,early stopping,20.0,True
+MLP,H5+S-GEO+S-VIS,3,early stopping,21.0,True
+MLP,H5+S-GEO+S-VIS,4,early stopping,19.0,True
+LSTM,H1,0,early stopping,15.0,True
+LSTM,H1,1,early stopping,10.0,True
+LSTM,H1,2,early stopping,13.0,True
+LSTM,H1,3,early stopping,9.0,True
+LSTM,H1,4,early stopping,20.0,True
+LSTM,H2,0,early stopping,19.0,True
+LSTM,H2,1,early stopping,16.0,True
+LSTM,H2,2,early stopping,24.0,True
+LSTM,H2,3,early stopping,21.0,True
+LSTM,H2,4,early stopping,27.0,True
+LSTM,H5,0,early stopping,16.0,True
+LSTM,H5,1,early stopping,12.0,True
+LSTM,H5,2,early stopping,15.0,True
+LSTM,H5,3,early stopping,12.0,True
+LSTM,H5,4,early stopping,11.0,True
+LSTM,H1+S-ACTOR,0,early stopping,52.0,True
+LSTM,H1+S-ACTOR,1,early stopping,23.0,True
+LSTM,H1+S-ACTOR,2,early stopping,46.0,True
+LSTM,H1+S-ACTOR,3,early stopping,31.0,True
+LSTM,H1+S-ACTOR,4,early stopping,30.0,True
+LSTM,H1+S-LOCAL,0,early stopping,49.0,True
+LSTM,H1+S-LOCAL,1,early stopping,34.0,True
+LSTM,H1+S-LOCAL,2,early stopping,48.0,True
+LSTM,H1+S-LOCAL,3,early stopping,37.0,True
+LSTM,H1+S-LOCAL,4,early stopping,50.0,True
+LSTM,H1+S-DIRECTIONAL,0,early stopping,30.0,True
+LSTM,H1+S-DIRECTIONAL,1,early stopping,37.0,True
+LSTM,H1+S-DIRECTIONAL,2,early stopping,30.0,True
+LSTM,H1+S-DIRECTIONAL,3,early stopping,30.0,True
+LSTM,H1+S-DIRECTIONAL,4,early stopping,17.0,True
+LSTM,H1+S-SHAPE,0,early stopping,39.0,True
+LSTM,H1+S-SHAPE,1,early stopping,35.0,True
+LSTM,H1+S-SHAPE,2,early stopping,34.0,True
+LSTM,H1+S-SHAPE,3,early stopping,55.0,True
+LSTM,H1+S-SHAPE,4,early stopping,23.0,True
+LSTM,H1+S-VIS,0,early stopping,40.0,True
+LSTM,H1+S-VIS,1,early stopping,19.0,True
+LSTM,H1+S-VIS,2,early stopping,26.0,True
+LSTM,H1+S-VIS,3,early stopping,16.0,True
+LSTM,H1+S-VIS,4,early stopping,25.0,True
+LSTM,H2+S-ACTOR,0,early stopping,20.0,True
+LSTM,H2+S-ACTOR,1,early stopping,33.0,True
+LSTM,H2+S-ACTOR,2,early stopping,34.0,True
+LSTM,H2+S-ACTOR,3,early stopping,31.0,True
+LSTM,H2+S-ACTOR,4,early stopping,25.0,True
+LSTM,H2+S-LOCAL,0,early stopping,42.0,True
+LSTM,H2+S-LOCAL,1,early stopping,32.0,True
+LSTM,H2+S-LOCAL,2,early stopping,49.0,True
+LSTM,H2+S-LOCAL,3,early stopping,39.0,True
+LSTM,H2+S-LOCAL,4,early stopping,44.0,True
+LSTM,H2+S-DIRECTIONAL,0,early stopping,32.0,True
+LSTM,H2+S-DIRECTIONAL,1,early stopping,17.0,True
+LSTM,H2+S-DIRECTIONAL,2,early stopping,29.0,True
+LSTM,H2+S-DIRECTIONAL,3,early stopping,39.0,True
+LSTM,H2+S-DIRECTIONAL,4,early stopping,24.0,True
+LSTM,H2+S-SHAPE,0,early stopping,31.0,True
+LSTM,H2+S-SHAPE,1,early stopping,45.0,True
+LSTM,H2+S-SHAPE,2,early stopping,23.0,True
+LSTM,H2+S-SHAPE,3,early stopping,20.0,True
+LSTM,H2+S-SHAPE,4,early stopping,48.0,True
+LSTM,H2+S-VIS,0,early stopping,37.0,True
+LSTM,H2+S-VIS,1,early stopping,45.0,True
+LSTM,H2+S-VIS,2,early stopping,42.0,True
+LSTM,H2+S-VIS,3,early stopping,23.0,True
+LSTM,H2+S-VIS,4,early stopping,36.0,True
+LSTM,H5+S-ACTOR,0,early stopping,20.0,True
+LSTM,H5+S-ACTOR,1,early stopping,22.0,True
+LSTM,H5+S-ACTOR,2,early stopping,14.0,True
+LSTM,H5+S-ACTOR,3,early stopping,19.0,True
+LSTM,H5+S-ACTOR,4,early stopping,23.0,True
+LSTM,H5+S-LOCAL,0,early stopping,23.0,True
+LSTM,H5+S-LOCAL,1,early stopping,21.0,True
+LSTM,H5+S-LOCAL,2,early stopping,26.0,True
+LSTM,H5+S-LOCAL,3,early stopping,34.0,True
+LSTM,H5+S-LOCAL,4,early stopping,19.0,True
+LSTM,H5+S-DIRECTIONAL,0,early stopping,25.0,True
+LSTM,H5+S-DIRECTIONAL,1,early stopping,20.0,True
+LSTM,H5+S-DIRECTIONAL,2,early stopping,23.0,True
+LSTM,H5+S-DIRECTIONAL,3,early stopping,24.0,True
+LSTM,H5+S-DIRECTIONAL,4,early stopping,25.0,True
+LSTM,H5+S-SHAPE,0,early stopping,21.0,True
+LSTM,H5+S-SHAPE,1,early stopping,24.0,True
+LSTM,H5+S-SHAPE,2,early stopping,23.0,True
+LSTM,H5+S-SHAPE,3,early stopping,25.0,True
+LSTM,H5+S-SHAPE,4,early stopping,21.0,True
+LSTM,H5+S-VIS,0,early stopping,20.0,True
+LSTM,H5+S-VIS,1,early stopping,13.0,True
+LSTM,H5+S-VIS,2,early stopping,18.0,True
+LSTM,H5+S-VIS,3,early stopping,20.0,True
+LSTM,H5+S-VIS,4,early stopping,19.0,True
+LSTM,H1+S-GEO,0,early stopping,31.0,True
+LSTM,H1+S-GEO,1,early stopping,51.0,True
+LSTM,H1+S-GEO,2,early stopping,48.0,True
+LSTM,H1+S-GEO,3,early stopping,32.0,True
+LSTM,H1+S-GEO,4,early stopping,33.0,True
+LSTM,H1+S-GEO+S-VIS,0,early stopping,30.0,True
+LSTM,H1+S-GEO+S-VIS,1,early stopping,33.0,True
+LSTM,H1+S-GEO+S-VIS,2,early stopping,41.0,True
+LSTM,H1+S-GEO+S-VIS,3,early stopping,20.0,True
+LSTM,H1+S-GEO+S-VIS,4,early stopping,36.0,True
+LSTM,H2+S-GEO,0,early stopping,24.0,True
+LSTM,H2+S-GEO,1,early stopping,16.0,True
+LSTM,H2+S-GEO,2,early stopping,34.0,True
+LSTM,H2+S-GEO,3,early stopping,30.0,True
+LSTM,H2+S-GEO,4,early stopping,14.0,True
+LSTM,H2+S-GEO+S-VIS,0,early stopping,28.0,True
+LSTM,H2+S-GEO+S-VIS,1,early stopping,16.0,True
+LSTM,H2+S-GEO+S-VIS,2,early stopping,35.0,True
+LSTM,H2+S-GEO+S-VIS,3,early stopping,46.0,True
+LSTM,H2+S-GEO+S-VIS,4,early stopping,18.0,True
+LSTM,H5+S-GEO,0,early stopping,15.0,True
+LSTM,H5+S-GEO,1,early stopping,15.0,True
+LSTM,H5+S-GEO,2,early stopping,19.0,True
+LSTM,H5+S-GEO,3,early stopping,17.0,True
+LSTM,H5+S-GEO,4,early stopping,23.0,True
+LSTM,H5+S-GEO+S-VIS,0,early stopping,18.0,True
+LSTM,H5+S-GEO+S-VIS,1,early stopping,22.0,True
+LSTM,H5+S-GEO+S-VIS,2,early stopping,21.0,True
+LSTM,H5+S-GEO+S-VIS,3,early stopping,29.0,True
+LSTM,H5+S-GEO+S-VIS,4,early stopping,21.0,True
+FusionHead,S-ACTOR,0,early stopping,22.0,True
+FusionHead,S-ACTOR,1,early stopping,27.0,True
+FusionHead,S-ACTOR,2,early stopping,37.0,True
+FusionHead,S-ACTOR,3,early stopping,24.0,True
+FusionHead,S-ACTOR,4,early stopping,45.0,True
+FusionHead,S-LOCAL,0,early stopping,34.0,True
+FusionHead,S-LOCAL,1,early stopping,33.0,True
+FusionHead,S-LOCAL,2,early stopping,56.0,False
+FusionHead,S-LOCAL,3,early stopping,46.0,True
+FusionHead,S-LOCAL,4,early stopping,35.0,True
+FusionHead,S-DIRECTIONAL,0,early stopping,37.0,True
+FusionHead,S-DIRECTIONAL,1,early stopping,38.0,True
+FusionHead,S-DIRECTIONAL,2,early stopping,60.0,False
+FusionHead,S-DIRECTIONAL,3,early stopping,48.0,True
+FusionHead,S-DIRECTIONAL,4,early stopping,42.0,True
+FusionHead,S-SHAPE,0,early stopping,50.0,True
+FusionHead,S-SHAPE,1,early stopping,41.0,True
+FusionHead,S-SHAPE,2,early stopping,38.0,True
+FusionHead,S-SHAPE,3,early stopping,54.0,True
+FusionHead,S-SHAPE,4,early stopping,35.0,True
+FusionHead,S-VIS,0,early stopping,19.0,True
+FusionHead,S-VIS,1,early stopping,20.0,True
+FusionHead,S-VIS,2,early stopping,28.0,True
+FusionHead,S-VIS,3,early stopping,32.0,True
+FusionHead,S-VIS,4,early stopping,21.0,True
+FusionHead,S-GEO,0,early stopping,55.0,True
+FusionHead,S-GEO,1,early stopping,60.0,False
+FusionHead,S-GEO,2,early stopping,57.0,False
+FusionHead,S-GEO,3,early stopping,50.0,True
+FusionHead,S-GEO,4,early stopping,46.0,True
+FusionHead,S-GEO+S-VIS,0,early stopping,40.0,True
+FusionHead,S-GEO+S-VIS,1,early stopping,47.0,True
+FusionHead,S-GEO+S-VIS,2,early stopping,49.0,True
+FusionHead,S-GEO+S-VIS,3,early stopping,48.0,True
+FusionHead,S-GEO+S-VIS,4,early stopping,60.0,False
+HMM,H1,0,HMM Baum-Welch,200.0,False
+HMM,H1,1,HMM Baum-Welch,200.0,False
+HMM,H1,2,HMM Baum-Welch,200.0,False
+HMM,H1,3,HMM Baum-Welch,200.0,False
+HMM,H1,4,HMM Baum-Welch,200.0,False
+HMM,H2,0,HMM Baum-Welch,200.0,False
+HMM,H2,1,HMM Baum-Welch,200.0,False
+HMM,H2,2,HMM Baum-Welch,200.0,False
+HMM,H2,3,HMM Baum-Welch,200.0,False
+HMM,H2,4,HMM Baum-Welch,200.0,False
+HMM,H5,0,HMM Baum-Welch,200.0,False
+HMM,H5,1,HMM Baum-Welch,200.0,False
+HMM,H5,2,HMM Baum-Welch,200.0,False
+HMM,H5,3,HMM Baum-Welch,200.0,False
+HMM,H5,4,HMM Baum-Welch,200.0,False
+HMM,H1+S-DISC-ZONE,0,HMM Baum-Welch,86.0,True
+HMM,H1+S-DISC-ZONE,1,HMM Baum-Welch,68.0,True
+HMM,H1+S-DISC-ZONE,2,HMM Baum-Welch,75.0,True
+HMM,H1+S-DISC-ZONE,3,HMM Baum-Welch,66.0,True
+HMM,H1+S-DISC-ZONE,4,HMM Baum-Welch,75.0,True
+HMM,H2+S-DISC-ZONE,0,HMM Baum-Welch,86.0,True
+HMM,H2+S-DISC-ZONE,1,HMM Baum-Welch,68.0,True
+HMM,H2+S-DISC-ZONE,2,HMM Baum-Welch,75.0,True
+HMM,H2+S-DISC-ZONE,3,HMM Baum-Welch,66.0,True
+HMM,H2+S-DISC-ZONE,4,HMM Baum-Welch,75.0,True
+HMM,H5+S-DISC-ZONE,0,HMM Baum-Welch,86.0,True
+HMM,H5+S-DISC-ZONE,1,HMM Baum-Welch,68.0,True
+HMM,H5+S-DISC-ZONE,2,HMM Baum-Welch,75.0,True
+HMM,H5+S-DISC-ZONE,3,HMM Baum-Welch,66.0,True
+HMM,H5+S-DISC-ZONE,4,HMM Baum-Welch,75.0,True

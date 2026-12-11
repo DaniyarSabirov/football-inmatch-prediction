@@ -1,0 +1,13 @@
+{
+ "check": "LSTM H1 fold 0",
+ "torch_threads_now": 1,
+ "torch_threads_stored": 2,
+ "best_epoch_now": 15,
+ "best_epoch_stored": 15,
+ "max_abs_dp": 0.0,
+ "sha256_now": "c6395ec13f59dc1e826598ab083bc8905502e9558313a89261f72e4b74703e9b",
+ "sha256_stored": "c6395ec13f59dc1e826598ab083bc8905502e9558313a89261f72e4b74703e9b",
+ "seconds_now": 211.0420316250238,
+ "seconds_stored": 400.4022114170075,
+ "bitwise_identical": true
+}

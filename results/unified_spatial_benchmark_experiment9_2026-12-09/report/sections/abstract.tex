@@ -1,0 +1,32 @@
+We benchmark eight model families on the canonical task \texttt{actions15\_360current\_v1}: frequency,
+Markov, naive Bayes, spatial Markov, HMM, multinomial logistic regression (MLR), XGBoost, MLP, LSTM,
+Random Forest and hybrid naive Bayes, with their variants. The task has 690{,}147 rows from 304 matches,
+5~match-grouped folds and 15 next-event classes. Each family is trained with history windows
+$w\in\{1,2,5\}$ and 31 continuous spatial feature configurations derived from the StatsBomb~360 snapshot of
+the current event, plus discrete spatial states. The protocol is the same for every family: rows,
+hyperparameter selection by nested inner CV, and metrics.
+
+Adding the geometric feature set S-GEO lowers the strict out-of-fold log loss of every discriminative
+family, at every window, by 0.076--0.159~nats (7--14\,\%). Each of the nine registered tests for MLP, LSTM
+and RF-mix gives a 95\,\% match-bootstrap interval that excludes zero, with Holm-adjusted $p<0.001$.
+The best cells are:
+\begin{itemize}
+\item MLP with H5+S-GEO+S-VIS: 0.9376~nats.
+\item XGBoost with the same features: 0.9387~nats.
+\item The best history-only model, LSTM-H5: 1.0514~nats.
+\end{itemize}
+One spatial snapshot plus the current event (H1+S-GEO) beats five events of history without space for
+every discriminative family, by 0.041--0.055~nats. S-VIS adds at most 0.002~nats on top of S-GEO.
+
+Hybrid naive Bayes is the exception. Its class-conditional independence assumption fails badly on the 40
+correlated S-GEO columns, so adding them \emph{raises} its loss by 0.63--0.75~nats even after temperature
+scaling. An independent refit from the model definition reproduces this exactly.
+
+Two independent audits confirm the computations:
+\begin{itemize}
+\item audit~1 rebuilt the inputs (history windows, discrete states, feature groups, preprocessing) and the
+  MLP, LSTM, HMM, HNB and RF-mix probability computations with separate code, and passed 99/99 checks;
+\item audit~2 reconstructed every metric, comparison and Holm adjustment from the stored predictions, with
+  a maximum metric deviation of $4.4\times10^{-16}$.
+\end{itemize}
+No final-test match was read.

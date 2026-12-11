@@ -1,0 +1,47 @@
+{\tiny\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{lcccccccccccccccc}
+\caption{Coverage of the continuous matrix (tables 4--5): T trained in experiment 9, R8 re-used from experiment 8, RU re-used from the unified benchmark, P pending, F failed, $\cdot$ not applicable (reasons in model\_feature\_compatibility.csv).}\label{tab:coverage}\\
+\toprule
+configuration & \rotatebox{90}{FREQ} & \rotatebox{90}{MARKOV} & \rotatebox{90}{NB} & \rotatebox{90}{SMARKOV} & \rotatebox{90}{HMM} & \rotatebox{90}{MLR} & \rotatebox{90}{XGB} & \rotatebox{90}{MLP} & \rotatebox{90}{LSTM} & \rotatebox{90}{FusionHead} & \rotatebox{90}{RF-orig} & \rotatebox{90}{RF-mix} & \rotatebox{90}{HNB-hist} & \rotatebox{90}{HNB-hist-T} & \rotatebox{90}{HNB-gauss} & \rotatebox{90}{HNB-gauss-T} \\
+\midrule
+\endfirsthead
+\toprule
+configuration & \rotatebox{90}{FREQ} & \rotatebox{90}{MARKOV} & \rotatebox{90}{NB} & \rotatebox{90}{SMARKOV} & \rotatebox{90}{HMM} & \rotatebox{90}{MLR} & \rotatebox{90}{XGB} & \rotatebox{90}{MLP} & \rotatebox{90}{LSTM} & \rotatebox{90}{FusionHead} & \rotatebox{90}{RF-orig} & \rotatebox{90}{RF-mix} & \rotatebox{90}{HNB-hist} & \rotatebox{90}{HNB-hist-T} & \rotatebox{90}{HNB-gauss} & \rotatebox{90}{HNB-gauss-T} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+none & RU & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+H1 & $\cdot$ & RU & RU & $\cdot$ & T & R8 & R8 & T & T & $\cdot$ & T & T & T & T & T & T \\
+H2 & $\cdot$ & RU & RU & $\cdot$ & T & R8 & R8 & T & T & $\cdot$ & T & T & T & T & T & T \\
+H5 & $\cdot$ & RU & RU & $\cdot$ & T & R8 & R8 & T & T & $\cdot$ & T & T & T & T & T & T \\
+S-ACTOR & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & T & T & T & $\cdot$ & T & T & T & T & T & T & T \\
+S-LOCAL & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & T & T & T & $\cdot$ & T & T & T & T & T & T & T \\
+S-DIRECTIONAL & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & T & T & T & $\cdot$ & T & T & T & T & T & T & T \\
+S-SHAPE & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & T & T & T & $\cdot$ & T & T & T & T & T & T & T \\
+S-VIS & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & T & T & T & $\cdot$ & T & T & T & T & T & T & T \\
+S-GEO & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & R8 & R8 & T & $\cdot$ & T & T & T & T & T & T & T \\
+S-GEO+S-VIS & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & T & T & T & $\cdot$ & T & T & T & T & T & T & T \\
+H1+S-ACTOR & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & R8 & R8 & T & T & $\cdot$ & T & T & T & T & T & T \\
+H1+S-LOCAL & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & R8 & R8 & T & T & $\cdot$ & T & T & T & T & T & T \\
+H1+S-DIRECTIONAL & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & R8 & R8 & T & T & $\cdot$ & T & T & T & T & T & T \\
+H1+S-SHAPE & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & R8 & R8 & T & T & $\cdot$ & T & T & T & T & T & T \\
+H1+S-VIS & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & R8 & R8 & T & T & $\cdot$ & T & T & T & T & T & T \\
+H2+S-ACTOR & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & T & T & T & T & $\cdot$ & T & T & T & T & T & T \\
+H2+S-LOCAL & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & T & T & T & T & $\cdot$ & T & T & T & T & T & T \\
+H2+S-DIRECTIONAL & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & T & T & T & T & $\cdot$ & T & T & T & T & T & T \\
+H2+S-SHAPE & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & T & T & T & T & $\cdot$ & T & T & T & T & T & T \\
+H2+S-VIS & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & T & T & T & T & $\cdot$ & T & T & T & T & T & T \\
+H5+S-ACTOR & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & T & T & T & T & $\cdot$ & T & T & T & T & T & T \\
+H5+S-LOCAL & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & T & T & T & T & $\cdot$ & T & T & T & T & T & T \\
+H5+S-DIRECTIONAL & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & T & T & T & T & $\cdot$ & T & T & T & T & T & T \\
+H5+S-SHAPE & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & T & T & T & T & $\cdot$ & T & T & T & T & T & T \\
+H5+S-VIS & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & R8 & R8 & T & T & $\cdot$ & T & T & T & T & T & T \\
+H1+S-GEO & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & R8 & R8 & T & T & $\cdot$ & T & T & T & T & T & T \\
+H1+S-GEO+S-VIS & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & T & T & T & T & $\cdot$ & T & T & T & T & T & T \\
+H2+S-GEO & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & R8 & R8 & T & T & $\cdot$ & T & T & T & T & T & T \\
+H2+S-GEO+S-VIS & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & T & T & T & T & $\cdot$ & T & T & T & T & T & T \\
+H5+S-GEO & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & R8 & R8 & T & T & $\cdot$ & T & T & T & T & T & T \\
+H5+S-GEO+S-VIS & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & R8 & R8 & T & T & $\cdot$ & T & T & T & T & T & T \\
+\end{longtable}
+}

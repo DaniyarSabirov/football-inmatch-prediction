@@ -1,0 +1,370 @@
+variant,feature_configuration,matrix,reason_not_applicable,kind
+FREQ,H1,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H2,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H5,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,S-ACTOR,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,S-LOCAL,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,S-DIRECTIONAL,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,S-SHAPE,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,S-VIS,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,S-GEO,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,S-GEO+S-VIS,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H1+S-ACTOR,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H1+S-LOCAL,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H1+S-DIRECTIONAL,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H1+S-SHAPE,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H1+S-VIS,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H2+S-ACTOR,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H2+S-LOCAL,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H2+S-DIRECTIONAL,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H2+S-SHAPE,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H2+S-VIS,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H5+S-ACTOR,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H5+S-LOCAL,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H5+S-DIRECTIONAL,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H5+S-SHAPE,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H5+S-VIS,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H1+S-GEO,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H1+S-GEO+S-VIS,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H2+S-GEO,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H2+S-GEO+S-VIS,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H5+S-GEO,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H5+S-GEO+S-VIS,continuous,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,S-DISC-ZONE,S-DISC,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H1+S-DISC-ZONE,S-DISC,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H2+S-DISC-ZONE,S-DISC,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H5+S-DISC-ZONE,S-DISC,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,S-DISC-PRESS,S-DISC,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H1+S-DISC-PRESS,S-DISC,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H2+S-DISC-PRESS,S-DISC,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H5+S-DISC-PRESS,S-DISC,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,S-DISC-ZP,S-DISC,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H1+S-DISC-ZP,S-DISC,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H2+S-DISC-ZP,S-DISC,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+FREQ,H5+S-DISC-ZP,S-DISC,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),not applicable
+MARKOV,none,continuous,empty input (only the unconditional frequency has no input),not applicable
+MARKOV,S-ACTOR,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,S-LOCAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,S-DIRECTIONAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,S-SHAPE,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,S-GEO,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,S-GEO+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,H1+S-ACTOR,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,H1+S-LOCAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,H1+S-DIRECTIONAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,H1+S-SHAPE,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,H1+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,H2+S-ACTOR,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,H2+S-LOCAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,H2+S-DIRECTIONAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,H2+S-SHAPE,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,H2+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,H5+S-ACTOR,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,H5+S-LOCAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,H5+S-DIRECTIONAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,H5+S-SHAPE,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,H5+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,H1+S-GEO,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,H1+S-GEO+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,H2+S-GEO,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,H2+S-GEO+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,H5+S-GEO,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,H5+S-GEO+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),not applicable
+MARKOV,S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MARKOV,H1+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MARKOV,H2+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MARKOV,H5+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MARKOV,S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MARKOV,H1+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MARKOV,H2+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MARKOV,H5+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MARKOV,S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MARKOV,H1+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MARKOV,H2+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MARKOV,H5+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+SMARKOV,none,continuous,empty input (only the unconditional frequency has no input),not applicable
+SMARKOV,H1,continuous,SMARKOV without q(s_t) is the original Markov chain (cell = MARKOV),not applicable
+SMARKOV,H2,continuous,SMARKOV without q(s_t) is the original Markov chain (cell = MARKOV),not applicable
+SMARKOV,H5,continuous,SMARKOV without q(s_t) is the original Markov chain (cell = MARKOV),not applicable
+SMARKOV,S-ACTOR,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,S-LOCAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,S-DIRECTIONAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,S-SHAPE,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,S-GEO,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,S-GEO+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,H1+S-ACTOR,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,H1+S-LOCAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,H1+S-DIRECTIONAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,H1+S-SHAPE,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,H1+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,H2+S-ACTOR,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,H2+S-LOCAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,H2+S-DIRECTIONAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,H2+S-SHAPE,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,H2+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,H5+S-ACTOR,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,H5+S-LOCAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,H5+S-DIRECTIONAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,H5+S-SHAPE,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,H5+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,H1+S-GEO,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,H1+S-GEO+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,H2+S-GEO,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,H2+S-GEO+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,H5+S-GEO,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+SMARKOV,H5+S-GEO+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),not applicable
+MLR,none,continuous,empty input (only the unconditional frequency has no input),not applicable
+MLR,S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLR,H1+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLR,H2+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLR,H5+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLR,S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLR,H1+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLR,H2+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLR,H5+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLR,S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLR,H1+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLR,H2+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLR,H5+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+XGB,none,continuous,empty input (only the unconditional frequency has no input),not applicable
+XGB,S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+XGB,H1+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+XGB,H2+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+XGB,H5+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+XGB,S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+XGB,H1+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+XGB,H2+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+XGB,H5+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+XGB,S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+XGB,H1+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+XGB,H2+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+XGB,H5+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLP,none,continuous,empty input (only the unconditional frequency has no input),not applicable
+MLP,S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLP,H1+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLP,H2+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLP,H5+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLP,S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLP,H1+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLP,H2+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLP,H5+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLP,S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLP,H1+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLP,H2+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+MLP,H5+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+LSTM,none,continuous,empty input (only the unconditional frequency has no input),not applicable
+LSTM,S-ACTOR,continuous,no event sequence in a spatial-only configuration (comparator: FusionHead),not applicable
+LSTM,S-LOCAL,continuous,no event sequence in a spatial-only configuration (comparator: FusionHead),not applicable
+LSTM,S-DIRECTIONAL,continuous,no event sequence in a spatial-only configuration (comparator: FusionHead),not applicable
+LSTM,S-SHAPE,continuous,no event sequence in a spatial-only configuration (comparator: FusionHead),not applicable
+LSTM,S-VIS,continuous,no event sequence in a spatial-only configuration (comparator: FusionHead),not applicable
+LSTM,S-GEO,continuous,no event sequence in a spatial-only configuration (comparator: FusionHead),not applicable
+LSTM,S-GEO+S-VIS,continuous,no event sequence in a spatial-only configuration (comparator: FusionHead),not applicable
+LSTM,S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+LSTM,H1+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+LSTM,H2+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+LSTM,H5+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+LSTM,S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+LSTM,H1+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+LSTM,H2+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+LSTM,H5+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+LSTM,S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+LSTM,H1+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+LSTM,H2+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+LSTM,H5+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+FusionHead,none,continuous,empty input (only the unconditional frequency has no input),not applicable
+FusionHead,H1,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H2,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H5,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H1+S-ACTOR,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H1+S-LOCAL,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H1+S-DIRECTIONAL,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H1+S-SHAPE,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H1+S-VIS,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H2+S-ACTOR,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H2+S-LOCAL,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H2+S-DIRECTIONAL,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H2+S-SHAPE,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H2+S-VIS,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H5+S-ACTOR,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H5+S-LOCAL,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H5+S-DIRECTIONAL,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H5+S-SHAPE,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H5+S-VIS,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H1+S-GEO,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H1+S-GEO+S-VIS,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H2+S-GEO,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H2+S-GEO+S-VIS,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H5+S-GEO,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,H5+S-GEO+S-VIS,continuous,variant has no history input (spatial-only comparator),not applicable
+FusionHead,S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+FusionHead,H1+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+FusionHead,H2+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+FusionHead,H5+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+FusionHead,S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+FusionHead,H1+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+FusionHead,H2+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+FusionHead,H5+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+FusionHead,S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+FusionHead,H1+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+FusionHead,H2+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+FusionHead,H5+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-orig,none,continuous,empty input (only the unconditional frequency has no input),not applicable
+RF-orig,S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-orig,H1+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-orig,H2+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-orig,H5+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-orig,S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-orig,H1+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-orig,H2+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-orig,H5+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-orig,S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-orig,H1+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-orig,H2+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-orig,H5+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-mix,none,continuous,empty input (only the unconditional frequency has no input),not applicable
+RF-mix,S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-mix,H1+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-mix,H2+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-mix,H5+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-mix,S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-mix,H1+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-mix,H2+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-mix,H5+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-mix,S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-mix,H1+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-mix,H2+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+RF-mix,H5+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+NB,none,continuous,empty input (only the unconditional frequency has no input),not applicable
+NB,S-ACTOR,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,S-LOCAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,S-DIRECTIONAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,S-SHAPE,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,S-GEO,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,S-GEO+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,H1+S-ACTOR,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,H1+S-LOCAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,H1+S-DIRECTIONAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,H1+S-SHAPE,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,H1+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,H2+S-ACTOR,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,H2+S-LOCAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,H2+S-DIRECTIONAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,H2+S-SHAPE,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,H2+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,H5+S-ACTOR,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,H5+S-LOCAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,H5+S-DIRECTIONAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,H5+S-SHAPE,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,H5+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,H1+S-GEO,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,H1+S-GEO+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,H2+S-GEO,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,H2+S-GEO+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,H5+S-GEO,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,H5+S-GEO+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),not applicable
+NB,S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+NB,H1+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+NB,H2+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+NB,H5+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+NB,S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+NB,H1+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+NB,H2+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+NB,H5+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+NB,S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+NB,H1+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+NB,H2+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+NB,H5+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist,none,continuous,empty input (only the unconditional frequency has no input),not applicable
+HNB-hist,S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist,H1+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist,H2+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist,H5+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist,S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist,H1+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist,H2+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist,H5+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist,S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist,H1+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist,H2+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist,H5+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss,none,continuous,empty input (only the unconditional frequency has no input),not applicable
+HNB-gauss,S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss,H1+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss,H2+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss,H5+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss,S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss,H1+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss,H2+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss,H5+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss,S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss,H1+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss,H2+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss,H5+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist-T,none,continuous,empty input (only the unconditional frequency has no input),not applicable
+HNB-hist-T,S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist-T,H1+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist-T,H2+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist-T,H5+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist-T,S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist-T,H1+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist-T,H2+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist-T,H5+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist-T,S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist-T,H1+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist-T,H2+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-hist-T,H5+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss-T,none,continuous,empty input (only the unconditional frequency has no input),not applicable
+HNB-gauss-T,S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss-T,H1+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss-T,H2+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss-T,H5+S-DISC-ZONE,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss-T,S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss-T,H1+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss-T,H2+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss-T,H5+S-DISC-PRESS,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss-T,S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss-T,H1+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss-T,H2+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HNB-gauss-T,H5+S-DISC-ZP,S-DISC,discrete S-DISC representations are registered only for the count-based adapted families,not applicable
+HMM,none,continuous,empty input (only the unconditional frequency has no input),not applicable
+HMM,S-ACTOR,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,S-LOCAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,S-DIRECTIONAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,S-SHAPE,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,S-GEO,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,S-GEO+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,H1+S-ACTOR,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,H1+S-LOCAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,H1+S-DIRECTIONAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,H1+S-SHAPE,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,H1+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,H2+S-ACTOR,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,H2+S-LOCAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,H2+S-DIRECTIONAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,H2+S-SHAPE,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,H2+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,H5+S-ACTOR,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,H5+S-LOCAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,H5+S-DIRECTIONAL,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,H5+S-SHAPE,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,H5+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,H1+S-GEO,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,H1+S-GEO+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,H2+S-GEO,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,H2+S-GEO+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,H5+S-GEO,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,H5+S-GEO+S-VIS,continuous,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),not applicable
+HMM,S-DISC-ZONE,S-DISC,the model needs an event sequence (no history in this configuration),not applicable
+HMM,S-DISC-PRESS,S-DISC,the HMM zone emission is registered for S-DISC-ZONE only,not applicable
+HMM,H1+S-DISC-PRESS,S-DISC,the HMM zone emission is registered for S-DISC-ZONE only,not applicable
+HMM,H2+S-DISC-PRESS,S-DISC,the HMM zone emission is registered for S-DISC-ZONE only,not applicable
+HMM,H5+S-DISC-PRESS,S-DISC,the HMM zone emission is registered for S-DISC-ZONE only,not applicable
+HMM,S-DISC-ZP,S-DISC,the HMM zone emission is registered for S-DISC-ZONE only,not applicable
+HMM,H1+S-DISC-ZP,S-DISC,the HMM zone emission is registered for S-DISC-ZONE only,not applicable
+HMM,H2+S-DISC-ZP,S-DISC,the HMM zone emission is registered for S-DISC-ZONE only,not applicable
+HMM,H5+S-DISC-ZP,S-DISC,the HMM zone emission is registered for S-DISC-ZONE only,not applicable

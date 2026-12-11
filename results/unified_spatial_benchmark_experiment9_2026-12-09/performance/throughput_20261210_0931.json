@@ -1,0 +1,128 @@
+{
+ "generated": "2026-12-10T09:31:12",
+ "families": {
+  "HMM": {
+   "tasks": 30,
+   "done": 30,
+   "remaining": 0,
+   "remaining_by_arm": {
+    "primary": 0
+   },
+   "median_recent_fold_seconds": 62.315685542009305,
+   "median_seconds_by_torch_threads": {},
+   "folds_completed_last_hour": 0,
+   "live_lanes": 0,
+   "remaining_hours_with_live_lanes": 0.0
+  },
+  "HNB": {
+   "tasks": 185,
+   "done": 185,
+   "remaining": 0,
+   "remaining_by_arm": {
+    "exploratory": 0,
+    "primary": 0
+   },
+   "median_recent_fold_seconds": 158.68694316601614,
+   "median_seconds_by_torch_threads": {},
+   "folds_completed_last_hour": 0,
+   "live_lanes": 0,
+   "remaining_hours_with_live_lanes": 0.0
+  },
+  "LSTM": {
+   "tasks": 220,
+   "done": 187,
+   "remaining": 33,
+   "remaining_by_arm": {
+    "exploratory": 25,
+    "primary": 0,
+    "seed_sensitivity": 8,
+    "tuning_sensitivity": 0
+   },
+   "median_recent_fold_seconds": 1105.1646127089916,
+   "median_seconds_by_torch_threads": {
+    "2": 686.4861422909889,
+    "1": 370.0702479580068
+   },
+   "folds_completed_last_hour": 10,
+   "live_lanes": 3,
+   "remaining_hours_with_live_lanes": 3.376891872166363
+  },
+  "MLP": {
+   "tasks": 225,
+   "done": 225,
+   "remaining": 0,
+   "remaining_by_arm": {
+    "exploratory": 0,
+    "primary": 0,
+    "seed_sensitivity": 0,
+    "tuning_sensitivity": 0
+   },
+   "median_recent_fold_seconds": 155.95686920799199,
+   "median_seconds_by_torch_threads": {
+    "1": 117.74805870799173,
+    "2": 239.1397744170099
+   },
+   "folds_completed_last_hour": 0,
+   "live_lanes": 0,
+   "remaining_hours_with_live_lanes": 0.0
+  },
+  "MLR": {
+   "tasks": 85,
+   "done": 85,
+   "remaining": 0,
+   "remaining_by_arm": {
+    "primary": 0
+   },
+   "median_recent_fold_seconds": 359.5508375419886,
+   "median_seconds_by_torch_threads": {},
+   "folds_completed_last_hour": 0,
+   "live_lanes": 0,
+   "remaining_hours_with_live_lanes": 0.0
+  },
+  "RF": {
+   "tasks": 195,
+   "done": 177,
+   "remaining": 18,
+   "remaining_by_arm": {
+    "exploratory": 8,
+    "primary": 0,
+    "rf_lambda_inner_cv": 10
+   },
+   "median_recent_fold_seconds": 562.5232695409795,
+   "median_seconds_by_torch_threads": {},
+   "folds_completed_last_hour": 21,
+   "live_lanes": 3,
+   "remaining_hours_with_live_lanes": 2.239675980579826
+  },
+  "SMARKOV": {
+   "tasks": 60,
+   "done": 60,
+   "remaining": 0,
+   "remaining_by_arm": {
+    "primary": 0
+   },
+   "median_recent_fold_seconds": 11.329048666986637,
+   "median_seconds_by_torch_threads": {},
+   "folds_completed_last_hour": 0,
+   "live_lanes": 0,
+   "remaining_hours_with_live_lanes": 0.0
+  },
+  "XGB": {
+   "tasks": 85,
+   "done": 85,
+   "remaining": 0,
+   "remaining_by_arm": {
+    "primary": 0
+   },
+   "median_recent_fold_seconds": 698.1967825840111,
+   "median_seconds_by_torch_threads": {},
+   "folds_completed_last_hour": 0,
+   "live_lanes": 0,
+   "remaining_hours_with_live_lanes": 0.0
+  }
+ },
+ "live_running_workers": {
+  "RF": 3,
+  "LSTM": 3
+ }
+}

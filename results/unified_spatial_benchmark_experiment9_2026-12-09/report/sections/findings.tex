@@ -1,0 +1,95 @@
+All numbers are strict out-of-fold log losses in nats on the 690{,}147 canonical rows. Lower is better;
+$\Delta$ denotes reference minus comparison, so a positive value is an improvement. Intervals are 95\,\%
+paired match bootstraps (1{,}000 replicates, seed~7). Source tables: \texttt{model\_comparison.csv},
+\texttt{comparisons.csv}, \texttt{spatial\_improvements.csv}.
+
+\paragraph{F1. Space helps every discriminative family at every window.}
+Adding S-GEO to the history window gives the following $\Delta_{m,w}$:
+\begin{itemize}
+\item XGB: $+0.157 / +0.124 / +0.114$ for $w=1/2/5$;
+\item MLP: $+0.159 / +0.125 / +0.114$;
+\item LSTM: $+0.150 / +0.120 / +0.108$;
+\item RF-mix: $+0.146 / +0.123 / +0.093$;
+\item MLR: $+0.097 / +0.082 / +0.076$.
+\end{itemize}
+The relative improvement $R_{m,w}$ is 7--14\,\%. All 15 intervals exclude zero, and the loss improves in every one of the 304 matches
+in all 15 cells.
+
+The registered Holm family has 12 tests: MLP, LSTM, RF-mix and HNB-hist $\times\,w\in\{1,2,5\}$.
+\begin{itemize}
+\item For MLP, LSTM and RF-mix (9 tests), the intervals lie well above zero and the Holm-adjusted
+  $p<0.001$. This is the resolution of 1{,}000 bootstrap replicates; no replicate had the opposite sign.
+\item For HNB-hist (3 tests), the effect is significant in the \emph{opposite} direction (F5).
+\end{itemize}
+The improvement shrinks as $w$ grows. Part of what the snapshot carries is also visible in a longer
+history, but most of it is not: even at $w=5$ space is worth about 0.11~nats to the flexible models.
+
+\paragraph{F2. One snapshot beats four extra history events.}
+H1+S-GEO is better than H5 (history only) for every discriminative family:
+\begin{itemize}
+\item MLR $+0.041$, XGB $+0.050$, MLP $+0.052$, LSTM $+0.042$, RF-mix $+0.055$~nats;
+\item at least 97.7\,\% of matches improve.
+\end{itemize}
+Going from H2+S-GEO to H5+S-GEO adds only about 0.004--0.006~nats for MLR, XGB, MLP and LSTM. For RF-mix
+it \emph{costs} 0.013~nats, consistent with RF's \texttt{max\_features=sqrt} sampling, where a wider
+one-hot history dilutes the spatial splits.
+
+\paragraph{F3. Ranking.}
+With spatial features the order at $w=5$ is:
+\begin{itemize}
+\item MLP 0.9376 (H5+S-GEO+S-VIS);
+\item XGB 0.9387 (same features);
+\item LSTM 0.9417;
+\item RF-mix 0.9748;
+\item MLR 1.0262;
+\item HNB-hist-T 1.8976.
+\end{itemize}
+MLP and XGB are statistically indistinguishable: at H5+S-GEO, MLP minus XGB is $-0.0004$ with interval
+$[-0.0010, 0.0003]$, and at H5 the difference is $-0.0001$. LSTM is 0.005~nats behind XGB with spatial
+input, and 0.001~nats ahead of it with history only. MLR's additive, linear form costs 0.088~nats against
+XGB once space is added, against 0.051 with history only. The spatial signal is therefore strongly
+non-linear and interactive.
+
+\paragraph{F4. Feature groups.}
+Added singly to H5, the groups rank the same way for every discriminative family:
+\begin{itemize}
+\item S-SHAPE: $+0.067$ to $+0.089$;
+\item S-DIRECTIONAL and S-LOCAL: $+0.060$ to $+0.075$;
+\item S-ACTOR: $+0.056$ to $+0.059$;
+\item S-VIS: $+0.030$ to $+0.043$;
+\item MLR is lower throughout, at $+0.018$ to $+0.046$.
+\end{itemize}
+The groups overlap strongly. In the exploratory leave-one-group-out analysis from H5+S-GEO+S-VIS, no single
+group costs more than 0.010~nats when removed. The largest costs are RF-mix S-LOCAL (0.0096), RF-mix
+S-ACTOR (0.0083) and LSTM S-LOCAL (0.0078). Removing S-DIRECTIONAL or S-SHAPE slightly \emph{improves}
+RF-mix (by 0.003 and 0.002). Given S-GEO, the
+visibility group S-VIS is worth at most 0.002~nats, and for RF-mix it is slightly negative at $w=1,2$.
+
+\paragraph{F5. Hybrid naive Bayes fails with spatial features.}
+\begin{itemize}
+\item Without space, HNB equals the original categorical NB, identical to $10^{-15}$ nats. It degrades with
+  the window (1.159 / 1.190 / 1.281) because the overlapping history positions are not independent given
+  the next event.
+\item With the 40 S-GEO columns its loss is 4.0--4.2~nats, against 1.596 for the frequency model. Mean
+  top-class confidence is 0.77, so the model is confidently wrong.
+\item Temperature scaling (fitted on inner-CV predictions, $T\approx5$) reduces the loss to 1.88--1.94,
+  which is still worse than history-only HNB and than the frequency model.
+\end{itemize}
+This is the double counting of strongly correlated evidence that the naive-Bayes factorisation implies. It
+is not a defect of the implementation. Audit~1 (check~K) refits HNB-hist and HNB-gauss from the definition
+with independent code, using its own cut points, counts and Gaussian likelihoods, and reproduces the stored
+probabilities to $\le1.4\times10^{-14}$.
+
+\paragraph{F6. Count-based and discrete spatial models.}
+\begin{itemize}
+\item Conditioning the Markov chain on the discrete zone-and-pressure state (SMARKOV, S-DISC-ZP) improves on
+  the original Markov chain by $+0.073 / +0.054 / +0.031$~nats.
+\item The same state alone improves on the frequency model by 0.077.
+\item This is about a quarter (at $w=5$) to a half (at $w=1$) of what continuous S-GEO gives XGB.
+\item The windowed HMM is worse than the Markov chain by 0.043--0.079~nats, and its zone emission does not
+  help.
+\end{itemize}
+
+\paragraph{F7. Spatial-only models.}
+Without any event history, S-GEO alone beats the frequency model by about 0.22~nats (MLP 0.219, XGB 0.217).
+That is about half of what the identity of the current event provides (FREQ to H1: 0.438~nats).

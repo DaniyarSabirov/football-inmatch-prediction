@@ -1,0 +1,71 @@
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lrrrr}
+\caption{Calibration (table 18; 15 equal-width bins).}\label{tab:calibration}\\
+\toprule
+variant & configuration & top-label ECE & MCE & class-wise ECE \\
+\midrule
+\endfirsthead
+\toprule
+variant & configuration & top-label ECE & MCE & class-wise ECE \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+MARKOV & H1 & 0.0002 & 0.0062 & 0.00003 \\
+MARKOV & H5 & 0.0018 & 0.1127 & 0.00104 \\
+NB & H1 & 0.0002 & 0.0065 & 0.00003 \\
+NB & H5 & 0.1095 & 0.2309 & 0.01690 \\
+HMM & H1 & 0.0160 & 0.1805 & 0.00298 \\
+HMM & H5 & 0.0122 & 0.1212 & 0.00227 \\
+MLR & H1 & 0.0002 & 0.0064 & 0.00003 \\
+MLR & H1+S-GEO & 0.0174 & 0.0271 & 0.00236 \\
+MLR & H5 & 0.0308 & 0.0832 & 0.00625 \\
+MLR & H5+S-GEO & 0.0099 & 0.0224 & 0.00430 \\
+MLR & H5+S-GEO+S-VIS & 0.0101 & 0.0236 & 0.00425 \\
+XGB & H1 & 0.0002 & 0.0061 & 0.00004 \\
+XGB & H1+S-GEO & 0.0035 & 0.0192 & 0.00085 \\
+XGB & H5 & 0.0017 & 0.0123 & 0.00043 \\
+XGB & H5+S-GEO & 0.0046 & 0.0116 & 0.00087 \\
+XGB & H5+S-GEO+S-VIS & 0.0047 & 0.0153 & 0.00097 \\
+MLP & H1 & 0.0043 & 0.0325 & 0.00092 \\
+MLP & H1+S-GEO & 0.0018 & 0.0066 & 0.00088 \\
+MLP & H5 & 0.0017 & 0.1428 & 0.00062 \\
+MLP & H5+S-GEO & 0.0028 & 0.0127 & 0.00068 \\
+MLP & H5+S-GEO+S-VIS & 0.0034 & 0.0340 & 0.00080 \\
+LSTM & H1 & 0.0042 & 0.0481 & 0.00082 \\
+LSTM & H1+S-GEO & 0.0059 & 0.0168 & 0.00103 \\
+LSTM & H5 & 0.0029 & 0.0892 & 0.00062 \\
+LSTM & H5+S-GEO & 0.0043 & 0.0121 & 0.00087 \\
+LSTM & H5+S-GEO+S-VIS & 0.0046 & 0.1260 & 0.00098 \\
+RF-orig & H1 & 0.0002 & 0.0064 & 0.00003 \\
+RF-orig & H1+S-GEO & 0.0145 & 0.0276 & 0.00315 \\
+RF-orig & H5 & 0.0167 & 0.0364 & 0.00354 \\
+RF-orig & H5+S-GEO & 0.0293 & 0.0474 & 0.00646 \\
+RF-orig & H5+S-GEO+S-VIS & 0.0288 & 0.0489 & 0.00644 \\
+RF-mix & H1 & 0.0002 & 0.0063 & 0.00003 \\
+RF-mix & H1+S-GEO & 0.0147 & 0.0282 & 0.00319 \\
+RF-mix & H5 & 0.0167 & 0.0364 & 0.00354 \\
+RF-mix & H5+S-GEO & 0.0295 & 0.0477 & 0.00649 \\
+RF-mix & H5+S-GEO+S-VIS & 0.0291 & 0.0490 & 0.00649 \\
+HNB-hist & H1 & 0.0002 & 0.0065 & 0.00003 \\
+HNB-hist & H1+S-GEO & 0.3385 & 0.4313 & 0.05700 \\
+HNB-hist & H5 & 0.1095 & 0.2309 & 0.01690 \\
+HNB-hist & H5+S-GEO & 0.3532 & 0.4703 & 0.05756 \\
+HNB-hist & H5+S-GEO+S-VIS & 0.3609 & 0.4830 & 0.05853 \\
+HNB-hist-T & H1 & 0.0002 & 0.0065 & 0.00003 \\
+HNB-hist-T & H1+S-GEO & 0.0839 & 0.8725 & 0.05284 \\
+HNB-hist-T & H5 & 0.0392 & 0.0978 & 0.01471 \\
+HNB-hist-T & H5+S-GEO & 0.0784 & 0.8621 & 0.05213 \\
+HNB-hist-T & H5+S-GEO+S-VIS & 0.0802 & 0.8651 & 0.05284 \\
+HNB-gauss & H1 & 0.0002 & 0.0065 & 0.00003 \\
+HNB-gauss & H1+S-GEO & 0.3455 & 0.4389 & 0.05839 \\
+HNB-gauss & H5 & 0.1095 & 0.2309 & 0.01690 \\
+HNB-gauss & H5+S-GEO & 0.3573 & 0.4728 & 0.05883 \\
+HNB-gauss & H5+S-GEO+S-VIS & 0.3813 & 0.5064 & 0.06225 \\
+HNB-gauss-T & H1 & 0.0002 & 0.0065 & 0.00003 \\
+HNB-gauss-T & H1+S-GEO & 0.0934 & 0.8361 & 0.05561 \\
+HNB-gauss-T & H5 & 0.0392 & 0.0978 & 0.01471 \\
+HNB-gauss-T & H5+S-GEO & 0.0857 & 0.8236 & 0.05466 \\
+HNB-gauss-T & H5+S-GEO+S-VIS & 0.0950 & 0.8249 & 0.05815 \\
+\end{longtable}
+}
