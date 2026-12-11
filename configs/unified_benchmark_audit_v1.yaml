@@ -1,0 +1,49 @@
+# Unified benchmark audit (2026-12-07). New configuration; no historical configuration is edited.
+# Task: actions15_360current_v1 (loader refuses drift). Folds: experiment 2's five match-grouped folds.
+experiment_name: unified_benchmark_audit_v1
+task_config: configs/actions15_360current_v1.yaml
+output_dir: results/unified_benchmark_audit_2026-12-07
+artefact_dir: data/interim/unified_benchmark_audit          # git-ignored: predictions, checkpoints, logs
+
+feature_configurations:                                      # window w = number of observed events incl. e_t
+  H1: {window: 1, historical_names: [F0, XGB-F0, logistic_F0, markov1]}
+  H2: {window: 2, historical_names: [XGB-H2, markov2]}
+  H5: {window: 5, historical_names: [XGB-H5, MLR-H5, MLP-H5, LSTM-H5, RF-H5]}
+
+# Candidate sets and training protocols are READ from the frozen historical configurations so that the
+# H1/H2 runs use exactly the protocol of the corresponding H5 run (same candidates, optimiser, early
+# stopping, stopping-subset matches and seed derivation). Their SHA-256 is recorded at run time.
+protocol_sources:
+  MLP: configs/mlp_h5_experiment6b_v1.yaml
+  LSTM: configs/lstm_h5_experiment6c_v1.yaml
+  RF: configs/random_forest_h5_experiment7_v1.yaml
+  XGB: configs/xgboost_experiment5_v1.yaml                 # not retrained (H1, H2, H5 exist; verified by re-prediction)
+
+# Settings of the families (re)fitted by the unified code (cheap; all nested CV over the outer training folds)
+frequency: {alpha: 1.0}                                    # as canonical baselines (not tuned)
+markov:
+  alpha_grid: [0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0]       # as canonical baselines
+  min_context_count: 20                                    # as canonical baselines (not tuned)
+naive_bayes:
+  variant: categorical                                     # one categorical feature per window position
+  alpha_grid: [0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0]
+mlr:
+  solver: newton-cholesky                                  # as experiment 6A (fit on count-weighted unique cells)
+  C_grid: [1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1, 1.0, 10.0, 100.0, 1000.0, 1.0e4]   # union of the baseline and 6A grids
+  max_iter: 500
+  tol: 1.0e-10
+rf_remedies:
+  mixture_lambda_grid: [1.0e-6, 1.0e-5, 1.0e-4, 1.0e-3, 3.0e-3, 1.0e-2, 3.0e-2, 0.1]
+  leaf_dirichlet_alpha_grid: [0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0]
+  clipping_thresholds: [1.0e-15, 1.0e-12, 1.0e-9, 1.0e-6, 1.0e-4]
+
+training_runtime:
+  max_parallel_workers: 5                                  # MacBook Air M1 (4P + 4E cores, 8 GB): 1 thread per worker
+  threads_per_worker: 1
+
+evaluation:
+  log_base: e                                              # natural logarithm (nats)
+  clipping_reference_epsilon: 2.220446049250313e-16        # float64 machine epsilon (sklearn 1.9 log_loss convention)
+  probability_tolerance: 1.0e-9
+  bootstrap_replicates: 1000
+  bootstrap_seed: 7                                        # identical to all canonical experiments

@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrrrcr}
+\toprule
+Historical label & Strict LL & Brier & Acc. & Macro-F1 & Shot AP & Matches report & Unified LL \\
+\midrule
+frequency & 1.59618 & 0.7116 & 0.4019 & 0.0382 & 0.0103 & yes & 1.59618 \\
+markov1 & 1.15850 & 0.5225 & 0.6505 & 0.1004 & 0.0336 & yes & 1.15850 \\
+logistic\_F0 & 1.15850 & 0.5225 & 0.6505 & 0.1004 & 0.0336 & yes & 1.15850 \\
+XGB-F0 & 1.15850 & 0.5225 & 0.6505 & 0.1004 & 0.0337 & yes & 1.15850 \\
+markov2 & 1.06807 & 0.4937 & 0.6659 & 0.1204 & 0.0527 & yes & 1.06784 \\
+XGB-H2 & 1.06761 & 0.4937 & 0.6659 & 0.1208 & 0.0529 & yes & 1.06761 \\
+MLR-H5 & 1.10297 & 0.5057 & 0.6491 & 0.1219 & 0.0585 & yes & 1.10297 \\
+XGB-H5 & 1.05185 & 0.4880 & 0.6668 & 0.1325 & 0.0769 & yes & 1.05185 \\
+MLP-H5 & 1.05267 & 0.4884 & 0.6668 & 0.1302 & 0.0757 & yes & 1.05267 \\
+LSTM-H5 & 1.05147 & 0.4880 & 0.6669 & 0.1298 & 0.0808 & yes & 1.05147 \\
+RF-H5 & $+\infty$ & 0.4906 & 0.6659 & 0.1081 & 0.0753 & yes & $+\infty$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Historical results recomputed with the centralized evaluator from the stored out-of-fold predictions (`Matches report': all reported values reproduced to the reported rounding). `Unified LL': strict log loss of the same family--window cell in the unified benchmark.}
+\label{tab:historical}
+\end{table}

@@ -1,0 +1,13 @@
+\paragraph{Reading the table.} Strict log loss is the primary criterion. Three patterns are verified.
+\begin{enumerate}
+\item \textbf{The previous event carries most of the information.} H1$\to$H2 reduces the log loss by
+0.090--0.105~nats in every flexible family. H2$\to$H5 adds 0.016--0.017 for XGBoost, MLP and LSTM, but only
+0.0009 for the Markov chain, whose order-4 contexts are sparse.
+\item \textbf{On H1 the families coincide.} With one categorical input, the saturated model is the
+$15\times15$ transition matrix. Markov, MLR, XGBoost and Naive Bayes agree to $3\times10^{-6}$~nats. MLP and
+LSTM are 0.0005--0.0007 worse; they hold back 10\,\% of the matches for early stopping (an inferred cause).
+\item \textbf{Interactions matter on longer windows.} MLR is additive in the lags and trails XGBoost by 0.045
+(H2) and 0.051 (H5). Naive Bayes, which multiplies the lag likelihoods, deteriorates with every added lag.
+\end{enumerate}
+The random-forest row reports the primary, unsmoothed forest. Its labelled diagnostic variant (Section~\ref{sec:rf})
+reaches 1.15864, 1.06805 and 1.05268 on H1, H2 and H5.

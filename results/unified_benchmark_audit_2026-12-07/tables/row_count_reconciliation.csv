@@ -1,0 +1,15 @@
+stage,count,note
+"raw StatsBomb records, Tier B (304 matches, all periods)",1123707,
+... of the 15 vocabulary types,800177,"Ball Receipt*, Foul Won, Dribbled Past, admin/referee records etc. skipped"
+... in periods 1-4 (period 5 = shoot-out excluded),799951,
+scenarioD15 observations (no companion removal),799951,experiments 2-4
+"scenarioD15 sequences (match, period)",642,
+scenarioD15 transitions = observations - sequences,799309,Protocol A training rows (exp. 2-4)
+scenarioD15 evaluation rows (target + usable current 360),701144,"historical 701,144"
+"companion records removed (K1-K3), 15 types, periods 1-4",17574,"{""K2"": 11135, ""K1"": 5832, ""K3"": 607}"
+actions15 canonical observations,782377,"historical 782,377"
+actions15 sequences,642,
+actions15 transitions,781735,"historical 781,735"
+actions15 observations with usable current 360,690672,
+"actions15 eligible rows (Protocol B, training = evaluation)",690147,"historical 690,147"
+... of which the target event lacks a 360 snapshot,52956,"historical 52,956"

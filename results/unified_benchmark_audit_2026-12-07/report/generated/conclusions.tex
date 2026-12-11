@@ -1,0 +1,16 @@
+\begin{enumerate}
+\item The benchmark is \textbf{valid}: one task, one row set, one fold partition, one evaluator, verified
+independently. The historical results stand.
+\item \textbf{Event history is the main driver of performance.} The previous event contributes about 0.09
+nats, and four more events contribute about 0.016 for models that can learn interactions.
+\item \textbf{Flexible models on H5 are practically tied.} LSTM, XGBoost, MLP and the re-selected random forest
+lie within 0.0013~nats. A model should be chosen on secondary criteria (simplicity, calibration, cost), and
+the choice should be registered before the final test. XGBoost H5 is a reasonable default: it is well
+calibrated, fast and deterministic.
+\item \textbf{Logistic regression} is multinomial and correct. Its weakness on H2/H5 comes from its additive
+form, not from its implementation. \textbf{Naive Bayes} is unsuitable beyond H1.
+\item \textbf{Random forests} should be selected with a smoothing rule fixed before selection. Strict
+selection of a model that can output exact zeros is biased towards shallow forests.
+\item \textbf{Next steps:} add spatial and 360 features to the same benchmark (new task version, with
+approval), register the final candidate, and only then evaluate once on the final test set.
+\end{enumerate}

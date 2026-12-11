@@ -1,0 +1,11 @@
+\begin{table}[H]\centering\small
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lll}\toprule
+Historical label & Standardized configuration & Source\\\midrule
+frequency & FREQ (no input) & canonical baselines\\
+markov1, markov2 & Markov H1, Markov H2 & canonical baselines\\
+logistic\_F0 & MLR H1 & canonical baselines\\
+XGB-F0, XGB-H2, XGB-H5 & XGBoost H1, H2, H5 & experiments 5, 5B, 5\\
+MLR-H5, MLP-H5, LSTM-H5, RF-H5 & MLR / MLP / LSTM / RF H5 & experiments 6A, 6B, 6C, 7\\
+-- & Markov H5, MLR H2, MLP/LSTM/RF H1 and H2, NB H1/H2/H5 & new in this benchmark\\
+\bottomrule\end{tabular}\end{adjustbox}
+\caption{Old-to-new naming (full mapping: \code{feature_naming_mapping.csv}).}\end{table}

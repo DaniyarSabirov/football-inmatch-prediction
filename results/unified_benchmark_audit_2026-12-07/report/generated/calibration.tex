@@ -1,0 +1,7 @@
+The per-class table shows why accuracy and macro-F1 are secondary. Pass and Carry account for 73\,\% of the
+targets and reach F1 $\approx0.75$--$0.80$ in every competitive model. Most rare classes are never the argmax,
+so their F1 is zero. Naive Bayes H5 has the highest macro-F1 (0.154), but only because it is over-confident:
+its mean top-label confidence is 0.693 while its accuracy is 0.590 (top-label ECE 0.110). When it predicts
+$p(\text{Shot})\approx0.5$, the observed shot rate is about 0.16. Markov, XGBoost, MLP and LSTM are well
+calibrated (top-label ECE $\le0.0044$). MLR H2/H5 have ECE $\approx0.03$. The primary random forest is
+under-confident (confidence $-$ accuracy $=-0.018$ on H1 and H5). No family was recalibrated.

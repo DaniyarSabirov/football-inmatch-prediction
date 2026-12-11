@@ -1,0 +1,167 @@
+{
+ "stages": [
+  {
+   "stage": "raw StatsBomb records, Tier B (304 matches, all periods)",
+   "count": 1123707,
+   "note": ""
+  },
+  {
+   "stage": "... of the 15 vocabulary types",
+   "count": 800177,
+   "note": "Ball Receipt*, Foul Won, Dribbled Past, admin/referee records etc. skipped"
+  },
+  {
+   "stage": "... in periods 1-4 (period 5 = shoot-out excluded)",
+   "count": 799951,
+   "note": ""
+  },
+  {
+   "stage": "scenarioD15 observations (no companion removal)",
+   "count": 799951,
+   "note": "experiments 2-4"
+  },
+  {
+   "stage": "scenarioD15 sequences (match, period)",
+   "count": 642,
+   "note": ""
+  },
+  {
+   "stage": "scenarioD15 transitions = observations - sequences",
+   "count": 799309,
+   "note": "Protocol A training rows (exp. 2-4)"
+  },
+  {
+   "stage": "scenarioD15 evaluation rows (target + usable current 360)",
+   "count": 701144,
+   "note": "historical 701,144"
+  },
+  {
+   "stage": "companion records removed (K1-K3), 15 types, periods 1-4",
+   "count": 17574,
+   "note": "{\"K2\": 11135, \"K1\": 5832, \"K3\": 607}"
+  },
+  {
+   "stage": "actions15 canonical observations",
+   "count": 782377,
+   "note": "historical 782,377"
+  },
+  {
+   "stage": "actions15 sequences",
+   "count": 642,
+   "note": ""
+  },
+  {
+   "stage": "actions15 transitions",
+   "count": 781735,
+   "note": "historical 781,735"
+  },
+  {
+   "stage": "actions15 observations with usable current 360",
+   "count": 690672,
+   "note": ""
+  },
+  {
+   "stage": "actions15 eligible rows (Protocol B, training = evaluation)",
+   "count": 690147,
+   "note": "historical 690,147"
+  },
+  {
+   "stage": "... of which the target event lacks a 360 snapshot",
+   "count": 52956,
+   "note": "historical 52,956"
+  }
+ ],
+ "decomposition_701144_to_690147": {
+  "scenarioD15_eval_rows": 701144,
+  "actions15_eval_rows": 690147,
+  "difference": 10997,
+  "rows_lost_because_current_event_is_a_companion": 10916,
+  "rows_lost_by_rule": {
+   "K2": 9397,
+   "K1": 973,
+   "K3": 546
+  },
+  "rows_lost_for_another_reason": 81,
+  "of_which_current_event_becomes_last_of_period_after_removal": 81,
+  "rows_gained": 0,
+  "rows_in_both": 690147,
+  "rows_in_both_with_changed_target_event": 15538,
+  "rows_in_both_with_changed_target_class": 15491
+ },
+ "checks": {
+  "cached canonical table equals table rebuilt from raw (all columns, Tier B)": true,
+  "event ids unique": true,
+  "StatsBomb index strictly increasing within each sequence": true,
+  "every eligible row's target event = next observation of the same sequence": true,
+  "no eligible row in period 5": true,
+  "every eligible row has a usable current 360 snapshot": true,
+  "no target crosses a period or match": true,
+  "transitions with equal timestamps (zero gap), all observations": 46091,
+  "transitions with DECREASING timestamp despite increasing index": 0,
+  "eligible rows whose target is not the immediately following raw record (n_skipped_raw_events > 0)": 284909,
+  "eligible rows: share with skipped raw records": 0.41282364481769823,
+  "observations with has_360 but empty freeze frame (not usable)": 0,
+  "final-test matches present": 0
+ },
+ "manifest": {
+  "n_rows": 690147,
+  "n_matches": 304,
+  "rows_per_fold": {
+   "0": 137423,
+   "1": 137825,
+   "2": 139052,
+   "3": 137690,
+   "4": 138157
+  },
+  "matches_per_fold": {
+   "0": 60,
+   "1": 61,
+   "2": 61,
+   "3": 61,
+   "4": 61
+  },
+  "target_class_counts": {
+   "Pass": 277340,
+   "Carry": 227728,
+   "Pressure": 85509,
+   "Ball Recovery": 26560,
+   "Block": 10585,
+   "Clearance": 10294,
+   "Dribble": 8216,
+   "Miscontrol": 7247,
+   "Shot": 7212,
+   "Duel": 6851,
+   "Foul Committed": 6407,
+   "Dispossessed": 6280,
+   "Interception": 6210,
+   "Goal Keeper": 3149,
+   "50/50": 559
+  },
+  "event_id_sha256": "50689e74bbdb0b6fb37f271ed8d5263d136982efd8b94de8f78b793a4d4bc41f",
+  "target_sha256": "ea39a736b663785aab0bb9e030006e9db0baa1415656f73018a142717c3044fb",
+  "fold_of_row_sha256": "1328f02b1acb6d45c9dd8cc60d23355768362a321fbb4e9d202ef5e02ae245a5",
+  "window_ids_sha256": "b3f97e9c7e6ed0040b86735a036ecbbb216d5066830c4f338bf2f5ed9c2f0aeb",
+  "columns": [
+   "row_id",
+   "match_id",
+   "period",
+   "sequence_id",
+   "seq_pos",
+   "fold_id",
+   "current_event_id",
+   "current_index",
+   "current_class_id",
+   "current_class",
+   "target_event_id",
+   "target_class_id",
+   "target_class",
+   "target_has_360",
+   "n_skipped_raw_events",
+   "e_tm4",
+   "e_tm3",
+   "e_tm2",
+   "e_tm1",
+   "e_t"
+  ]
+ }
+}

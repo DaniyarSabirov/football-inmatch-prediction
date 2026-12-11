@@ -1,0 +1,14 @@
+\begin{itemize}
+\item \textbf{Independent audit} (\code{audit/independent_audit.csv}): 457 checks, 0 failed. It recomputes every
+metric of all 61 prediction sets with scikit-learn/numpy. It also verifies class order, fold identity with
+experiment~2, and that each of the 1{,}050 recorded neural/forest fits used exactly the allowed matches. Fast-model
+hyperparameters are checked to minimise the inner loss, three bootstrap intervals are re-implemented with an
+independent generator, and file integrity is confirmed. Two audit checks were initially too strict and were
+corrected; no result changed.
+\item \textbf{Test suite}: 736 passed, 0 failed (708 pre-existing tests and 28 new ones).
+\item \textbf{Integrity}: SHA-256 snapshots before and after the audit show that historical results, data,
+raw files and all pre-existing configurations are unchanged. Git HEAD is unchanged (\code{ec6785b}) and no
+tracked file was modified. All new files are untracked. Nothing was committed or pushed.
+\item \textbf{Final test}: the 83 final-test matches were never loaded. Their identifiers were used only to assert
+that none appears in the evaluation manifest.
+\end{itemize}

@@ -1,0 +1,176 @@
+config_id,fold_id,selected,pooled_inner_log_loss,at_grid_edge,refit_seconds,source
+FREQ|-,0,alpha=1.0,,False,0.0452158330008387,results/unified_benchmark_audit_2026-12-07/tables/selection/FREQ_H1.csv
+FREQ|-,1,alpha=1.0,,False,0.0287009580024459,results/unified_benchmark_audit_2026-12-07/tables/selection/FREQ_H1.csv
+FREQ|-,2,alpha=1.0,,False,0.0320222919981461,results/unified_benchmark_audit_2026-12-07/tables/selection/FREQ_H1.csv
+FREQ|-,3,alpha=1.0,,False,0.0290998340024088,results/unified_benchmark_audit_2026-12-07/tables/selection/FREQ_H1.csv
+FREQ|-,4,alpha=1.0,,False,0.03517754099812,results/unified_benchmark_audit_2026-12-07/tables/selection/FREQ_H1.csv
+MARKOV|H1,0,alpha=0.3,1.1581533532042396,False,0.0954114590022072,results/unified_benchmark_audit_2026-12-07/tables/selection/MARKOV_H1.csv
+MARKOV|H1,1,alpha=0.3,1.1593454980860805,False,0.081545000000915,results/unified_benchmark_audit_2026-12-07/tables/selection/MARKOV_H1.csv
+MARKOV|H1,2,alpha=0.3,1.1576153606349675,False,0.0843873329977213,results/unified_benchmark_audit_2026-12-07/tables/selection/MARKOV_H1.csv
+MARKOV|H1,3,alpha=0.3,1.1587414056058882,False,0.0853472080016217,results/unified_benchmark_audit_2026-12-07/tables/selection/MARKOV_H1.csv
+MARKOV|H1,4,alpha=0.3,1.1590066226231437,False,0.1183639589980884,results/unified_benchmark_audit_2026-12-07/tables/selection/MARKOV_H1.csv
+MARKOV|H2,0,alpha=0.1,1.067773259751464,False,0.3128066249992116,results/unified_benchmark_audit_2026-12-07/tables/selection/MARKOV_H2.csv
+MARKOV|H2,1,alpha=0.1,1.068808375572183,False,0.2391590830011409,results/unified_benchmark_audit_2026-12-07/tables/selection/MARKOV_H2.csv
+MARKOV|H2,2,alpha=0.1,1.067580361188484,False,0.3058736669991049,results/unified_benchmark_audit_2026-12-07/tables/selection/MARKOV_H2.csv
+MARKOV|H2,3,alpha=0.1,1.068116784667203,False,0.2846443340022233,results/unified_benchmark_audit_2026-12-07/tables/selection/MARKOV_H2.csv
+MARKOV|H2,4,alpha=0.1,1.068718998583677,False,0.2469629169972904,results/unified_benchmark_audit_2026-12-07/tables/selection/MARKOV_H2.csv
+MARKOV|H5,0,alpha=0.1,1.0692466114981074,False,0.91104845800146,results/unified_benchmark_audit_2026-12-07/tables/selection/MARKOV_H5.csv
+MARKOV|H5,1,alpha=0.1,1.06988084846111,False,0.8278725000018312,results/unified_benchmark_audit_2026-12-07/tables/selection/MARKOV_H5.csv
+MARKOV|H5,2,alpha=0.1,1.069240884127295,False,0.9937754159982432,results/unified_benchmark_audit_2026-12-07/tables/selection/MARKOV_H5.csv
+MARKOV|H5,3,alpha=0.1,1.0693772445278278,False,0.698213499999838,results/unified_benchmark_audit_2026-12-07/tables/selection/MARKOV_H5.csv
+MARKOV|H5,4,alpha=0.1,1.0704395962735616,False,0.6522769999974116,results/unified_benchmark_audit_2026-12-07/tables/selection/MARKOV_H5.csv
+MARKOV|H2 historical rule,0,alpha=0.1,1.067984421931941,False,0.2360857079984271,results/unified_benchmark_audit_2026-12-07/tables/selection/MARKOVHIST_H2.csv
+MARKOV|H2 historical rule,1,alpha=0.1,1.069027524597418,False,0.3440323340000759,results/unified_benchmark_audit_2026-12-07/tables/selection/MARKOVHIST_H2.csv
+MARKOV|H2 historical rule,2,alpha=0.3,1.0677973827843126,False,0.3004799159971298,results/unified_benchmark_audit_2026-12-07/tables/selection/MARKOVHIST_H2.csv
+MARKOV|H2 historical rule,3,alpha=0.1,1.0683297882974998,False,0.2990155420011433,results/unified_benchmark_audit_2026-12-07/tables/selection/MARKOVHIST_H2.csv
+MARKOV|H2 historical rule,4,alpha=0.1,1.068929103272526,False,0.3095914170007745,results/unified_benchmark_audit_2026-12-07/tables/selection/MARKOVHIST_H2.csv
+NB|H1,0,alpha=0.3,1.158153350236852,False,0.1033444580025388,results/unified_benchmark_audit_2026-12-07/tables/selection/NB_H1.csv
+NB|H1,1,alpha=0.3,1.1593454864629529,False,0.1669279999987338,results/unified_benchmark_audit_2026-12-07/tables/selection/NB_H1.csv
+NB|H1,2,alpha=0.3,1.157615373990179,False,0.0932367919995158,results/unified_benchmark_audit_2026-12-07/tables/selection/NB_H1.csv
+NB|H1,3,alpha=0.3,1.1587414436365069,False,0.0763795830025628,results/unified_benchmark_audit_2026-12-07/tables/selection/NB_H1.csv
+NB|H1,4,alpha=0.3,1.1590066294609187,False,0.1000693750029313,results/unified_benchmark_audit_2026-12-07/tables/selection/NB_H1.csv
+NB|H2,0,alpha=0.3,1.1897215181682672,False,0.1838521249992482,results/unified_benchmark_audit_2026-12-07/tables/selection/NB_H2.csv
+NB|H2,1,alpha=0.3,1.191204752551692,False,0.1486428749994957,results/unified_benchmark_audit_2026-12-07/tables/selection/NB_H2.csv
+NB|H2,2,alpha=0.3,1.1895118381090928,False,0.1694834170011745,results/unified_benchmark_audit_2026-12-07/tables/selection/NB_H2.csv
+NB|H2,3,alpha=0.3,1.190320033237121,False,0.2699294999983976,results/unified_benchmark_audit_2026-12-07/tables/selection/NB_H2.csv
+NB|H2,4,alpha=0.3,1.1910794592056857,False,0.204560666999896,results/unified_benchmark_audit_2026-12-07/tables/selection/NB_H2.csv
+NB|H5,0,alpha=0.3,1.281368562946245,False,0.4717119160013681,results/unified_benchmark_audit_2026-12-07/tables/selection/NB_H5.csv
+NB|H5,1,alpha=1.0,1.2802278431713494,False,0.473917415998585,results/unified_benchmark_audit_2026-12-07/tables/selection/NB_H5.csv
+NB|H5,2,alpha=1.0,1.281783624455645,False,0.4636162499991769,results/unified_benchmark_audit_2026-12-07/tables/selection/NB_H5.csv
+NB|H5,3,alpha=1.0,1.2815898940852075,False,0.5764157500016154,results/unified_benchmark_audit_2026-12-07/tables/selection/NB_H5.csv
+NB|H5,4,alpha=0.3,1.281703583996371,False,0.4565192500012927,results/unified_benchmark_audit_2026-12-07/tables/selection/NB_H5.csv
+MLR|H1,0,C=10.0,1.1581576107251608,False,0.108471040999575,results/unified_benchmark_audit_2026-12-07/tables/selection/MLR_H1.csv
+MLR|H1,1,C=10.0,1.1593455226547271,False,0.1500068749992351,results/unified_benchmark_audit_2026-12-07/tables/selection/MLR_H1.csv
+MLR|H1,2,C=10.0,1.1576190337257233,False,0.2420453339982486,results/unified_benchmark_audit_2026-12-07/tables/selection/MLR_H1.csv
+MLR|H1,3,C=10.0,1.1587463807924736,False,0.1964526249976188,results/unified_benchmark_audit_2026-12-07/tables/selection/MLR_H1.csv
+MLR|H1,4,C=10.0,1.1590085164375474,False,0.1976781250014028,results/unified_benchmark_audit_2026-12-07/tables/selection/MLR_H1.csv
+MLR|H2,0,C=10.0,1.1124161948644795,False,0.632717667001998,results/unified_benchmark_audit_2026-12-07/tables/selection/MLR_H2.csv
+MLR|H2,1,C=10.0,1.1132951377008249,False,0.4749169579990848,results/unified_benchmark_audit_2026-12-07/tables/selection/MLR_H2.csv
+MLR|H2,2,C=10.0,1.1120391100033054,False,0.7240892079971673,results/unified_benchmark_audit_2026-12-07/tables/selection/MLR_H2.csv
+MLR|H2,3,C=10.0,1.112858464039314,False,0.4218585839989828,results/unified_benchmark_audit_2026-12-07/tables/selection/MLR_H2.csv
+MLR|H2,4,C=10.0,1.113376901107041,False,0.7900364999986778,results/unified_benchmark_audit_2026-12-07/tables/selection/MLR_H2.csv
+MLR|H5,0,C=10.0,1.1029229042012714,False,49.26920366699778,results/unified_benchmark_audit_2026-12-07/tables/selection/MLR_H5.csv
+MLR|H5,1,C=1.0,1.1038716438995764,False,50.88202074999936,results/unified_benchmark_audit_2026-12-07/tables/selection/MLR_H5.csv
+MLR|H5,2,C=1.0,1.102711776295867,False,62.21678204199998,results/unified_benchmark_audit_2026-12-07/tables/selection/MLR_H5.csv
+MLR|H5,3,C=1.0,1.103201107428371,False,41.50944187500136,results/unified_benchmark_audit_2026-12-07/tables/selection/MLR_H5.csv
+MLR|H5,4,C=10.0,1.1036591157351474,False,60.62944299999799,results/unified_benchmark_audit_2026-12-07/tables/selection/MLR_H5.csv
+XGB|H1,0,"cand 11: depth=6, eta=0.05, mcw=1, lambda=0.1, colsample=1.0, rounds=376",1.158151836407,False,,results/xgboost_experiment5_actions15_360current_v1_2026-11-20/hyperparameter_choices.csv
+XGB|H1,1,"cand 12: depth=2, eta=0.2, mcw=1, lambda=0.1, colsample=0.5, rounds=545",1.159340920885,False,,results/xgboost_experiment5_actions15_360current_v1_2026-11-20/hyperparameter_choices.csv
+XGB|H1,2,"cand 4: depth=8, eta=0.1, mcw=1, lambda=1.0, colsample=1.0, rounds=190",1.157614048653,False,,results/xgboost_experiment5_actions15_360current_v1_2026-11-20/hyperparameter_choices.csv
+XGB|H1,3,"cand 12: depth=2, eta=0.2, mcw=1, lambda=0.1, colsample=0.5, rounds=378",1.158744905882,False,,results/xgboost_experiment5_actions15_360current_v1_2026-11-20/hyperparameter_choices.csv
+XGB|H1,4,"cand 11: depth=6, eta=0.05, mcw=1, lambda=0.1, colsample=1.0, rounds=366",1.159006732795,False,,results/xgboost_experiment5_actions15_360current_v1_2026-11-20/hyperparameter_choices.csv
+XGB|H5,0,"cand 2: depth=4, eta=0.1, mcw=1, lambda=100.0, colsample=0.75, rounds=1895",1.052452576702,False,,results/xgboost_experiment5_actions15_360current_v1_2026-11-20/hyperparameter_choices.csv
+XGB|H5,1,"cand 2: depth=4, eta=0.1, mcw=1, lambda=100.0, colsample=0.75, rounds=1992",1.053411074347,False,,results/xgboost_experiment5_actions15_360current_v1_2026-11-20/hyperparameter_choices.csv
+XGB|H5,2,"cand 2: depth=4, eta=0.1, mcw=1, lambda=100.0, colsample=0.75, rounds=2000",1.052286268969,True,,results/xgboost_experiment5_actions15_360current_v1_2026-11-20/hyperparameter_choices.csv
+XGB|H5,3,"cand 2: depth=4, eta=0.1, mcw=1, lambda=100.0, colsample=0.75, rounds=2000",1.052573005505,True,,results/xgboost_experiment5_actions15_360current_v1_2026-11-20/hyperparameter_choices.csv
+XGB|H5,4,"cand 2: depth=4, eta=0.1, mcw=1, lambda=100.0, colsample=0.75, rounds=2000",1.053315123098,True,,results/xgboost_experiment5_actions15_360current_v1_2026-11-20/hyperparameter_choices.csv
+XGB|H2,0,"cand 8: depth=8, eta=0.2, mcw=5, lambda=100.0, colsample=0.5, rounds=1798",1.06752573143,False,,results/xgboost_experiment5b_h2_actions15_360current_v1_2026-11-21/hyperparameter_choices.csv
+XGB|H2,1,"cand 5: depth=8, eta=0.2, mcw=1, lambda=100.0, colsample=1.0, rounds=621",1.068513237774,False,,results/xgboost_experiment5b_h2_actions15_360current_v1_2026-11-21/hyperparameter_choices.csv
+XGB|H2,2,"cand 8: depth=8, eta=0.2, mcw=5, lambda=100.0, colsample=0.5, rounds=1991",1.067248842905,False,,results/xgboost_experiment5b_h2_actions15_360current_v1_2026-11-21/hyperparameter_choices.csv
+XGB|H2,3,"cand 8: depth=8, eta=0.2, mcw=5, lambda=100.0, colsample=0.5, rounds=1984",1.067824967099,False,,results/xgboost_experiment5b_h2_actions15_360current_v1_2026-11-21/hyperparameter_choices.csv
+XGB|H2,4,"cand 5: depth=8, eta=0.2, mcw=1, lambda=100.0, colsample=1.0, rounds=737",1.068438247416,False,,results/xgboost_experiment5b_h2_actions15_360current_v1_2026-11-21/hyperparameter_choices.csv
+MLP|H5,0,"cand F: hidden=[128, 64], weight_decay=0.0001, dropout=0.1, lr=0.001",1.052717934813,False,,results/mlp_h5_experiment6b_actions15_360current_v1_2026-11-23/hyperparameter_choices.csv
+MLP|H5,1,"cand F: hidden=[128, 64], weight_decay=0.0001, dropout=0.1, lr=0.001",1.054218595126,False,,results/mlp_h5_experiment6b_actions15_360current_v1_2026-11-23/hyperparameter_choices.csv
+MLP|H5,2,"cand F: hidden=[128, 64], weight_decay=0.0001, dropout=0.1, lr=0.001",1.052359946106,False,,results/mlp_h5_experiment6b_actions15_360current_v1_2026-11-23/hyperparameter_choices.csv
+MLP|H5,3,"cand F: hidden=[128, 64], weight_decay=0.0001, dropout=0.1, lr=0.001",1.053240199865,False,,results/mlp_h5_experiment6b_actions15_360current_v1_2026-11-23/hyperparameter_choices.csv
+MLP|H5,4,"cand E: hidden=[64, 32], weight_decay=0.0001, dropout=0.1, lr=0.001",1.05427697388,False,,results/mlp_h5_experiment6b_actions15_360current_v1_2026-11-23/hyperparameter_choices.csv
+LSTM|H5,0,"cand E: hidden=32, layers=2, dropout=0.1, weight_decay=0.0001, lr=0.001",1.051946974226,False,,results/lstm_h5_experiment6c_actions15_360current_v1_2026-11-25/hyperparameter_choices.csv
+LSTM|H5,1,"cand F: hidden=64, layers=2, dropout=0.1, weight_decay=0.0001, lr=0.001",1.052799440155,False,,results/lstm_h5_experiment6c_actions15_360current_v1_2026-11-25/hyperparameter_choices.csv
+LSTM|H5,2,"cand F: hidden=64, layers=2, dropout=0.1, weight_decay=0.0001, lr=0.001",1.051708330041,False,,results/lstm_h5_experiment6c_actions15_360current_v1_2026-11-25/hyperparameter_choices.csv
+LSTM|H5,3,"cand F: hidden=64, layers=2, dropout=0.1, weight_decay=0.0001, lr=0.001",1.052438607369,False,,results/lstm_h5_experiment6c_actions15_360current_v1_2026-11-25/hyperparameter_choices.csv
+LSTM|H5,4,"cand E: hidden=32, layers=2, dropout=0.1, weight_decay=0.0001, lr=0.001",1.052979402723,False,,results/lstm_h5_experiment6c_actions15_360current_v1_2026-11-25/hyperparameter_choices.csv
+RF|H5,0,"cand D: max_depth=16, min_samples_leaf=5, max_features=sqrt",1.078163157398,False,,results/random_forest_h5_experiment7_actions15_360current_v1_2026-11-26/hyperparameter_choices.csv
+RF|H5,1,"cand C: max_depth=None, min_samples_leaf=20, max_features=sqrt",1.07095673494,False,,results/random_forest_h5_experiment7_actions15_360current_v1_2026-11-26/hyperparameter_choices.csv
+RF|H5,2,"cand C: max_depth=None, min_samples_leaf=20, max_features=sqrt",1.069789531294,False,,results/random_forest_h5_experiment7_actions15_360current_v1_2026-11-26/hyperparameter_choices.csv
+RF|H5,3,"cand C: max_depth=None, min_samples_leaf=20, max_features=sqrt",1.070129893303,False,,results/random_forest_h5_experiment7_actions15_360current_v1_2026-11-26/hyperparameter_choices.csv
+RF|H5,4,"cand D: max_depth=16, min_samples_leaf=5, max_features=sqrt",1.079557230351,False,,results/random_forest_h5_experiment7_actions15_360current_v1_2026-11-26/hyperparameter_choices.csv
+MLP|H1,0,"cand H: hidden=[64], weight_decay=0.0001, dropout=0.1, lr=0.0003",1.158583147251,False,78.99312191600256,data/interim/unified_benchmark_audit/training/MLP_H1/fold0.json
+MLP|H1,1,"cand H: hidden=[64], weight_decay=0.0001, dropout=0.1, lr=0.0003",1.159898392423,False,66.47468999999546,data/interim/unified_benchmark_audit/training/MLP_H1/fold1.json
+MLP|H1,2,"cand H: hidden=[64], weight_decay=0.0001, dropout=0.1, lr=0.0003",1.158107531949,False,105.05372070799785,data/interim/unified_benchmark_audit/training/MLP_H1/fold2.json
+MLP|H1,3,"cand H: hidden=[64], weight_decay=0.0001, dropout=0.1, lr=0.0003",1.159364914068,False,94.8266165419991,data/interim/unified_benchmark_audit/training/MLP_H1/fold3.json
+MLP|H1,4,"cand A: hidden=[32], weight_decay=0.0, dropout=0.0, lr=0.001",1.159652682776,False,63.61652716599929,data/interim/unified_benchmark_audit/training/MLP_H1/fold4.json
+MLP|H2,0,"cand F: hidden=[128, 64], weight_decay=0.0001, dropout=0.1, lr=0.001",1.068807601324,False,244.72096283399878,data/interim/unified_benchmark_audit/training/MLP_H2/fold0.json
+MLP|H2,1,"cand B: hidden=[64], weight_decay=0.0, dropout=0.0, lr=0.001",1.070387942376,False,74.28287183300199,data/interim/unified_benchmark_audit/training/MLP_H2/fold1.json
+MLP|H2,2,"cand F: hidden=[128, 64], weight_decay=0.0001, dropout=0.1, lr=0.001",1.068604421921,False,143.1241704999993,data/interim/unified_benchmark_audit/training/MLP_H2/fold2.json
+MLP|H2,3,"cand F: hidden=[128, 64], weight_decay=0.0001, dropout=0.1, lr=0.001",1.069244838004,False,144.4358486250021,data/interim/unified_benchmark_audit/training/MLP_H2/fold3.json
+MLP|H2,4,"cand E: hidden=[64, 32], weight_decay=0.0001, dropout=0.1, lr=0.001",1.069637210504,False,169.05111775000114,data/interim/unified_benchmark_audit/training/MLP_H2/fold4.json
+LSTM|H1,0,"cand A: hidden=32, layers=1, dropout=0.0, weight_decay=0.0, lr=0.001",1.158769500236,False,120.4067011249972,data/interim/unified_benchmark_audit/training/LSTM_H1/fold0.json
+LSTM|H1,1,"cand H: hidden=128, layers=1, dropout=0.1, weight_decay=0.0001, lr=0.0003",1.160067272957,False,505.5567760840022,data/interim/unified_benchmark_audit/training/LSTM_H1/fold1.json
+LSTM|H1,2,"cand H: hidden=128, layers=1, dropout=0.1, weight_decay=0.0001, lr=0.0003",1.158298613967,False,577.1657792500009,data/interim/unified_benchmark_audit/training/LSTM_H1/fold2.json
+LSTM|H1,3,"cand A: hidden=32, layers=1, dropout=0.0, weight_decay=0.0, lr=0.001",1.159461047214,False,118.41127512499952,data/interim/unified_benchmark_audit/training/LSTM_H1/fold3.json
+LSTM|H1,4,"cand A: hidden=32, layers=1, dropout=0.0, weight_decay=0.0, lr=0.001",1.159720600387,False,137.9777401249994,data/interim/unified_benchmark_audit/training/LSTM_H1/fold4.json
+LSTM|H2,0,"cand F: hidden=64, layers=2, dropout=0.1, weight_decay=0.0001, lr=0.001",1.068602151937,False,1669.648608667001,data/interim/unified_benchmark_audit/training/LSTM_H2/fold0.json
+LSTM|H2,1,"cand F: hidden=64, layers=2, dropout=0.1, weight_decay=0.0001, lr=0.001",1.070726804034,False,1469.0613193339996,data/interim/unified_benchmark_audit/training/LSTM_H2/fold1.json
+LSTM|H2,2,"cand F: hidden=64, layers=2, dropout=0.1, weight_decay=0.0001, lr=0.001",1.068647016874,False,1468.9433512920004,data/interim/unified_benchmark_audit/training/LSTM_H2/fold2.json
+LSTM|H2,3,"cand F: hidden=64, layers=2, dropout=0.1, weight_decay=0.0001, lr=0.001",1.069753785603,False,1671.7213075,data/interim/unified_benchmark_audit/training/LSTM_H2/fold3.json
+LSTM|H2,4,"cand F: hidden=64, layers=2, dropout=0.1, weight_decay=0.0001, lr=0.001",1.069659108567,False,1445.261024624997,data/interim/unified_benchmark_audit/training/LSTM_H2/fold4.json
+RF|H1,0,"cand A: n_estimators=200, max_depth=8, min_samples_leaf=20, max_features=sqrt",1.180173678901,False,144.05537333399843,data/interim/unified_benchmark_audit/training/RF_H1/fold0.json
+RF|H1,1,"cand A: n_estimators=200, max_depth=8, min_samples_leaf=20, max_features=sqrt",1.183885996338,False,121.47000479199778,data/interim/unified_benchmark_audit/training/RF_H1/fold1.json
+RF|H1,2,"cand A: n_estimators=200, max_depth=8, min_samples_leaf=20, max_features=sqrt",1.181426901516,False,99.56678700000339,data/interim/unified_benchmark_audit/training/RF_H1/fold2.json
+RF|H1,3,"cand A: n_estimators=200, max_depth=8, min_samples_leaf=20, max_features=sqrt",1.181945620928,False,91.81887687500421,data/interim/unified_benchmark_audit/training/RF_H1/fold3.json
+RF|H1,4,"cand A: n_estimators=200, max_depth=8, min_samples_leaf=20, max_features=sqrt",1.182272694706,False,59.65583399999741,data/interim/unified_benchmark_audit/training/RF_H1/fold4.json
+RF|H2,0,"cand D: n_estimators=200, max_depth=16, min_samples_leaf=5, max_features=sqrt",1.076496866834,False,280.8339049169954,data/interim/unified_benchmark_audit/training/RF_H2/fold0.json
+RF|H2,1,"cand D: n_estimators=200, max_depth=16, min_samples_leaf=5, max_features=sqrt",1.077704943472,False,271.8639409169991,data/interim/unified_benchmark_audit/training/RF_H2/fold1.json
+RF|H2,2,"cand D: n_estimators=200, max_depth=16, min_samples_leaf=5, max_features=sqrt",1.07757045561,False,264.21410670800105,data/interim/unified_benchmark_audit/training/RF_H2/fold2.json
+RF|H2,3,"cand D: n_estimators=200, max_depth=16, min_samples_leaf=5, max_features=sqrt",1.07667037819,False,258.1687416670029,data/interim/unified_benchmark_audit/training/RF_H2/fold3.json
+RF|H2,4,"cand D: n_estimators=200, max_depth=16, min_samples_leaf=5, max_features=sqrt",1.078077355856,False,247.89700333299697,data/interim/unified_benchmark_audit/training/RF_H2/fold4.json
+RF|H1 mix_uniform,0,lambda=1e-06,1.1801739751469498,True,,data/interim/unified_benchmark_audit/rf_remedies/H1_fold0.json
+RF|H1 mix_prior,0,lambda=1e-06,1.1801738751708648,True,,data/interim/unified_benchmark_audit/rf_remedies/H1_fold0.json
+RF|H1 leaf_dirichlet,0,a=0.01,1.1801737515622783,True,,data/interim/unified_benchmark_audit/rf_remedies/H1_fold0.json
+RF|H1 leaf_laplace,0,a=15.0,1.1803266606498013,False,,data/interim/unified_benchmark_audit/rf_remedies/H1_fold0.json
+RF|H1 mix_uniform,1,lambda=1e-06,1.1838862938604569,True,,data/interim/unified_benchmark_audit/rf_remedies/H1_fold1.json
+RF|H1 mix_prior,1,lambda=1e-06,1.183886195104018,True,,data/interim/unified_benchmark_audit/rf_remedies/H1_fold1.json
+RF|H1 leaf_dirichlet,1,a=0.01,1.1838860708076826,True,,data/interim/unified_benchmark_audit/rf_remedies/H1_fold1.json
+RF|H1 leaf_laplace,1,a=15.0,1.1840397387047439,False,,data/interim/unified_benchmark_audit/rf_remedies/H1_fold1.json
+RF|H1 mix_uniform,2,lambda=1e-06,1.1814271987446598,True,,data/interim/unified_benchmark_audit/rf_remedies/H1_fold2.json
+RF|H1 mix_prior,2,lambda=1e-06,1.181427100143628,True,,data/interim/unified_benchmark_audit/rf_remedies/H1_fold2.json
+RF|H1 leaf_dirichlet,2,a=0.01,1.1814269742012362,True,,data/interim/unified_benchmark_audit/rf_remedies/H1_fold2.json
+RF|H1 leaf_laplace,2,a=15.0,1.1815781347356797,False,,data/interim/unified_benchmark_audit/rf_remedies/H1_fold2.json
+RF|H1 mix_uniform,3,lambda=1e-06,1.1819459160536885,True,,data/interim/unified_benchmark_audit/rf_remedies/H1_fold3.json
+RF|H1 mix_prior,3,lambda=1e-06,1.1819458181227902,True,,data/interim/unified_benchmark_audit/rf_remedies/H1_fold3.json
+RF|H1 leaf_dirichlet,3,a=0.01,1.1819456936080261,True,,data/interim/unified_benchmark_audit/rf_remedies/H1_fold3.json
+RF|H1 leaf_laplace,3,a=15.0,1.182097558534156,False,,data/interim/unified_benchmark_audit/rf_remedies/H1_fold3.json
+RF|H1 mix_uniform,4,lambda=1e-06,1.1822729908792047,True,,data/interim/unified_benchmark_audit/rf_remedies/H1_fold4.json
+RF|H1 mix_prior,4,lambda=1e-06,1.182272890715396,True,,data/interim/unified_benchmark_audit/rf_remedies/H1_fold4.json
+RF|H1 leaf_dirichlet,4,a=0.01,1.1822727675344353,True,,data/interim/unified_benchmark_audit/rf_remedies/H1_fold4.json
+RF|H1 leaf_laplace,4,a=15.0,1.182424465836805,False,,data/interim/unified_benchmark_audit/rf_remedies/H1_fold4.json
+RF|H2 mix_uniform,0,lambda=1e-06,1.076497138727019,True,,data/interim/unified_benchmark_audit/rf_remedies/H2_fold0.json
+RF|H2 mix_prior,0,lambda=1e-06,1.0764970805032015,True,,data/interim/unified_benchmark_audit/rf_remedies/H2_fold0.json
+RF|H2 leaf_dirichlet,0,a=0.01,1.0764974501661215,True,,data/interim/unified_benchmark_audit/rf_remedies/H2_fold0.json
+RF|H2 leaf_laplace,0,a=15.0,1.0777514487396078,False,,data/interim/unified_benchmark_audit/rf_remedies/H2_fold0.json
+RF|H2 mix_uniform,1,lambda=1e-06,1.0777052240291238,True,,data/interim/unified_benchmark_audit/rf_remedies/H2_fold1.json
+RF|H2 mix_prior,1,lambda=1e-06,1.0777051592318865,True,,data/interim/unified_benchmark_audit/rf_remedies/H2_fold1.json
+RF|H2 leaf_dirichlet,1,a=0.01,1.0777055719361075,True,,data/interim/unified_benchmark_audit/rf_remedies/H2_fold1.json
+RF|H2 leaf_laplace,1,a=15.0,1.0789859839588063,False,,data/interim/unified_benchmark_audit/rf_remedies/H2_fold1.json
+RF|H2 mix_uniform,2,lambda=1e-06,1.0775707285042926,True,,data/interim/unified_benchmark_audit/rf_remedies/H2_fold2.json
+RF|H2 mix_prior,2,lambda=1e-06,1.0775706707493942,True,,data/interim/unified_benchmark_audit/rf_remedies/H2_fold2.json
+RF|H2 leaf_dirichlet,2,a=0.01,1.0775710687832751,True,,data/interim/unified_benchmark_audit/rf_remedies/H2_fold2.json
+RF|H2 leaf_laplace,2,a=15.0,1.0788264383680704,False,,data/interim/unified_benchmark_audit/rf_remedies/H2_fold2.json
+RF|H2 mix_uniform,3,lambda=1e-06,1.0766706327232956,True,,data/interim/unified_benchmark_audit/rf_remedies/H2_fold3.json
+RF|H2 mix_prior,3,lambda=1e-06,1.076670588715023,True,,data/interim/unified_benchmark_audit/rf_remedies/H2_fold3.json
+RF|H2 leaf_dirichlet,3,a=0.01,1.0766709665895247,True,,data/interim/unified_benchmark_audit/rf_remedies/H2_fold3.json
+RF|H2 leaf_laplace,3,a=15.0,1.0779270926046058,False,,data/interim/unified_benchmark_audit/rf_remedies/H2_fold3.json
+RF|H2 mix_uniform,4,lambda=1e-06,1.0780775901650659,True,,data/interim/unified_benchmark_audit/rf_remedies/H2_fold4.json
+RF|H2 mix_prior,4,lambda=1e-06,1.0780775638784545,True,,data/interim/unified_benchmark_audit/rf_remedies/H2_fold4.json
+RF|H2 leaf_dirichlet,4,a=0.01,1.07807795721537,True,,data/interim/unified_benchmark_audit/rf_remedies/H2_fold4.json
+RF|H2 leaf_laplace,4,a=15.0,1.0793375004459576,False,,data/interim/unified_benchmark_audit/rf_remedies/H2_fold4.json
+RF|H5 mix_uniform,0,lambda=1e-06,1.0781635194061139,True,,data/interim/unified_benchmark_audit/rf_remedies/H5_fold0.json
+RF|H5 mix_prior,0,lambda=1e-06,1.0781633959592039,True,,data/interim/unified_benchmark_audit/rf_remedies/H5_fold0.json
+RF|H5 leaf_dirichlet,0,a=0.01,1.0781688012746002,True,,data/interim/unified_benchmark_audit/rf_remedies/H5_fold0.json
+RF|H5 leaf_laplace,0,a=15.0,1.0877711035910276,False,,data/interim/unified_benchmark_audit/rf_remedies/H5_fold0.json
+RF|H5 mix_uniform,1,lambda=1e-06,1.070957054901221,True,,data/interim/unified_benchmark_audit/rf_remedies/H5_fold1.json
+RF|H5 mix_prior,1,lambda=1e-06,1.0709569659742069,True,,data/interim/unified_benchmark_audit/rf_remedies/H5_fold1.json
+RF|H5 leaf_dirichlet,1,a=0.01,1.0709608377519593,True,,data/interim/unified_benchmark_audit/rf_remedies/H5_fold1.json
+RF|H5 leaf_laplace,1,a=15.0,1.080532509572558,False,,data/interim/unified_benchmark_audit/rf_remedies/H5_fold1.json
+RF|H5 mix_uniform,2,lambda=1e-06,1.0697898466027305,True,,data/interim/unified_benchmark_audit/rf_remedies/H5_fold2.json
+RF|H5 mix_prior,2,lambda=1e-06,1.0697897609223335,True,,data/interim/unified_benchmark_audit/rf_remedies/H5_fold2.json
+RF|H5 leaf_dirichlet,2,a=0.01,1.0697935837520631,True,,data/interim/unified_benchmark_audit/rf_remedies/H5_fold2.json
+RF|H5 leaf_laplace,2,a=15.0,1.0793231753455395,False,,data/interim/unified_benchmark_audit/rf_remedies/H5_fold2.json
+RF|H5 mix_uniform,3,lambda=1e-06,1.070130212002234,True,,data/interim/unified_benchmark_audit/rf_remedies/H5_fold3.json
+RF|H5 mix_prior,3,lambda=1e-06,1.0701301228726108,True,,data/interim/unified_benchmark_audit/rf_remedies/H5_fold3.json
+RF|H5 leaf_dirichlet,3,a=0.01,1.0701339769502036,True,,data/interim/unified_benchmark_audit/rf_remedies/H5_fold3.json
+RF|H5 leaf_laplace,3,a=15.0,1.07966654543689,False,,data/interim/unified_benchmark_audit/rf_remedies/H5_fold3.json
+RF|H5 mix_uniform,4,lambda=1e-06,1.0795575950944063,True,,data/interim/unified_benchmark_audit/rf_remedies/H5_fold4.json
+RF|H5 mix_prior,4,lambda=1e-06,1.0795574697999604,True,,data/interim/unified_benchmark_audit/rf_remedies/H5_fold4.json
+RF|H5 leaf_dirichlet,4,a=0.01,1.0795628913234374,True,,data/interim/unified_benchmark_audit/rf_remedies/H5_fold4.json
+RF|H5 leaf_laplace,4,a=15.0,1.0892190761574179,False,,data/interim/unified_benchmark_audit/rf_remedies/H5_fold4.json

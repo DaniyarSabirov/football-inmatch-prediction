@@ -1,0 +1,4 @@
+check,n_fits,passed,detail
+MLP: unified driver seeds and train/stop row counts equal all stored fold-0 fits,35,True,35/35
+LSTM: unified driver seeds and train/stop row counts equal all stored fold-0 fits,35,True,35/35
+generic MLP trainer reproduces 6B fit f0_inner1_A_r0 (H5): epoch history and best parameters,1,True,best epoch 35 vs 35; history identical True; parameters bit-identical True

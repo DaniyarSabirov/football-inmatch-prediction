@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrr}
+\toprule
+$\varepsilon$ & clip + renormalise & clip only (sklearn convention, not a distribution) \\
+\midrule
+1e-15 & 1.07189 & 1.07189 \\
+1e-12 & 1.07187 & 1.07187 \\
+1e-09 & 1.07185 & 1.07185 \\
+1e-06 & 1.07183 & 1.07183 \\
+1e-04 & 1.07185 & 1.07181 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{RF H5: log loss after clipping at $\varepsilon$ (with and without renormalisation). The value depends on the arbitrary $\varepsilon$; the strict log loss is $+\infty$.}
+\label{tab:clip}
+\end{table}

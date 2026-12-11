@@ -1,0 +1,30 @@
+Match 3802709  period 2  outer fold 1 (out-of-fold development prediction, not final test)
+  Ligue 1 2021/2022, 2022-02-26: Paris Saint-Germain 3–1 Saint-Étienne
+Current event e_t : Carry  (event id 9514497f-e1e6-4797-a407-091b4cdc5b51, StatsBomb index 3172, seq_pos 927)
+Window H5 (e_t-4 .. e_t): ['Pass', 'Carry', 'Pass', 'Pass', 'Carry']
+  H2 uses ['Pass', 'Carry'], H1 uses ['Carry']
+Actual next event e_t+1: Shot  (raw records skipped in between: 0)
+
+   config  p(true)  -log p(true)  Brier argmax  p(Shot)                                        top-3
+   FREQ|-   0.0105        4.5573 1.2667   Pass   0.0105      Pass 0.401, Carry 0.329, Pressure 0.126
+MARKOV|H1   0.0093        4.6746 1.5522   Pass   0.0093 Pass 0.725, Pressure 0.211, Miscontrol 0.019
+MARKOV|H2   0.0075        4.8936 1.6180   Pass   0.0075 Pass 0.771, Pressure 0.197, Miscontrol 0.015
+MARKOV|H5   0.0047        5.3504 1.6261   Pass   0.0047 Pass 0.773, Pressure 0.194, Miscontrol 0.019
+   MLR|H1   0.0093        4.6749 1.5522   Pass   0.0093 Pass 0.725, Pressure 0.211, Miscontrol 0.019
+   MLR|H2   0.0079        4.8393 1.6090   Pass   0.0079 Pass 0.765, Pressure 0.199, Miscontrol 0.017
+   MLR|H5   0.0050        5.2889 1.6192   Pass   0.0050 Pass 0.767, Pressure 0.203, Miscontrol 0.018
+   XGB|H1   0.0093        4.6749 1.5523   Pass   0.0093 Pass 0.725, Pressure 0.211, Miscontrol 0.019
+   XGB|H2   0.0074        4.9005 1.6181   Pass   0.0074 Pass 0.771, Pressure 0.197, Miscontrol 0.015
+   XGB|H5   0.0053        5.2491 1.6135   Pass   0.0053 Pass 0.763, Pressure 0.203, Miscontrol 0.019
+   MLP|H1   0.0088        4.7289 1.5629   Pass   0.0088 Pass 0.733, Pressure 0.205, Miscontrol 0.018
+   MLP|H2   0.0073        4.9245 1.6294   Pass   0.0073 Pass 0.780, Pressure 0.188, Miscontrol 0.016
+   MLP|H5   0.0046        5.3905 1.6107   Pass   0.0046 Pass 0.758, Pressure 0.211, Miscontrol 0.019
+  LSTM|H1   0.0088        4.7352 1.5644   Pass   0.0088 Pass 0.735, Pressure 0.204, Miscontrol 0.017
+  LSTM|H2   0.0084        4.7833 1.6137   Pass   0.0084 Pass 0.769, Pressure 0.195, Miscontrol 0.018
+  LSTM|H5   0.0052        5.2652 1.6247   Pass   0.0052 Pass 0.772, Pressure 0.199, Miscontrol 0.016
+    RF|H1   0.0097        4.6356 1.5270   Pass   0.0097 Pass 0.709, Pressure 0.205, Miscontrol 0.019
+    RF|H2   0.0075        4.8867 1.6094   Pass   0.0075 Pass 0.765, Pressure 0.196, Miscontrol 0.015
+    RF|H5   0.0055        5.2053 1.5818   Pass   0.0055 Pass 0.744, Pressure 0.198, Miscontrol 0.021
+    NB|H1   0.0093        4.6753 1.5523   Pass   0.0093 Pass 0.725, Pressure 0.211, Miscontrol 0.019
+    NB|H2   0.0062        5.0816 1.6329   Pass   0.0062 Pass 0.780, Pressure 0.190, Miscontrol 0.017
+    NB|H5   0.0064        5.0508 1.5762   Pass   0.0064 Pass 0.737, Pressure 0.212, Miscontrol 0.030

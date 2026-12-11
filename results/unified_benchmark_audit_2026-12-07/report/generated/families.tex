@@ -1,0 +1,13 @@
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{lX}\toprule
+Family & Model and fitted objective\\\midrule
+Empirical frequency & $p_k=(N_k+1)/(N+15)$; no input.\\
+Markov chain & $p(k\mid c)=(C(c,k)+\alpha)/(C(c)+15\alpha)$ for the longest suffix context $c$ with $\ge 20$ training rows, otherwise back-off; $\alpha$ nested.\\
+Naive Bayes (categorical) & $p(k\mid x)\propto\pi_k\prod_j\theta_{j,x_j,k}$ with Lidstone-smoothed $\theta$; $\alpha$ nested.\\
+Multinomial logistic regression & $p=\mathrm{softmax}(W\phi(x)+b)$; $\frac1N\sum-\ln p_y+\|W\|^2/(2CN)$, Newton--Cholesky; $C$ nested.\\
+XGBoost & softmax of boosted tree sums, \code{multi:softprob}; 20 random candidates, inner early stopping.\\
+MLP & ReLU network on the one-hot window, AdamW, dropout, early stopping; 8 candidates.\\
+LSTM & unidirectional LSTM over the window (oldest first), output from the last hidden state; 8 candidates.\\
+Random forest & mean of leaf class frequencies over 200 Gini trees; 8 candidates.\\
+\bottomrule\end{tabularx}
+\caption{Model families. The family is the hypothesis class; H1/H2/H5 is the information given to it.}\end{table}

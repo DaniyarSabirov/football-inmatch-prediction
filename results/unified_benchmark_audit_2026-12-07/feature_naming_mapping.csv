@@ -1,0 +1,23 @@
+historical_name,source_experiment,historical_task,family_standard,family_code,feature_standard,window_events,observed_events,unified_config_id,status_in_unified_benchmark,note
+frequency,canonical baselines 2026-11-19 (stored with experiment 5),actions15_360current_v1,Empirical Frequency,FREQ,-,0,none (class prior only),FREQ|-,refit (alpha = 1); historical file kept as reference hist:frequency,uses no event information; the label F0 is NOT used for it
+markov1,canonical baselines 2026-11-19 (stored with experiment 5),actions15_360current_v1,Markov Chain,MARKOV,H1,1,e_t,MARKOV|H1,refit with nested alpha; historical file kept as hist:markov1,first-order chain = conditional frequency table P(e_{t+1} | e_t)
+markov2,canonical baselines 2026-11-19 (stored with experiment 5),actions15_360current_v1,Markov Chain,MARKOV,H2,2,"e_{t-1}, e_t",MARKOV|H2,refit; historical rule (no <START> context) reproduced as 'MARKOV|H2 historical rule',historical markov2 backs off to order 1 at sequence starts instead of conditioning on <START>
+logistic_F0,canonical baselines 2026-11-19 (stored with experiment 5),actions15_360current_v1,Multinomial Logistic Regression,MLR,H1,1,e_t,MLR|H1,refit with unified solver (newton-cholesky) and nested C; historical (lbfgs) kept as hist:logistic_F0,"'F0' = feature set 0 = current event type only; standardized name H1"
+XGB-F0,experiment 5,actions15_360current_v1,XGBoost,XGB,H1,1,e_t,XGB|H1,historical OOF predictions re-used (bit-identical re-prediction verified),renamed F0 -> H1
+XGB-H2,experiment 5B,actions15_360current_v1,XGBoost,XGB,H2,2,"e_{t-1}, e_t",XGB|H2,historical OOF predictions re-used (bit-identical re-prediction verified),name unchanged
+XGB-H5,experiment 5,actions15_360current_v1,XGBoost,XGB,H5,5,"e_{t-4}, ..., e_t",XGB|H5,historical OOF predictions re-used (bit-identical re-prediction verified),name unchanged
+MLR-H5,experiment 6A,actions15_360current_v1,Multinomial Logistic Regression,MLR,H5,5,"e_{t-4}, ..., e_t",MLR|H5,refit with unified solver/grid; historical kept as hist:MLR-H5,name unchanged
+MLP-H5,experiment 6B,actions15_360current_v1,Multilayer Perceptron,MLP,H5,5,"e_{t-4}, ..., e_t",MLP|H5,historical OOF predictions re-used (bit-identical re-prediction verified),name unchanged
+LSTM-H5,experiment 6C,actions15_360current_v1,Long Short-Term Memory,LSTM,H5,5,"e_{t-4}, ..., e_t",LSTM|H5,historical OOF predictions re-used (bit-identical re-prediction verified),name unchanged
+RF-H5,experiment 7,actions15_360current_v1,Random Forest,RF,H5,5,"e_{t-4}, ..., e_t",RF|H5,historical OOF predictions re-used (bit-identical re-prediction verified); strict log loss +inf retained,name unchanged
+-,unified benchmark (new),actions15_360current_v1,Markov Chain,MARKOV,H5,5,"e_{t-4}, ..., e_t",MARKOV|H5,new: order-4 chain with longest-sufficient-context back-off (min context count 20; not interpolated),higher-order Markov investigation
+-,unified benchmark (new),actions15_360current_v1,Multinomial Logistic Regression,MLR,H2,2,"e_{t-1}, e_t",MLR|H2,new combination,
+-,unified benchmark (new),actions15_360current_v1,Multilayer Perceptron,MLP,H1,1,e_t,MLP|H1,"new combination, protocol of 6B",
+-,unified benchmark (new),actions15_360current_v1,Multilayer Perceptron,MLP,H2,2,"e_{t-1}, e_t",MLP|H2,"new combination, protocol of 6B",
+-,unified benchmark (new),actions15_360current_v1,Long Short-Term Memory,LSTM,H1,1,e_t,LSTM|H1,"new combination, protocol of 6C",an LSTM over a sequence of length 1 is a gated one-step network (no recurrence used)
+-,unified benchmark (new),actions15_360current_v1,Long Short-Term Memory,LSTM,H2,2,"e_{t-1}, e_t",LSTM|H2,"new combination, protocol of 6C",
+-,unified benchmark (new),actions15_360current_v1,Random Forest,RF,H1,1,e_t,RF|H1,"new combination, protocol of 7",
+-,unified benchmark (new),actions15_360current_v1,Random Forest,RF,H2,2,"e_{t-1}, e_t",RF|H2,"new combination, protocol of 7",
+-,unified benchmark (new),actions15_360current_v1,Naive Bayes,NB,H1,1,e_t,NB|H1,new family (categorical NB),with one feature NB is a Lidstone-smoothed first-order Markov chain
+-,unified benchmark (new),actions15_360current_v1,Naive Bayes,NB,H2,2,"e_{t-1}, e_t",NB|H2,new family,
+-,unified benchmark (new),actions15_360current_v1,Naive Bayes,NB,H5,5,"e_{t-4}, ..., e_t",NB|H5,new family,

@@ -1,0 +1,73 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llrrrrr}
+\toprule
+Model & Reference & $\Delta$LL & 95\% low & 95\% high & Folds better & Matches better \\
+\midrule
+MARKOV\textbar{}H2 & MARKOV\textbar{}H1 & -0.09066 & -0.09277 & -0.08858 & 5 & 1.000 \\
+MARKOV\textbar{}H5 & MARKOV\textbar{}H2 & -0.00092 & -0.00171 & -0.00019 & 5 & 0.576 \\
+MARKOV\textbar{}H5 & MARKOV\textbar{}H1 & -0.09159 & -0.09391 & -0.08943 & 5 & 1.000 \\
+MLR\textbar{}H2 & MLR\textbar{}H1 & -0.04584 & -0.04719 & -0.04462 & 5 & 1.000 \\
+MLR\textbar{}H5 & MLR\textbar{}H2 & -0.00969 & -0.01017 & -0.00924 & 5 & 0.993 \\
+MLR\textbar{}H5 & MLR\textbar{}H1 & -0.05553 & -0.05706 & -0.05406 & 5 & 1.000 \\
+XGB\textbar{}H2 & XGB\textbar{}H1 & -0.09090 & -0.09301 & -0.08881 & 5 & 1.000 \\
+XGB\textbar{}H5 & XGB\textbar{}H2 & -0.01576 & -0.01645 & -0.01511 & 5 & 1.000 \\
+XGB\textbar{}H5 & XGB\textbar{}H1 & -0.10665 & -0.10932 & -0.10428 & 5 & 1.000 \\
+MLP\textbar{}H2 & MLP\textbar{}H1 & -0.09002 & -0.09213 & -0.08802 & 5 & 1.000 \\
+MLP\textbar{}H5 & MLP\textbar{}H2 & -0.01635 & -0.01715 & -0.01566 & 5 & 0.997 \\
+MLP\textbar{}H5 & MLP\textbar{}H1 & -0.10638 & -0.10903 & -0.10396 & 5 & 1.000 \\
+LSTM\textbar{}H2 & LSTM\textbar{}H1 & -0.09039 & -0.09260 & -0.08827 & 5 & 1.000 \\
+LSTM\textbar{}H5 & LSTM\textbar{}H2 & -0.01733 & -0.01814 & -0.01657 & 5 & 1.000 \\
+LSTM\textbar{}H5 & LSTM\textbar{}H1 & -0.10772 & -0.11046 & -0.10531 & 5 & 1.000 \\
+RF\textbar{}H2 & RF\textbar{}H1 & -0.10498 & -0.10707 & -0.10294 & 5 & 1.000 \\
+RF\textbar{}H5 & RF\textbar{}H2 & $+\infty$ & -0.00400 & $+\infty$ & 2 & 0.664 \\
+RF\textbar{}H5 & RF\textbar{}H1 & $+\infty$ & -0.10977 & $+\infty$ & 4 & 0.993 \\
+NB\textbar{}H2 & NB\textbar{}H1 & 0.03174 & 0.02987 & 0.03370 & 0 & 0.030 \\
+NB\textbar{}H5 & NB\textbar{}H2 & 0.09076 & 0.08926 & 0.09230 & 0 & 0.000 \\
+NB\textbar{}H5 & NB\textbar{}H1 & 0.12250 & 0.11977 & 0.12533 & 0 & 0.000 \\
+MARKOV\textbar{}H1 & XGB\textbar{}H1 & 0.00000 & -0.00001 & 0.00001 & 3 & 0.490 \\
+MLR\textbar{}H1 & XGB\textbar{}H1 & 0.00000 & -0.00001 & 0.00001 & 3 & 0.704 \\
+MLP\textbar{}H1 & XGB\textbar{}H1 & 0.00054 & 0.00037 & 0.00073 & 0 & 0.378 \\
+LSTM\textbar{}H1 & XGB\textbar{}H1 & 0.00068 & 0.00052 & 0.00084 & 0 & 0.332 \\
+RF\textbar{}H1 & XGB\textbar{}H1 & 0.02197 & 0.02153 & 0.02237 & 0 & 0.000 \\
+NB\textbar{}H1 & XGB\textbar{}H1 & 0.00000 & -0.00001 & 0.00001 & 3 & 0.467 \\
+MARKOV\textbar{}H2 & XGB\textbar{}H2 & 0.00023 & 0.00015 & 0.00032 & 0 & 0.401 \\
+MLR\textbar{}H2 & XGB\textbar{}H2 & 0.04506 & 0.04390 & 0.04626 & 0 & 0.000 \\
+MLP\textbar{}H2 & XGB\textbar{}H2 & 0.00142 & 0.00121 & 0.00163 & 0 & 0.224 \\
+LSTM\textbar{}H2 & XGB\textbar{}H2 & 0.00119 & 0.00096 & 0.00146 & 0 & 0.303 \\
+RF\textbar{}H2 & XGB\textbar{}H2 & 0.00788 & 0.00761 & 0.00816 & 0 & 0.000 \\
+NB\textbar{}H2 & XGB\textbar{}H2 & 0.12263 & 0.11954 & 0.12602 & 0 & 0.000 \\
+MARKOV\textbar{}H5 & XGB\textbar{}H5 & 0.01507 & 0.01435 & 0.01582 & 0 & 0.000 \\
+MLR\textbar{}H5 & XGB\textbar{}H5 & 0.05112 & 0.04975 & 0.05253 & 0 & 0.000 \\
+MLP\textbar{}H5 & XGB\textbar{}H5 & 0.00082 & 0.00052 & 0.00114 & 0 & 0.421 \\
+LSTM\textbar{}H5 & XGB\textbar{}H5 & -0.00038 & -0.00069 & -0.00009 & 4 & 0.556 \\
+RF\textbar{}H5 & XGB\textbar{}H5 & $+\infty$ & 0.01969 & $+\infty$ & 0 & 0.000 \\
+NB\textbar{}H5 & XGB\textbar{}H5 & 0.22915 & 0.22560 & 0.23308 & 0 & 0.000 \\
+RF\textbar{}H5 reselect\_mix1e-6 & MLP\textbar{}H5 & 0.00001 & -0.00039 & 0.00038 & 2 & 0.480 \\
+RF\textbar{}H1 reselect\_mix1e-6 & MARKOV\textbar{}H1 & 0.00014 & 0.00006 & 0.00023 & 0 & 0.701 \\
+RF\textbar{}H2 reselect\_mix1e-6 & MARKOV\textbar{}H2 & 0.00021 & 0.00009 & 0.00034 & 0 & 0.405 \\
+LSTM\textbar{}H1 & MARKOV\textbar{}H1 & 0.00068 & 0.00052 & 0.00084 & 0 & 0.332 \\
+MLP\textbar{}H1 & MARKOV\textbar{}H1 & 0.00054 & 0.00037 & 0.00073 & 0 & 0.375 \\
+LSTM\textbar{}H2 & MARKOV\textbar{}H2 & 0.00096 & 0.00070 & 0.00124 & 0 & 0.388 \\
+MLP\textbar{}H2 & MARKOV\textbar{}H2 & 0.00118 & 0.00097 & 0.00141 & 0 & 0.276 \\
+LSTM\textbar{}H5 & MLP\textbar{}H5 & -0.00120 & -0.00153 & -0.00090 & 5 & 0.674 \\
+MLR\textbar{}H1 & MARKOV\textbar{}H1 & 0.00000 & -0.00000 & 0.00001 & 3 & 0.678 \\
+MARKOV\textbar{}H1 & FREQ\textbar{}- & -0.43767 & -0.44220 & -0.43303 & 5 & 1.000 \\
+NB\textbar{}H1 & MARKOV\textbar{}H1 & 0.00000 & -0.00000 & 0.00000 & 2 & 0.513 \\
+NB\textbar{}H2 & MLR\textbar{}H2 & 0.07758 & 0.07523 & 0.08010 & 0 & 0.000 \\
+NB\textbar{}H5 & MLR\textbar{}H5 & 0.17803 & 0.17505 & 0.18135 & 0 & 0.000 \\
+MARKOV\textbar{}H2 & MARKOV\textbar{}H2 historical rule & -0.00023 & -0.00026 & -0.00020 & 5 & 0.865 \\
+RF\textbar{}H1 reselect\_mix1e-6 & RF\textbar{}H1 & -0.02183 & -0.02226 & -0.02137 & 5 & 1.000 \\
+RF\textbar{}H1 reselect\_mix1e-6 & XGB\textbar{}H1 & 0.00014 & 0.00006 & 0.00024 & 0 & 0.714 \\
+RF\textbar{}H2 reselect\_mix1e-6 & RF\textbar{}H2 & -0.00743 & -0.00772 & -0.00715 & 5 & 0.997 \\
+RF\textbar{}H2 reselect\_mix1e-6 & XGB\textbar{}H2 & 0.00045 & 0.00032 & 0.00057 & 0 & 0.339 \\
+RF\textbar{}H5 reselect\_mix1e-6 & RF\textbar{}H5 & $-\infty$ & $+\infty$ & -0.01883 & 5 & 1.000 \\
+RF\textbar{}H5 reselect\_mix1e-6 & XGB\textbar{}H5 & 0.00083 & 0.00056 & 0.00110 & 0 & 0.372 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Paired match-level bootstrap (1{,}000 replicates, seed 7) of the strict log-loss difference model $-$ reference (negative = model better); RF remedy rows are in \texttt{statistical\_comparison.csv}. $+\infty$ bounds arise from replicates that draw a match with a zero true-class probability.}
+\label{tab:stats}
+\end{table}

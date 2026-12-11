@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{booktabs,longtable,tabularx,array,graphicx,float,xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{enumitem,adjustbox}
+\usepackage{xurl}
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.1}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\graphicspath{{../figures/}}
+
+\title{Unified Benchmark for Multiclass Football Next-Event Prediction:\\[2pt]
+\large Mathematical Verification, Methodological Audit and Systematic Model Comparison}
+\author{Bachelor thesis project\\``Data-Driven Spatio-Temporal Modeling for Event Prediction in Football Analytics''\\
+Technical report for the supervisor}
+\date{7--8 December 2026\\(canonical task \code{actions15_360current_v1}; development data only)}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{generated/abstract.tex}
+\end{abstract}
+\tableofcontents
+\newpage
+
+%===============================================================
+\section{Purpose and scope}
+This report audits the next-event prediction experiments of the project and places every model family
+on a single, identical benchmark. It answers four questions. (i) Are the task, the data, the metrics and the
+model implementations mathematically correct? (ii) Which information does each model use? (iii) How do the
+families compare when they are given the same information, the same rows and the same folds? (iv) How should
+the infinite strict log loss of the random forest be handled?
+
+All results are out-of-fold estimates on the 304 Tier~B development matches. The 83 held-out final-test
+matches were not loaded, inspected or evaluated. Their identifiers are only used to assert that none of them
+appears. No historical experiment, dataset or result file was modified (Section~\ref{sec:integrity}).
+
+%===============================================================
+\section{Canonical task}
+The task is \code{actions15_360current_v1}, approved on 19 November 2026:
+\begin{itemize}
+\item 15 classes in a fixed order: Pass, Carry, Ball Recovery, Clearance, Dribble, Shot, Miscontrol,
+Dispossessed, Pressure, Duel, Interception, Block, Goal Keeper, Foul Committed, 50/50.
+\item Companion records (rules K1--K3) are removed before targets are built. Rule K4 is not active.
+\item A row is a canonical observation whose \emph{current} event has a usable 360 snapshot (Protocol~B). The
+target is the next canonical observation of the same match period, ordered by StatsBomb \code{index}.
+Period~5 is excluded, and targets never cross periods.
+\item Features may use only information available at the time of the current event.
+\end{itemize}
+\textbf{Important.} The target is the next event \emph{of the 15-class vocabulary}, not the next raw record:
+for 284{,}909 rows (41.3\,\%) at least one raw record (mostly \code{Ball Receipt*}) lies in between.
+
+%===============================================================
+\section{Dataset reconciliation}\label{sec:data}
+Table~\ref{tab:rows} and Figure~\ref{fig:rows} reconcile all row counts used in the project. Every count was
+rebuilt from the raw StatsBomb files.
+\input{generated/rows.tex}
+The number 799{,}951 counts scenarioD15 \emph{observations}, 799{,}309 its \emph{transitions} (the old training
+rows), and 701{,}144 its \emph{evaluation rows}. The canonical task has 690{,}147 rows, used for both training
+and evaluation. The difference $701{,}144-690{,}147=10{,}997$ decomposes exactly into 10{,}916 rows whose
+current event is a companion record (K2 9{,}397; K1 973; K3 546) and 81 rows whose only successor was a
+companion. No row is gained. On the 690{,}147 rows common to both tasks the target event changes in 15{,}538
+rows and the target class in 15{,}491. The two tasks are therefore not comparable row by row.
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{fig3_row_count_reconciliation.pdf}
+\caption{Row-count reconciliation.}\label{fig:rows}\end{figure}
+All target-alignment checks pass: unique ids, strictly increasing \code{index}, target equals the next
+observation, no period-5 or cross-period target, and every row has a usable current snapshot. Equal timestamps
+occur in 46{,}091 transitions and are resolved by \code{index}. Decreasing timestamps do not occur. A canonical
+evaluation manifest (one line per row, with ids, fold, target, window and SHA-256 hashes) fixes the row set.
+Every prediction file is checked against it before evaluation.
+
+%===============================================================
+\section{Feature configurations and standardized naming}
+A configuration $\mathrm{H}w$ is the window of the $w$ most recent canonical events, including the current one:
+\[ x_t^{(w)}=(e_{t-w+1},\dots,e_{t-1},e_t),\qquad \mathrm{H1}=(e_t),\ \mathrm{H2}=(e_{t-1},e_t),\
+\mathrm{H5}=(e_{t-4},\dots,e_t). \]
+Positions before the start of the period hold \code{<START>}. Only event \emph{types} enter. The historical label
+``F0'' (feature set 0: current event only) is renamed \textbf{H1}, because it uses one observed event. The empirical
+frequency model uses none and is written FREQ.
+\input{generated/naming.tex}
+All windows are slices of one stored array, so every family sees the same rows, folds and events. This was
+verified by re-predicting every stored historical model bit-identically from the registry windows (18/18
+checks).
+
+%===============================================================
+\section{Model families}
+\input{generated/families.tex}
+Exact definitions, objectives and code locations are given in \code{model_definitions.md} and
+\code{training_objectives.md}.
+
+%===============================================================
+\section{Unified experimental protocol}
+All configurations use the same 690{,}147 rows and the same 5 match-grouped outer folds of experiment~2.
+Hyperparameters are selected by leave-one-inner-fold-out cross-validation on the four outer-training folds, with
+the pooled strict inner log loss as the criterion. The outer fold is used exactly once, for prediction. It is
+never used for tuning, early stopping, smoothing or calibration. No family uses class weights. New combinations
+(MLP/LSTM/RF on H1 and H2, Markov H5, MLR H2, Naive Bayes) reuse the historical H5 protocols unchanged. The
+generic neural driver was verified to reproduce experiment 6B's seeds and row counts for all 35 fold-0 fits, and
+one complete fit bit-identically. Inherited differences in tuning budget are listed in
+Section~\ref{sec:limits}.
+
+%===============================================================
+\section{Evaluation metrics}
+One evaluator scores every model. Strict log loss (mean negative log-likelihood, nats):
+$L=-\frac1N\sum_i\ln p_{i,y_i}$, which is $+\infty$ if any $p_{i,y_i}=0$. Total log-likelihood: $\ell=-NL$. The
+multiclass Brier score is unscaled ($\frac1N\sum_i\sum_k(p_{ik}-\mathbb 1[y_i=k])^2\in[0,2]$). Accuracy,
+per-class and macro-/weighted-F1 use the argmax, with ties going to the smallest id and macro-F1 taken over all
+15 classes. Shot AP is step-wise average precision. The evaluator was verified at three levels: hand-computed
+examples, independent implementations (pure Python and scikit-learn), and reproduction of all 77 historically
+reported values (Table~\ref{tab:historical}).
+
+%===============================================================
+\section{Log loss, cross-entropy and likelihood}
+For one-hot targets, cross-entropy, log loss and mean negative log-likelihood are the same quantity. The total
+conditional log-likelihood is $-N$ times it. The log loss is strictly proper \citep{good1952rational,gneiting2007strictly}.
+The clipped value $-\frac1N\sum\ln\min(\max(p,\varepsilon),1-\varepsilon)$ with $\varepsilon=2.2\times10^{-16}$
+(scikit-learn's \code{log_loss}) is not the probability of a distribution, and its value depends on
+$\varepsilon$. It is reported only as a labelled sensitivity value. Strict $+\infty$ is shown wherever it
+occurs.
+
+%===============================================================
+\section{Mathematical verification}
+The main results, each derived and checked numerically (\code{mathematical_verification.md}):
+\begin{enumerate}
+\item Aggregating identical (window, target) rows into weighted cells leaves every objective unchanged.
+\item scikit-learn 1.9 minimises $\frac1N\sum_i-\ln\mathrm{softmax}(W\phi_i+b)_{y_i}+\|W\|_F^2/(2CN)$, the
+\emph{multinomial} objective. The gradient of an independent numpy implementation at the solver output is
+$\approx10^{-12}$.
+\item With H1, multinomial logistic regression is saturated and its maximum-likelihood estimate is the
+first-order transition matrix. Zero transition counts (38 of 225 in fold~0) have no finite MLE.
+\item Additive smoothing is the posterior mean under a symmetric Dirichlet prior. Naive Bayes on H1 is a
+first-order chain with per-class smoothing.
+\item Random-forest probabilities are averages of leaf frequencies and can be exactly zero.
+\item The cluster bootstrap handles $+\infty$ replicates explicitly.
+\end{enumerate}
+
+%===============================================================
+\section{Logistic regression: binary or multinomial, and the Markov equivalence}
+\input{generated/logistic.tex}
+
+%===============================================================
+\section{Naive Bayes}
+\input{generated/nb.tex}
+
+%===============================================================
+\section{Random forest and zero probabilities}\label{sec:rf}
+\input{generated/rf.tex}
+\input{tables/t_zero.tex}
+\input{tables/t_clip.tex}
+\begin{figure}[H]\centering\includegraphics[width=0.7\textwidth]{fig4_rf_clipping_sensitivity.pdf}
+\caption{RF H5: finite values obtained by clipping depend on $\varepsilon$.}\end{figure}
+
+%===============================================================
+\section{Results}\label{sec:results}
+\input{tables/t_main.tex}
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{fig1_strict_log_loss_by_family_and_window.pdf}
+\caption{Strict out-of-fold log loss by family and window. A hollow marker means strict $+\infty$; it is drawn at
+the clipped value. Values beyond the axis are annotated.}\label{fig:main}\end{figure}
+\input{generated/results.tex}
+
+%===============================================================
+\section{Statistical comparison}
+\input{generated/stats.tex}
+\input{tables/t_stats.tex}
+\begin{figure}[H]\centering\includegraphics[width=0.9\textwidth]{fig2_paired_differences_vs_xgboost.pdf}
+\caption{Paired match-level bootstrap differences to XGBoost with the same window.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.7\textwidth]{fig7_per_match_difference_lstm_vs_xgb_h5.pdf}
+\caption{Per-match log-loss differences LSTM H5 $-$ XGBoost H5.}\end{figure}
+
+%===============================================================
+\section{Per-class behaviour and calibration}
+\input{tables/t_perclass.tex}
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{fig5_per_class_f1.pdf}
+\caption{Per-class F1 (argmax decisions).}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{fig6_shot_reliability.pdf}
+\caption{Reliability of $p(\text{Shot})$.}\end{figure}
+\input{generated/calibration.tex}
+
+%===============================================================
+\section{Historical versus unified results}
+\input{tables/t_historical.tex}
+\input{generated/historical.tex}
+
+%===============================================================
+\section{Hyperparameters and reproducibility}
+\input{tables/t_hyper.tex}
+Seeds follow the historical \code{SeedSequence} convention (base 20261123). Every fold and every fit inside a
+fold is check-pointed. Environment, file hashes and commands are recorded in
+\code{reproducibility_manifest.json}.
+
+%===============================================================
+\section{Integrity, tests and independent audit}\label{sec:integrity}
+\input{generated/integrity.tex}
+
+%===============================================================
+\section{Limitations}\label{sec:limits}
+\input{generated/limitations.tex}
+
+%===============================================================
+\section{Conclusions and recommendations}
+\input{generated/conclusions.tex}
+
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}

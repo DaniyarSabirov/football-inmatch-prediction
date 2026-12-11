@@ -1,0 +1,8 @@
+All 77 historically reported values (11 models, 7 metrics) were recomputed with the centralized evaluator
+from the stored out-of-fold predictions, and all agree to the reported rounding. Unified values equal the
+historical ones exactly, or within $2\times10^{-9}$ for logistic F0, for every re-used or re-run model, with
+one exception. The unified Markov H2 treats the sequence start as a \code{<START>} context, whereas historical
+\code{markov2} backs off to the first-order chain. The unified rule is 0.00023~nats better (CI excludes zero).
+The historical rule is kept as a labelled variant. No historical number had to be corrected. The changes are
+naming (F0$\to$H1), labelling of the row counts, the addition of 12 new family--window combinations, and the
+diagnosis of the random-forest selection rule.

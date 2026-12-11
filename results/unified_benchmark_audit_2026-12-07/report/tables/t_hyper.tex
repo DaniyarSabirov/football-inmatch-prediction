@@ -1,0 +1,36 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lp{10cm}r}
+\toprule
+Configuration & Selected (distinct over folds) & Folds at grid edge \\
+\midrule
+FREQ\textbar{}- & alpha=1.0 & 0 \\
+LSTM\textbar{}H1 & cand A, cand H & 0 \\
+LSTM\textbar{}H2 & cand F & 0 \\
+LSTM\textbar{}H5 & cand E, cand F & 0 \\
+MARKOV\textbar{}H1 & alpha=0.3 & 0 \\
+MARKOV\textbar{}H2 & alpha=0.1 & 0 \\
+MARKOV\textbar{}H5 & alpha=0.1 & 0 \\
+MLP\textbar{}H1 & cand H, cand A & 0 \\
+MLP\textbar{}H2 & cand F, cand B, cand E & 0 \\
+MLP\textbar{}H5 & cand F, cand E & 0 \\
+MLR\textbar{}H1 & C=10.0 & 0 \\
+MLR\textbar{}H2 & C=10.0 & 0 \\
+MLR\textbar{}H5 & C=10.0, C=1.0 & 0 \\
+NB\textbar{}H1 & alpha=0.3 & 0 \\
+NB\textbar{}H2 & alpha=0.3 & 0 \\
+NB\textbar{}H5 & alpha=0.3, alpha=1.0 & 0 \\
+RF\textbar{}H1 & cand A & 0 \\
+RF\textbar{}H2 & cand D & 0 \\
+RF\textbar{}H5 & cand D, cand C & 0 \\
+XGB\textbar{}H1 & cand 11, cand 12, cand 4 & 0 \\
+XGB\textbar{}H2 & cand 8, cand 5 & 0 \\
+XGB\textbar{}H5 & cand 2 & 3 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Hyperparameters selected by nested inner cross-validation, folds 0--4 (distinct values in order of first occurrence; candidate definitions and per-fold details in \texttt{hyperparameters.csv}).}
+\label{tab:hyper}
+\end{table}
