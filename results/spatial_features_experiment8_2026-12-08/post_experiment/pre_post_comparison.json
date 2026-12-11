@@ -1,0 +1,28 @@
+{
+  "pre_created": "2026-12-08T15:59:48+01:00",
+  "post_created": "2026-12-09T16:12:02+01:00",
+  "section_identical": {
+    "git": false,
+    "data_files": true,
+    "config_files": false,
+    "historical_result_dirs": true,
+    "development_raw_files": true,
+    "data_raw_metadata": true,
+    "experiment8_extra_dirs": true,
+    "experiment8_extra_files": true
+  },
+  "git_head_identical": true,
+  "new_untracked_paths": [
+    "?? configs/spatial_features_experiment8_v1.yaml",
+    "?? results/spatial_features_experiment8_2026-12-08/",
+    "?? src/spatial_experiment8/",
+    "?? tests/test_spatial_experiment8_geometry.py",
+    "?? tests/test_spatial_experiment8_models.py"
+  ],
+  "removed_untracked_paths": [],
+  "config_files_added": [
+    "configs/spatial_features_experiment8_v1.yaml"
+  ],
+  "config_files_changed": [],
+  "verdict": "PASS: historical result dirs, data files, raw data and development raw files unchanged; only experiment-8 namespace paths added"
+}

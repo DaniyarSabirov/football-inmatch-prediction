@@ -1,0 +1,21 @@
+\begin{table}[htbp]\centering\small
+\caption{TreeSHAP: the 12 spatial features with the largest mean absolute contribution (summed over the 15 class margins), fold-0 XGB-H5+S-GEO+S-VIS model, 20{,}000 fold-0 validation rows.}\label{tab:shap}
+\begin{tabular}{lr}
+\toprule
+Spatial feature & mean $|\phi|$ \\
+\midrule
+nearest\_opponent\_distance & 3.145 \\
+actor\_distance\_to\_goal & 1.537 \\
+mean\_distance\_3\_nearest\_opponents & 1.091 \\
+visible\_opponents\_behind & 1.027 \\
+visible\_teammate\_convex\_hull\_area & 0.984 \\
+actor\_x & 0.907 \\
+nearest\_forward\_opponent\_distance & 0.869 \\
+actor\_goal\_opening\_angle & 0.839 \\
+actor\_distance\_to\_goal\_line & 0.794 \\
+visible\_opponent\_centroid\_x & 0.785 \\
+visible\_teammate\_dispersion & 0.767 \\
+actor\_distance\_to\_touchline & 0.759 \\
+\bottomrule
+\end{tabular}
+\end{table}

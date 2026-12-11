@@ -1,0 +1,26 @@
+{
+ "matches": 40,
+ "rows_compared": 2000,
+ "values_compared": 94000,
+ "overall_agreement": 0.9999787234042553,
+ "features_below_100pct": [
+  {
+   "feature": "actor_goal_opening_angle",
+   "n": 2000,
+   "agree": 0.999,
+   "max_abs_diff": 2.1073424255447017e-08
+  }
+ ],
+ "orientation_check": {
+  "NORMAL": {
+   "rows": 87413,
+   "raw_actor_closer_share": 0.9995996018898791,
+   "median_actor_to_location_after_sb": 1.5377536236313436e-06
+  },
+  "ROTATED_180": {
+   "rows": 2513,
+   "raw_actor_closer_share": 0.0,
+   "median_actor_to_location_after_sb": 0.9400301451269041
+  }
+ }
+}

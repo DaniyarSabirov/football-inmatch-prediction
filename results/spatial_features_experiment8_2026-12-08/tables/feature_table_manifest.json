@@ -1,0 +1,13 @@
+{
+ "file": "data/interim/spatial_features_experiment8/spatial_features.parquet",
+ "sha256": "d6224a9a11df6eed1dc24d19639f0b574e577e0c619ff04195a33dda3bf0e798",
+ "n_rows": 690147,
+ "n_matches": 304,
+ "workers": 4,
+ "wall_seconds": 325.0,
+ "per_match_seconds": {
+  "mean": 4.111265093470042,
+  "max": 11.542504166995059
+ },
+ "smoke_test": false
+}

@@ -1,0 +1,11 @@
+{
+ "prediction_sets": 38,
+ "max_metric_abs_diff": 2.220446049250313e-16,
+ "comparisons": 56,
+ "max_point_diff": 8.473690499277708e-15,
+ "max_endpoint_shift_over_width": 0.06291684603953768,
+ "zero_decision_agreement": 1.0,
+ "holm_reproduced": true,
+ "final_test_rows": 0,
+ "pass": true
+}

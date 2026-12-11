@@ -1,0 +1,5147 @@
+{
+ "title": "Experiment 8 - spatial features (actions15_360current_v1)",
+ "tasks": {
+  "feature_extraction": {
+   "status": "completed",
+   "phase": "features",
+   "started": "2026-12-08T16:08:17+01:00",
+   "note": "690147 rows, sha256 d6224a9a11df",
+   "finished": "2026-12-08T16:13:42+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/spatial_features.parquet",
+    "results/spatial_features_experiment8_2026-12-08/tables/feature_table_manifest.json"
+   ]
+  },
+  "primary|MLR|H1|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T17:10:14+01:00",
+   "note": "177s",
+   "family": "MLR",
+   "configuration": "H1",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-08T17:13:11+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1/fold0"
+   ]
+  },
+  "primary|XGB|H1|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T17:10:14+01:00",
+   "note": "394s",
+   "family": "XGB",
+   "configuration": "H1",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-08T17:31:48+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1/fold0"
+   ]
+  },
+  "primary|MLR|H1|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T17:13:11+01:00",
+   "note": "217s",
+   "family": "MLR",
+   "configuration": "H1",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-08T17:16:48+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1/fold1"
+   ]
+  },
+  "primary|MLR|H1|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T17:16:48+01:00",
+   "note": "229s",
+   "family": "MLR",
+   "configuration": "H1",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-08T17:20:37+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1/fold2"
+   ]
+  },
+  "primary|MLR|H1|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T17:20:37+01:00",
+   "note": "233s",
+   "family": "MLR",
+   "configuration": "H1",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-08T17:24:31+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1/fold3"
+   ]
+  },
+  "primary|MLR|H1|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T17:24:31+01:00",
+   "note": "206s",
+   "family": "MLR",
+   "configuration": "H1",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-08T17:27:57+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1/fold4"
+   ]
+  },
+  "primary|MLR|H1+S-GEO|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T17:27:59+01:00",
+   "note": "1639s",
+   "family": "MLR",
+   "configuration": "H1+S-GEO",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-08T17:55:18+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-GEO/fold0"
+   ]
+  },
+  "primary|XGB|H1|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T17:31:48+01:00",
+   "note": "423s",
+   "family": "XGB",
+   "configuration": "H1",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-08T17:38:51+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1/fold1"
+   ]
+  },
+  "evaluation": {
+   "status": "completed",
+   "phase": "evaluation",
+   "started": "2026-12-08T17:35:54+01:00",
+   "note": "46 prediction sets evaluated; 0 missing",
+   "outputs": [
+    "model_comparison.csv",
+    "bootstrap_comparisons.csv",
+    "spatial_improvements.csv"
+   ],
+   "finished": "2026-12-09T16:09:56+01:00"
+  },
+  "primary|XGB|H1|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T17:38:51+01:00",
+   "note": "360s",
+   "family": "XGB",
+   "configuration": "H1",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-08T17:44:51+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1/fold2"
+   ]
+  },
+  "primary|XGB|H1|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T17:44:51+01:00",
+   "note": "275s",
+   "family": "XGB",
+   "configuration": "H1",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-08T17:49:26+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1/fold3"
+   ]
+  },
+  "primary|XGB|H1|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T17:49:26+01:00",
+   "note": "270s",
+   "family": "XGB",
+   "configuration": "H1",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-08T17:53:56+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1/fold4"
+   ]
+  },
+  "primary|XGB|H1+S-GEO|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T17:53:57+01:00",
+   "note": "362s",
+   "family": "XGB",
+   "configuration": "H1+S-GEO",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-08T17:59:59+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-GEO/fold0"
+   ]
+  },
+  "primary|MLR|H1+S-GEO|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T17:55:18+01:00",
+   "note": "1935s",
+   "family": "MLR",
+   "configuration": "H1+S-GEO",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-08T18:27:33+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-GEO/fold1"
+   ]
+  },
+  "primary|XGB|H1+S-GEO|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T17:59:59+01:00",
+   "note": "437s",
+   "family": "XGB",
+   "configuration": "H1+S-GEO",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-08T18:07:16+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-GEO/fold1"
+   ]
+  },
+  "primary|XGB|H1+S-GEO|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T18:07:16+01:00",
+   "note": "476s",
+   "family": "XGB",
+   "configuration": "H1+S-GEO",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-08T18:15:13+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-GEO/fold2"
+   ]
+  },
+  "primary|XGB|H1+S-GEO|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T18:15:13+01:00",
+   "note": "431s",
+   "family": "XGB",
+   "configuration": "H1+S-GEO",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-08T18:22:24+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-GEO/fold3"
+   ]
+  },
+  "primary|XGB|H1+S-GEO|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T18:22:24+01:00",
+   "note": "349s",
+   "family": "XGB",
+   "configuration": "H1+S-GEO",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-08T18:28:12+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-GEO/fold4"
+   ]
+  },
+  "primary|MLR|H1+S-GEO|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T18:27:33+01:00",
+   "note": "1629s",
+   "family": "MLR",
+   "configuration": "H1+S-GEO",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-08T18:54:42+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-GEO/fold2"
+   ]
+  },
+  "primary|XGB|H5|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T18:28:12+01:00",
+   "note": "484s",
+   "family": "XGB",
+   "configuration": "H5",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-08T18:36:16+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H5/fold0"
+   ]
+  },
+  "primary|XGB|H5|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T18:36:16+01:00",
+   "note": "527s",
+   "family": "XGB",
+   "configuration": "H5",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-08T18:45:04+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H5/fold1"
+   ]
+  },
+  "primary|XGB|H5|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T18:45:04+01:00",
+   "note": "548s",
+   "family": "XGB",
+   "configuration": "H5",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-08T18:54:13+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H5/fold2"
+   ]
+  },
+  "primary|XGB|H5|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T18:54:13+01:00",
+   "note": "485s",
+   "family": "XGB",
+   "configuration": "H5",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-08T19:02:18+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H5/fold3"
+   ]
+  },
+  "primary|MLR|H1+S-GEO|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T18:54:42+01:00",
+   "note": "1926s",
+   "family": "MLR",
+   "configuration": "H1+S-GEO",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-08T19:26:49+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-GEO/fold3"
+   ]
+  },
+  "primary|XGB|H5|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T19:02:18+01:00",
+   "note": "475s",
+   "family": "XGB",
+   "configuration": "H5",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-08T19:10:13+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H5/fold4"
+   ]
+  },
+  "primary|XGB|H5+S-GEO|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T19:10:14+01:00",
+   "note": "735s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-08T19:22:29+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H5_S-GEO/fold0"
+   ]
+  },
+  "primary|XGB|H5+S-GEO|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T19:22:29+01:00",
+   "note": "645s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-08T19:33:14+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H5_S-GEO/fold1"
+   ]
+  },
+  "primary|MLR|H1+S-GEO|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T19:26:49+01:00",
+   "note": "2096s",
+   "family": "MLR",
+   "configuration": "H1+S-GEO",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-08T20:01:46+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-GEO/fold4"
+   ]
+  },
+  "primary|XGB|H5+S-GEO|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T19:33:14+01:00",
+   "note": "711s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-08T19:45:05+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H5_S-GEO/fold2"
+   ]
+  },
+  "primary|XGB|H5+S-GEO|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T19:45:05+01:00",
+   "note": "654s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-08T19:55:59+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H5_S-GEO/fold3"
+   ]
+  },
+  "primary|XGB|H5+S-GEO|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T19:55:59+01:00",
+   "note": "612s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-08T20:06:11+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H5_S-GEO/fold4"
+   ]
+  },
+  "primary|MLR|H5|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T20:01:46+01:00",
+   "note": "748s",
+   "family": "MLR",
+   "configuration": "H5",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-08T20:14:14+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H5/fold0"
+   ]
+  },
+  "primary|XGB|H2|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T20:06:11+01:00",
+   "note": "811s",
+   "family": "XGB",
+   "configuration": "H2",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-08T20:19:42+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H2/fold0"
+   ]
+  },
+  "primary|MLR|H5|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T20:14:14+01:00",
+   "note": "764s",
+   "family": "MLR",
+   "configuration": "H5",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-08T20:26:58+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H5/fold1"
+   ]
+  },
+  "primary|XGB|H2|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T20:19:42+01:00",
+   "note": "823s",
+   "family": "XGB",
+   "configuration": "H2",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-08T20:33:26+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H2/fold1"
+   ]
+  },
+  "primary|MLR|H5|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T20:26:58+01:00",
+   "note": "699s",
+   "family": "MLR",
+   "configuration": "H5",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-08T20:38:36+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H5/fold2"
+   ]
+  },
+  "primary|XGB|H2|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T20:33:26+01:00",
+   "note": "768s",
+   "family": "XGB",
+   "configuration": "H2",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-08T20:46:13+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H2/fold2"
+   ]
+  },
+  "primary|MLR|H5|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T20:38:36+01:00",
+   "note": "770s",
+   "family": "MLR",
+   "configuration": "H5",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-08T20:51:27+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H5/fold3"
+   ]
+  },
+  "primary|XGB|H2|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T20:46:13+01:00",
+   "note": "1292s",
+   "family": "XGB",
+   "configuration": "H2",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-08T21:07:46+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H2/fold3"
+   ]
+  },
+  "primary|MLR|H5|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T20:51:27+01:00",
+   "note": "1556s",
+   "family": "MLR",
+   "configuration": "H5",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-08T21:17:23+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H5/fold4"
+   ]
+  },
+  "primary|MLR|H5+S-GEO+S-VIS|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T21:03:33+01:00",
+   "note": "1758s",
+   "family": "MLR",
+   "configuration": "H5+S-GEO+S-VIS",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-08T21:32:52+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H5_S-GEO_S-VIS/fold0"
+   ]
+  },
+  "primary|XGB|H2|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T21:07:46+01:00",
+   "note": "1907s",
+   "family": "XGB",
+   "configuration": "H2",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-08T21:39:34+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H2/fold4"
+   ]
+  },
+  "primary|MLR|H5+S-GEO|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T21:17:26+01:00",
+   "note": "6311s",
+   "family": "MLR",
+   "configuration": "H5+S-GEO",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-08T23:02:37+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H5_S-GEO/fold0"
+   ]
+  },
+  "primary|MLR|H5+S-GEO+S-VIS|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T21:32:52+01:00",
+   "note": "1278s",
+   "family": "MLR",
+   "configuration": "H5+S-GEO+S-VIS",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-08T21:54:10+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H5_S-GEO_S-VIS/fold1"
+   ]
+  },
+  "primary|XGB|H2+S-GEO|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T21:39:35+01:00",
+   "note": "676s",
+   "family": "XGB",
+   "configuration": "H2+S-GEO",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-08T21:50:51+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H2_S-GEO/fold0"
+   ]
+  },
+  "primary|XGB|H2+S-GEO|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T21:50:52+01:00",
+   "note": "831s",
+   "family": "XGB",
+   "configuration": "H2+S-GEO",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-08T22:04:43+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H2_S-GEO/fold1"
+   ]
+  },
+  "primary|MLR|H5+S-GEO+S-VIS|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T21:54:10+01:00",
+   "note": "1408s",
+   "family": "MLR",
+   "configuration": "H5+S-GEO+S-VIS",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-08T22:17:38+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H5_S-GEO_S-VIS/fold2"
+   ]
+  },
+  "primary|XGB|H2+S-GEO|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T22:04:43+01:00",
+   "note": "854s",
+   "family": "XGB",
+   "configuration": "H2+S-GEO",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-08T22:18:57+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H2_S-GEO/fold2"
+   ]
+  },
+  "primary|MLR|H5+S-GEO+S-VIS|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T22:17:38+01:00",
+   "note": "1363s",
+   "family": "MLR",
+   "configuration": "H5+S-GEO+S-VIS",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-08T22:40:22+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H5_S-GEO_S-VIS/fold3"
+   ]
+  },
+  "primary|XGB|H2+S-GEO|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T22:18:57+01:00",
+   "note": "847s",
+   "family": "XGB",
+   "configuration": "H2+S-GEO",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-08T22:33:04+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H2_S-GEO/fold3"
+   ]
+  },
+  "primary|XGB|H2+S-GEO|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T22:33:04+01:00",
+   "note": "864s",
+   "family": "XGB",
+   "configuration": "H2+S-GEO",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-08T22:47:28+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H2_S-GEO/fold4"
+   ]
+  },
+  "primary|MLR|H5+S-GEO+S-VIS|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T22:40:22+01:00",
+   "note": "1220s",
+   "family": "MLR",
+   "configuration": "H5+S-GEO+S-VIS",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-08T23:00:42+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H5_S-GEO_S-VIS/fold4"
+   ]
+  },
+  "primary|XGB|H1+S-ACTOR|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T22:47:28+01:00",
+   "note": "195s",
+   "family": "XGB",
+   "configuration": "H1+S-ACTOR",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-08T22:50:43+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-ACTOR/fold0"
+   ]
+  },
+  "primary|XGB|H1+S-ACTOR|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T22:50:44+01:00",
+   "note": "138s",
+   "family": "XGB",
+   "configuration": "H1+S-ACTOR",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-08T22:53:02+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-ACTOR/fold1"
+   ]
+  },
+  "primary|XGB|H1+S-ACTOR|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T22:53:02+01:00",
+   "note": "168s",
+   "family": "XGB",
+   "configuration": "H1+S-ACTOR",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-08T22:55:50+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-ACTOR/fold2"
+   ]
+  },
+  "primary|XGB|H1+S-ACTOR|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T22:55:50+01:00",
+   "note": "130s",
+   "family": "XGB",
+   "configuration": "H1+S-ACTOR",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-08T22:57:59+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-ACTOR/fold3"
+   ]
+  },
+  "primary|XGB|H1+S-ACTOR|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T22:57:59+01:00",
+   "note": "135s",
+   "family": "XGB",
+   "configuration": "H1+S-ACTOR",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-08T23:00:14+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-ACTOR/fold4"
+   ]
+  },
+  "primary|XGB|H1+S-LOCAL|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:00:14+01:00",
+   "note": "212s",
+   "family": "XGB",
+   "configuration": "H1+S-LOCAL",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-08T23:03:47+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-LOCAL/fold0"
+   ]
+  },
+  "primary|MLR|H5+S-VIS|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:00:43+01:00",
+   "note": "563s",
+   "family": "MLR",
+   "configuration": "H5+S-VIS",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-08T23:10:06+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H5_S-VIS/fold0"
+   ]
+  },
+  "primary|MLR|H5+S-GEO|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:02:38+01:00",
+   "note": "3174s",
+   "family": "MLR",
+   "configuration": "H5+S-GEO",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-08T23:55:32+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H5_S-GEO/fold1"
+   ]
+  },
+  "primary|XGB|H1+S-LOCAL|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:03:47+01:00",
+   "note": "191s",
+   "family": "XGB",
+   "configuration": "H1+S-LOCAL",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-08T23:06:58+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-LOCAL/fold1"
+   ]
+  },
+  "primary|XGB|H1+S-LOCAL|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:06:58+01:00",
+   "note": "180s",
+   "family": "XGB",
+   "configuration": "H1+S-LOCAL",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-08T23:09:58+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-LOCAL/fold2"
+   ]
+  },
+  "primary|XGB|H1+S-LOCAL|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:09:58+01:00",
+   "note": "186s",
+   "family": "XGB",
+   "configuration": "H1+S-LOCAL",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-08T23:13:04+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-LOCAL/fold3"
+   ]
+  },
+  "primary|MLR|H5+S-VIS|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:10:06+01:00",
+   "note": "502s",
+   "family": "MLR",
+   "configuration": "H5+S-VIS",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-08T23:18:28+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H5_S-VIS/fold1"
+   ]
+  },
+  "primary|XGB|H1+S-LOCAL|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:13:04+01:00",
+   "note": "213s",
+   "family": "XGB",
+   "configuration": "H1+S-LOCAL",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-08T23:16:37+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-LOCAL/fold4"
+   ]
+  },
+  "primary|XGB|H1+S-DIRECTIONAL|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:16:37+01:00",
+   "note": "265s",
+   "family": "XGB",
+   "configuration": "H1+S-DIRECTIONAL",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-08T23:21:02+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-DIRECTIONAL/fold0"
+   ]
+  },
+  "primary|MLR|H5+S-VIS|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:18:28+01:00",
+   "note": "602s",
+   "family": "MLR",
+   "configuration": "H5+S-VIS",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-08T23:28:31+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H5_S-VIS/fold2"
+   ]
+  },
+  "primary|XGB|H1+S-DIRECTIONAL|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:21:02+01:00",
+   "note": "250s",
+   "family": "XGB",
+   "configuration": "H1+S-DIRECTIONAL",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-08T23:25:11+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-DIRECTIONAL/fold1"
+   ]
+  },
+  "primary|XGB|H1+S-DIRECTIONAL|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:25:11+01:00",
+   "note": "268s",
+   "family": "XGB",
+   "configuration": "H1+S-DIRECTIONAL",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-08T23:29:40+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-DIRECTIONAL/fold2"
+   ]
+  },
+  "primary|MLR|H5+S-VIS|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:28:31+01:00",
+   "note": "606s",
+   "family": "MLR",
+   "configuration": "H5+S-VIS",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-08T23:38:36+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H5_S-VIS/fold3"
+   ]
+  },
+  "primary|XGB|H1+S-DIRECTIONAL|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:29:40+01:00",
+   "note": "248s",
+   "family": "XGB",
+   "configuration": "H1+S-DIRECTIONAL",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-08T23:33:48+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-DIRECTIONAL/fold3"
+   ]
+  },
+  "primary|XGB|H1+S-DIRECTIONAL|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:33:48+01:00",
+   "note": "248s",
+   "family": "XGB",
+   "configuration": "H1+S-DIRECTIONAL",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-08T23:37:56+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-DIRECTIONAL/fold4"
+   ]
+  },
+  "primary|XGB|H1+S-SHAPE|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:37:56+01:00",
+   "note": "300s",
+   "family": "XGB",
+   "configuration": "H1+S-SHAPE",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-08T23:42:57+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-SHAPE/fold0"
+   ]
+  },
+  "primary|MLR|H5+S-VIS|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:38:36+01:00",
+   "note": "504s",
+   "family": "MLR",
+   "configuration": "H5+S-VIS",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-08T23:47:01+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H5_S-VIS/fold4"
+   ]
+  },
+  "primary|XGB|H1+S-SHAPE|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:42:57+01:00",
+   "note": "288s",
+   "family": "XGB",
+   "configuration": "H1+S-SHAPE",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-08T23:47:45+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-SHAPE/fold1"
+   ]
+  },
+  "primary|MLR|S-GEO|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:47:02+01:00",
+   "note": "357s",
+   "family": "MLR",
+   "configuration": "S-GEO",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-08T23:52:59+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/S-GEO/fold0"
+   ]
+  },
+  "primary|XGB|H1+S-SHAPE|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:47:45+01:00",
+   "note": "316s",
+   "family": "XGB",
+   "configuration": "H1+S-SHAPE",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-08T23:53:02+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-SHAPE/fold2"
+   ]
+  },
+  "primary|MLR|S-GEO|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:52:59+01:00",
+   "note": "310s",
+   "family": "MLR",
+   "configuration": "S-GEO",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-08T23:58:09+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/S-GEO/fold1"
+   ]
+  },
+  "primary|XGB|H1+S-SHAPE|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:53:02+01:00",
+   "note": "273s",
+   "family": "XGB",
+   "configuration": "H1+S-SHAPE",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-08T23:57:35+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-SHAPE/fold3"
+   ]
+  },
+  "primary|MLR|H5+S-GEO|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:55:32+01:00",
+   "note": "2632s",
+   "family": "MLR",
+   "configuration": "H5+S-GEO",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-09T00:39:25+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H5_S-GEO/fold2"
+   ]
+  },
+  "primary|XGB|H1+S-SHAPE|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:57:35+01:00",
+   "note": "263s",
+   "family": "XGB",
+   "configuration": "H1+S-SHAPE",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-09T00:01:58+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-SHAPE/fold4"
+   ]
+  },
+  "primary|MLR|S-GEO|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-08T23:58:09+01:00",
+   "note": "313s",
+   "family": "MLR",
+   "configuration": "S-GEO",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-09T00:03:22+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/S-GEO/fold2"
+   ]
+  },
+  "primary|XGB|H1+S-VIS|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:01:58+01:00",
+   "note": "221s",
+   "family": "XGB",
+   "configuration": "H1+S-VIS",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-09T00:05:40+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-VIS/fold0"
+   ]
+  },
+  "primary|MLR|S-GEO|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:03:22+01:00",
+   "note": "277s",
+   "family": "MLR",
+   "configuration": "S-GEO",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-09T00:07:59+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/S-GEO/fold3"
+   ]
+  },
+  "primary|XGB|H1+S-VIS|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:05:40+01:00",
+   "note": "237s",
+   "family": "XGB",
+   "configuration": "H1+S-VIS",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-09T00:09:37+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-VIS/fold1"
+   ]
+  },
+  "primary|MLR|S-GEO|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:07:59+01:00",
+   "note": "279s",
+   "family": "MLR",
+   "configuration": "S-GEO",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-09T00:12:38+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/S-GEO/fold4"
+   ]
+  },
+  "primary|XGB|H1+S-VIS|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:09:37+01:00",
+   "note": "238s",
+   "family": "XGB",
+   "configuration": "H1+S-VIS",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-09T00:13:36+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-VIS/fold2"
+   ]
+  },
+  "primary|MLR|H1+S-VIS|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:12:38+01:00",
+   "note": "168s",
+   "family": "MLR",
+   "configuration": "H1+S-VIS",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-09T00:15:26+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-VIS/fold0"
+   ]
+  },
+  "primary|XGB|H1+S-VIS|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:13:36+01:00",
+   "note": "218s",
+   "family": "XGB",
+   "configuration": "H1+S-VIS",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-09T00:17:14+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-VIS/fold3"
+   ]
+  },
+  "primary|MLR|H1+S-VIS|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:15:26+01:00",
+   "note": "170s",
+   "family": "MLR",
+   "configuration": "H1+S-VIS",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-09T00:18:16+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-VIS/fold1"
+   ]
+  },
+  "primary|XGB|H1+S-VIS|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:17:14+01:00",
+   "note": "241s",
+   "family": "XGB",
+   "configuration": "H1+S-VIS",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-09T00:21:16+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H1_S-VIS/fold4"
+   ]
+  },
+  "primary|MLR|H1+S-VIS|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:18:16+01:00",
+   "note": "143s",
+   "family": "MLR",
+   "configuration": "H1+S-VIS",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-09T00:20:39+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-VIS/fold2"
+   ]
+  },
+  "primary|MLR|H1+S-VIS|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:20:39+01:00",
+   "note": "165s",
+   "family": "MLR",
+   "configuration": "H1+S-VIS",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-09T00:23:25+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-VIS/fold3"
+   ]
+  },
+  "primary|XGB|S-GEO|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:21:16+01:00",
+   "note": "406s",
+   "family": "XGB",
+   "configuration": "S-GEO",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-09T00:28:02+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/S-GEO/fold0"
+   ]
+  },
+  "primary|MLR|H1+S-VIS|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:23:25+01:00",
+   "note": "160s",
+   "family": "MLR",
+   "configuration": "H1+S-VIS",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-09T00:26:05+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-VIS/fold4"
+   ]
+  },
+  "primary|MLR|H1+S-SHAPE|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:26:05+01:00",
+   "note": "194s",
+   "family": "MLR",
+   "configuration": "H1+S-SHAPE",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-09T00:29:19+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-SHAPE/fold0"
+   ]
+  },
+  "primary|XGB|S-GEO|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:28:02+01:00",
+   "note": "406s",
+   "family": "XGB",
+   "configuration": "S-GEO",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-09T00:34:49+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/S-GEO/fold1"
+   ]
+  },
+  "primary|MLR|H1+S-SHAPE|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:29:19+01:00",
+   "note": "191s",
+   "family": "MLR",
+   "configuration": "H1+S-SHAPE",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-09T00:32:30+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-SHAPE/fold1"
+   ]
+  },
+  "primary|MLR|H1+S-SHAPE|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:32:30+01:00",
+   "note": "188s",
+   "family": "MLR",
+   "configuration": "H1+S-SHAPE",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-09T00:35:38+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-SHAPE/fold2"
+   ]
+  },
+  "primary|XGB|S-GEO|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:34:49+01:00",
+   "note": "395s",
+   "family": "XGB",
+   "configuration": "S-GEO",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-09T00:41:24+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/S-GEO/fold2"
+   ]
+  },
+  "primary|MLR|H1+S-SHAPE|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:35:38+01:00",
+   "note": "195s",
+   "family": "MLR",
+   "configuration": "H1+S-SHAPE",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-09T00:38:54+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-SHAPE/fold3"
+   ]
+  },
+  "primary|MLR|H1+S-SHAPE|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:38:54+01:00",
+   "note": "180s",
+   "family": "MLR",
+   "configuration": "H1+S-SHAPE",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-09T00:41:54+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-SHAPE/fold4"
+   ]
+  },
+  "primary|MLR|H5+S-GEO|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:39:25+01:00",
+   "note": "2922s",
+   "family": "MLR",
+   "configuration": "H5+S-GEO",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-09T01:28:07+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H5_S-GEO/fold3"
+   ]
+  },
+  "primary|XGB|S-GEO|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:41:24+01:00",
+   "note": "365s",
+   "family": "XGB",
+   "configuration": "S-GEO",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-09T00:47:29+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/S-GEO/fold3"
+   ]
+  },
+  "primary|MLR|H1+S-DIRECTIONAL|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:41:54+01:00",
+   "note": "115s",
+   "family": "MLR",
+   "configuration": "H1+S-DIRECTIONAL",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-09T00:43:49+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-DIRECTIONAL/fold0"
+   ]
+  },
+  "primary|MLR|H1+S-DIRECTIONAL|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:43:49+01:00",
+   "note": "175s",
+   "family": "MLR",
+   "configuration": "H1+S-DIRECTIONAL",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-09T00:46:45+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-DIRECTIONAL/fold1"
+   ]
+  },
+  "primary|MLR|H1+S-DIRECTIONAL|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:46:45+01:00",
+   "note": "118s",
+   "family": "MLR",
+   "configuration": "H1+S-DIRECTIONAL",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-09T00:48:42+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-DIRECTIONAL/fold2"
+   ]
+  },
+  "primary|XGB|S-GEO|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:47:29+01:00",
+   "note": "407s",
+   "family": "XGB",
+   "configuration": "S-GEO",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-09T00:54:16+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/S-GEO/fold4"
+   ]
+  },
+  "primary|MLR|H1+S-DIRECTIONAL|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:48:42+01:00",
+   "note": "119s",
+   "family": "MLR",
+   "configuration": "H1+S-DIRECTIONAL",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-09T00:50:42+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-DIRECTIONAL/fold3"
+   ]
+  },
+  "primary|MLR|H1+S-DIRECTIONAL|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:50:42+01:00",
+   "note": "117s",
+   "family": "MLR",
+   "configuration": "H1+S-DIRECTIONAL",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-09T00:52:38+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-DIRECTIONAL/fold4"
+   ]
+  },
+  "primary|MLR|H1+S-LOCAL|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:52:39+01:00",
+   "note": "201s",
+   "family": "MLR",
+   "configuration": "H1+S-LOCAL",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-09T00:56:00+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-LOCAL/fold0"
+   ]
+  },
+  "primary|XGB|H5+S-VIS|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:54:16+01:00",
+   "note": "626s",
+   "family": "XGB",
+   "configuration": "H5+S-VIS",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-09T01:04:43+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H5_S-VIS/fold0"
+   ]
+  },
+  "primary|MLR|H1+S-LOCAL|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T00:56:00+01:00",
+   "note": "334s",
+   "family": "MLR",
+   "configuration": "H1+S-LOCAL",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-09T01:01:34+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-LOCAL/fold1"
+   ]
+  },
+  "primary|MLR|H1+S-LOCAL|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T01:01:34+01:00",
+   "note": "260s",
+   "family": "MLR",
+   "configuration": "H1+S-LOCAL",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-09T01:05:55+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-LOCAL/fold2"
+   ]
+  },
+  "primary|XGB|H5+S-VIS|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T01:04:43+01:00",
+   "note": "636s",
+   "family": "XGB",
+   "configuration": "H5+S-VIS",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-09T01:15:18+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H5_S-VIS/fold1"
+   ]
+  },
+  "primary|MLR|H1+S-LOCAL|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T01:05:55+01:00",
+   "note": "182s",
+   "family": "MLR",
+   "configuration": "H1+S-LOCAL",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-09T01:08:57+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-LOCAL/fold3"
+   ]
+  },
+  "primary|MLR|H1+S-LOCAL|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T01:08:57+01:00",
+   "note": "180s",
+   "family": "MLR",
+   "configuration": "H1+S-LOCAL",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-09T01:11:57+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-LOCAL/fold4"
+   ]
+  },
+  "primary|MLR|H1+S-ACTOR|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T01:11:57+01:00",
+   "note": "200s",
+   "family": "MLR",
+   "configuration": "H1+S-ACTOR",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-09T01:15:17+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-ACTOR/fold0"
+   ]
+  },
+  "primary|MLR|H1+S-ACTOR|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T01:15:17+01:00",
+   "note": "179s",
+   "family": "MLR",
+   "configuration": "H1+S-ACTOR",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-09T01:18:16+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-ACTOR/fold1"
+   ]
+  },
+  "primary|XGB|H5+S-VIS|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T01:15:18+01:00",
+   "note": "610s",
+   "family": "XGB",
+   "configuration": "H5+S-VIS",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-09T01:25:29+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H5_S-VIS/fold2"
+   ]
+  },
+  "primary|MLR|H1+S-ACTOR|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T01:18:16+01:00",
+   "note": "181s",
+   "family": "MLR",
+   "configuration": "H1+S-ACTOR",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-09T01:21:18+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-ACTOR/fold2"
+   ]
+  },
+  "primary|MLR|H1+S-ACTOR|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T01:21:18+01:00",
+   "note": "174s",
+   "family": "MLR",
+   "configuration": "H1+S-ACTOR",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-09T01:24:12+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-ACTOR/fold3"
+   ]
+  },
+  "primary|MLR|H1+S-ACTOR|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T01:24:12+01:00",
+   "note": "203s",
+   "family": "MLR",
+   "configuration": "H1+S-ACTOR",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-09T01:27:34+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H1_S-ACTOR/fold4"
+   ]
+  },
+  "primary|XGB|H5+S-VIS|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T01:25:29+01:00",
+   "note": "580s",
+   "family": "XGB",
+   "configuration": "H5+S-VIS",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-09T01:35:09+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H5_S-VIS/fold3"
+   ]
+  },
+  "primary|MLR|H2+S-GEO|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T01:27:35+01:00",
+   "note": "598s",
+   "family": "MLR",
+   "configuration": "H2+S-GEO",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-09T01:37:33+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H2_S-GEO/fold0"
+   ]
+  },
+  "primary|MLR|H5+S-GEO|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T01:28:07+01:00",
+   "note": "4381s",
+   "family": "MLR",
+   "configuration": "H5+S-GEO",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-09T02:41:08+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H5_S-GEO/fold4"
+   ]
+  },
+  "primary|XGB|H5+S-VIS|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T01:35:09+01:00",
+   "note": "624s",
+   "family": "XGB",
+   "configuration": "H5+S-VIS",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-09T01:45:33+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H5_S-VIS/fold4"
+   ]
+  },
+  "primary|MLR|H2+S-GEO|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T01:37:33+01:00",
+   "note": "627s",
+   "family": "MLR",
+   "configuration": "H2+S-GEO",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-09T01:48:00+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H2_S-GEO/fold1"
+   ]
+  },
+  "primary|XGB|H5+S-GEO+S-VIS|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T01:45:34+01:00",
+   "note": "850s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-09T01:59:44+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H5_S-GEO_S-VIS/fold0"
+   ]
+  },
+  "primary|MLR|H2+S-GEO|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T01:48:00+01:00",
+   "note": "605s",
+   "family": "MLR",
+   "configuration": "H2+S-GEO",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-09T01:58:05+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H2_S-GEO/fold2"
+   ]
+  },
+  "primary|MLR|H2+S-GEO|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T01:58:05+01:00",
+   "note": "607s",
+   "family": "MLR",
+   "configuration": "H2+S-GEO",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-09T02:08:13+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H2_S-GEO/fold3"
+   ]
+  },
+  "primary|XGB|H5+S-GEO+S-VIS|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T01:59:44+01:00",
+   "note": "846s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-09T02:13:50+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H5_S-GEO_S-VIS/fold1"
+   ]
+  },
+  "primary|MLR|H2+S-GEO|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T02:08:13+01:00",
+   "note": "491s",
+   "family": "MLR",
+   "configuration": "H2+S-GEO",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-09T02:16:24+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H2_S-GEO/fold4"
+   ]
+  },
+  "primary|XGB|H5+S-GEO+S-VIS|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T02:13:50+01:00",
+   "note": "805s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-09T02:27:15+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H5_S-GEO_S-VIS/fold2"
+   ]
+  },
+  "primary|MLR|H2|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T02:16:39+01:00",
+   "note": "102s",
+   "family": "MLR",
+   "configuration": "H2",
+   "fold": 0,
+   "arm": "primary",
+   "finished": "2026-12-09T02:18:21+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H2/fold0"
+   ]
+  },
+  "primary|MLR|H2|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T02:18:21+01:00",
+   "note": "121s",
+   "family": "MLR",
+   "configuration": "H2",
+   "fold": 1,
+   "arm": "primary",
+   "finished": "2026-12-09T02:20:22+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H2/fold1"
+   ]
+  },
+  "primary|MLR|H2|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T02:20:22+01:00",
+   "note": "125s",
+   "family": "MLR",
+   "configuration": "H2",
+   "fold": 2,
+   "arm": "primary",
+   "finished": "2026-12-09T02:22:27+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H2/fold2"
+   ]
+  },
+  "primary|MLR|H2|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T02:22:27+01:00",
+   "note": "104s",
+   "family": "MLR",
+   "configuration": "H2",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-09T02:24:12+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H2/fold3"
+   ]
+  },
+  "primary|MLR|H2|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T02:24:12+01:00",
+   "note": "104s",
+   "family": "MLR",
+   "configuration": "H2",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-09T02:25:56+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/MLR/H2/fold4"
+   ]
+  },
+  "tuning_sensitivity|MLR|H5|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T02:26:36+01:00",
+   "note": "3355s",
+   "family": "MLR",
+   "configuration": "H5",
+   "fold": 0,
+   "arm": "tuning_sensitivity",
+   "finished": "2026-12-09T03:22:32+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/tuning_sensitivity/MLR/H5/fold0"
+   ]
+  },
+  "primary|XGB|H5+S-GEO+S-VIS|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T02:27:15+01:00",
+   "note": "810s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS",
+   "fold": 3,
+   "arm": "primary",
+   "finished": "2026-12-09T02:40:46+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H5_S-GEO_S-VIS/fold3"
+   ]
+  },
+  "primary|XGB|H5+S-GEO+S-VIS|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T02:40:46+01:00",
+   "note": "688s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS",
+   "fold": 4,
+   "arm": "primary",
+   "finished": "2026-12-09T02:52:14+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/primary/XGB/H5_S-GEO_S-VIS/fold4"
+   ]
+  },
+  "tuning_sensitivity|XGB|H5|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T02:52:57+01:00",
+   "note": "2321s",
+   "family": "XGB",
+   "configuration": "H5",
+   "fold": 0,
+   "arm": "tuning_sensitivity",
+   "finished": "2026-12-09T03:31:38+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/tuning_sensitivity/XGB/H5/fold0"
+   ]
+  },
+  "tuning_sensitivity|MLR|H5|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T03:22:32+01:00",
+   "note": "2217s",
+   "family": "MLR",
+   "configuration": "H5",
+   "fold": 1,
+   "arm": "tuning_sensitivity",
+   "finished": "2026-12-09T03:59:29+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/tuning_sensitivity/MLR/H5/fold1"
+   ]
+  },
+  "tuning_sensitivity|XGB|H5|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T03:31:38+01:00",
+   "note": "2153s",
+   "family": "XGB",
+   "configuration": "H5",
+   "fold": 1,
+   "arm": "tuning_sensitivity",
+   "finished": "2026-12-09T04:07:31+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/tuning_sensitivity/XGB/H5/fold1"
+   ]
+  },
+  "tuning_sensitivity|MLR|H5|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T03:59:29+01:00",
+   "note": "2279s",
+   "family": "MLR",
+   "configuration": "H5",
+   "fold": 2,
+   "arm": "tuning_sensitivity",
+   "finished": "2026-12-09T04:37:29+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/tuning_sensitivity/MLR/H5/fold2"
+   ]
+  },
+  "tuning_sensitivity|XGB|H5|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T04:07:31+01:00",
+   "note": "2045s",
+   "family": "XGB",
+   "configuration": "H5",
+   "fold": 2,
+   "arm": "tuning_sensitivity",
+   "finished": "2026-12-09T04:41:36+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/tuning_sensitivity/XGB/H5/fold2"
+   ]
+  },
+  "tuning_sensitivity|MLR|H5|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T04:37:29+01:00",
+   "note": "2584s",
+   "family": "MLR",
+   "configuration": "H5",
+   "fold": 3,
+   "arm": "tuning_sensitivity",
+   "finished": "2026-12-09T05:20:33+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/tuning_sensitivity/MLR/H5/fold3"
+   ]
+  },
+  "tuning_sensitivity|XGB|H5|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T04:41:36+01:00",
+   "note": "2134s",
+   "family": "XGB",
+   "configuration": "H5",
+   "fold": 3,
+   "arm": "tuning_sensitivity",
+   "finished": "2026-12-09T05:17:10+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/tuning_sensitivity/XGB/H5/fold3"
+   ]
+  },
+  "tuning_sensitivity|XGB|H5|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T05:17:10+01:00",
+   "note": "2067s",
+   "family": "XGB",
+   "configuration": "H5",
+   "fold": 4,
+   "arm": "tuning_sensitivity",
+   "finished": "2026-12-09T05:51:37+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/tuning_sensitivity/XGB/H5/fold4"
+   ]
+  },
+  "tuning_sensitivity|MLR|H5|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T05:20:33+01:00",
+   "note": "2887s",
+   "family": "MLR",
+   "configuration": "H5",
+   "fold": 4,
+   "arm": "tuning_sensitivity",
+   "finished": "2026-12-09T06:08:41+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/tuning_sensitivity/MLR/H5/fold4"
+   ]
+  },
+  "tuning_sensitivity|XGB|H5+S-GEO|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T05:51:38+01:00",
+   "note": "1951s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO",
+   "fold": 0,
+   "arm": "tuning_sensitivity",
+   "finished": "2026-12-09T06:24:09+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/tuning_sensitivity/XGB/H5_S-GEO/fold0"
+   ]
+  },
+  "tuning_sensitivity|MLR|H5+S-GEO|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T06:08:42+01:00",
+   "note": "10767s",
+   "family": "MLR",
+   "configuration": "H5+S-GEO",
+   "fold": 0,
+   "arm": "tuning_sensitivity",
+   "finished": "2026-12-09T09:08:10+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/tuning_sensitivity/MLR/H5_S-GEO/fold0"
+   ]
+  },
+  "tuning_sensitivity|XGB|H5+S-GEO|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T06:24:09+01:00",
+   "note": "1994s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO",
+   "fold": 1,
+   "arm": "tuning_sensitivity",
+   "finished": "2026-12-09T06:57:23+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/tuning_sensitivity/XGB/H5_S-GEO/fold1"
+   ]
+  },
+  "tuning_sensitivity|XGB|H5+S-GEO|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T06:57:23+01:00",
+   "note": "2110s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO",
+   "fold": 2,
+   "arm": "tuning_sensitivity",
+   "finished": "2026-12-09T07:32:33+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/tuning_sensitivity/XGB/H5_S-GEO/fold2"
+   ]
+  },
+  "interpretability": {
+   "status": "completed",
+   "phase": "interpretability",
+   "started": "2026-12-09T07:30:26+01:00",
+   "note": "2738 rows",
+   "finished": "2026-12-09T07:42:10+01:00",
+   "outputs": [
+    "feature_importance_results.csv"
+   ]
+  },
+  "tuning_sensitivity|XGB|H5+S-GEO|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T07:32:33+01:00",
+   "note": "3001s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO",
+   "fold": 3,
+   "arm": "tuning_sensitivity",
+   "finished": "2026-12-09T08:22:35+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/tuning_sensitivity/XGB/H5_S-GEO/fold3"
+   ]
+  },
+  "tuning_sensitivity|XGB|H5+S-GEO|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T08:22:35+01:00",
+   "note": "2125s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO",
+   "fold": 4,
+   "arm": "tuning_sensitivity",
+   "finished": "2026-12-09T08:58:00+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/tuning_sensitivity/XGB/H5_S-GEO/fold4"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-ACTOR|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T08:58:10+01:00",
+   "note": "681s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-ACTOR",
+   "fold": 0,
+   "arm": "exploratory",
+   "finished": "2026-12-09T09:09:31+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-ACTOR/fold0"
+   ]
+  },
+  "tuning_sensitivity|MLR|H5+S-GEO|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T09:08:10+01:00",
+   "note": "9849s",
+   "family": "MLR",
+   "configuration": "H5+S-GEO",
+   "fold": 1,
+   "arm": "tuning_sensitivity",
+   "finished": "2026-12-09T11:52:20+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/tuning_sensitivity/MLR/H5_S-GEO/fold1"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-ACTOR|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T09:09:31+01:00",
+   "note": "614s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-ACTOR",
+   "fold": 1,
+   "arm": "exploratory",
+   "finished": "2026-12-09T09:19:46+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-ACTOR/fold1"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-ACTOR|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T09:19:46+01:00",
+   "note": "624s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-ACTOR",
+   "fold": 2,
+   "arm": "exploratory",
+   "finished": "2026-12-09T09:30:09+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-ACTOR/fold2"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-ACTOR|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T09:30:09+01:00",
+   "note": "637s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-ACTOR",
+   "fold": 3,
+   "arm": "exploratory",
+   "finished": "2026-12-09T09:40:46+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-ACTOR/fold3"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-ACTOR|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T09:40:46+01:00",
+   "note": "592s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-ACTOR",
+   "fold": 4,
+   "arm": "exploratory",
+   "finished": "2026-12-09T09:50:39+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-ACTOR/fold4"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-LOCAL|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T09:50:40+01:00",
+   "note": "582s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-LOCAL",
+   "fold": 0,
+   "arm": "exploratory",
+   "finished": "2026-12-09T10:00:21+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-LOCAL/fold0"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-LOCAL|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T10:00:21+01:00",
+   "note": "544s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-LOCAL",
+   "fold": 1,
+   "arm": "exploratory",
+   "finished": "2026-12-09T10:09:26+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-LOCAL/fold1"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-LOCAL|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T10:09:26+01:00",
+   "note": "557s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-LOCAL",
+   "fold": 2,
+   "arm": "exploratory",
+   "finished": "2026-12-09T10:18:43+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-LOCAL/fold2"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-LOCAL|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T10:18:43+01:00",
+   "note": "581s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-LOCAL",
+   "fold": 3,
+   "arm": "exploratory",
+   "finished": "2026-12-09T10:28:24+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-LOCAL/fold3"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-LOCAL|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T10:28:24+01:00",
+   "note": "593s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-LOCAL",
+   "fold": 4,
+   "arm": "exploratory",
+   "finished": "2026-12-09T10:38:17+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-LOCAL/fold4"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-DIRECTIONAL|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T10:38:18+01:00",
+   "note": "594s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-DIRECTIONAL",
+   "fold": 0,
+   "arm": "exploratory",
+   "finished": "2026-12-09T10:48:13+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-DIRECTIONAL/fold0"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-DIRECTIONAL|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T10:48:13+01:00",
+   "note": "689s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-DIRECTIONAL",
+   "fold": 1,
+   "arm": "exploratory",
+   "finished": "2026-12-09T10:59:42+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-DIRECTIONAL/fold1"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-DIRECTIONAL|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T10:59:42+01:00",
+   "note": "603s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-DIRECTIONAL",
+   "fold": 2,
+   "arm": "exploratory",
+   "finished": "2026-12-09T11:09:45+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-DIRECTIONAL/fold2"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-DIRECTIONAL|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T11:09:45+01:00",
+   "note": "671s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-DIRECTIONAL",
+   "fold": 3,
+   "arm": "exploratory",
+   "finished": "2026-12-09T11:20:56+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-DIRECTIONAL/fold3"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-DIRECTIONAL|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T11:20:56+01:00",
+   "note": "607s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-DIRECTIONAL",
+   "fold": 4,
+   "arm": "exploratory",
+   "finished": "2026-12-09T11:31:04+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-DIRECTIONAL/fold4"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-SHAPE|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T11:31:04+01:00",
+   "note": "554s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-SHAPE",
+   "fold": 0,
+   "arm": "exploratory",
+   "finished": "2026-12-09T11:40:18+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-SHAPE/fold0"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-SHAPE|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T11:40:18+01:00",
+   "note": "536s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-SHAPE",
+   "fold": 1,
+   "arm": "exploratory",
+   "finished": "2026-12-09T11:49:14+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-SHAPE/fold1"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-SHAPE|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T11:49:14+01:00",
+   "note": "590s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-SHAPE",
+   "fold": 2,
+   "arm": "exploratory",
+   "finished": "2026-12-09T11:59:04+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-SHAPE/fold2"
+   ]
+  },
+  "tuning_sensitivity|MLR|H5+S-GEO|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T11:52:20+01:00",
+   "note": "6485s",
+   "family": "MLR",
+   "configuration": "H5+S-GEO",
+   "fold": 2,
+   "arm": "tuning_sensitivity",
+   "finished": "2026-12-09T13:40:25+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/tuning_sensitivity/MLR/H5_S-GEO/fold2"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-SHAPE|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T11:59:04+01:00",
+   "note": "535s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-SHAPE",
+   "fold": 3,
+   "arm": "exploratory",
+   "finished": "2026-12-09T12:08:00+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-SHAPE/fold3"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-SHAPE|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T12:08:00+01:00",
+   "note": "599s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-SHAPE",
+   "fold": 4,
+   "arm": "exploratory",
+   "finished": "2026-12-09T12:17:59+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-SHAPE/fold4"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-VIS|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T12:18:00+01:00",
+   "note": "575s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-VIS",
+   "fold": 0,
+   "arm": "exploratory",
+   "finished": "2026-12-09T12:27:35+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-VIS/fold0"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-VIS|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T12:27:35+01:00",
+   "note": "577s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-VIS",
+   "fold": 1,
+   "arm": "exploratory",
+   "finished": "2026-12-09T12:37:12+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-VIS/fold1"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-VIS|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T12:37:12+01:00",
+   "note": "582s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-VIS",
+   "fold": 2,
+   "arm": "exploratory",
+   "finished": "2026-12-09T12:46:54+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-VIS/fold2"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-VIS|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T12:46:54+01:00",
+   "note": "558s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-VIS",
+   "fold": 3,
+   "arm": "exploratory",
+   "finished": "2026-12-09T12:56:12+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-VIS/fold3"
+   ]
+  },
+  "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-VIS|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T12:56:12+01:00",
+   "note": "561s",
+   "family": "XGB",
+   "configuration": "H5+S-GEO+S-VIS-minus-S-VIS",
+   "fold": 4,
+   "arm": "exploratory",
+   "finished": "2026-12-09T13:05:32+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H5_S-GEO_S-VIS-minus-S-VIS/fold4"
+   ]
+  },
+  "exploratory|XGB|H1+S-LOCAL-exclGK|fold0": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T13:05:33+01:00",
+   "note": "190s",
+   "family": "XGB",
+   "configuration": "H1+S-LOCAL-exclGK",
+   "fold": 0,
+   "arm": "exploratory",
+   "finished": "2026-12-09T13:08:43+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H1_S-LOCAL-exclGK/fold0"
+   ]
+  },
+  "exploratory|XGB|H1+S-LOCAL-exclGK|fold1": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T13:08:43+01:00",
+   "note": "171s",
+   "family": "XGB",
+   "configuration": "H1+S-LOCAL-exclGK",
+   "fold": 1,
+   "arm": "exploratory",
+   "finished": "2026-12-09T13:11:34+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H1_S-LOCAL-exclGK/fold1"
+   ]
+  },
+  "exploratory|XGB|H1+S-LOCAL-exclGK|fold2": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T13:11:34+01:00",
+   "note": "186s",
+   "family": "XGB",
+   "configuration": "H1+S-LOCAL-exclGK",
+   "fold": 2,
+   "arm": "exploratory",
+   "finished": "2026-12-09T13:14:40+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H1_S-LOCAL-exclGK/fold2"
+   ]
+  },
+  "exploratory|XGB|H1+S-LOCAL-exclGK|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T13:14:40+01:00",
+   "note": "192s",
+   "family": "XGB",
+   "configuration": "H1+S-LOCAL-exclGK",
+   "fold": 3,
+   "arm": "exploratory",
+   "finished": "2026-12-09T13:17:52+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H1_S-LOCAL-exclGK/fold3"
+   ]
+  },
+  "exploratory|XGB|H1+S-LOCAL-exclGK|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T13:17:52+01:00",
+   "note": "183s",
+   "family": "XGB",
+   "configuration": "H1+S-LOCAL-exclGK",
+   "fold": 4,
+   "arm": "exploratory",
+   "finished": "2026-12-09T13:20:55+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/exploratory/XGB/H1_S-LOCAL-exclGK/fold4"
+   ]
+  },
+  "tuning_sensitivity|MLR|H5+S-GEO|fold3": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T13:40:25+01:00",
+   "note": "4508s",
+   "family": "MLR",
+   "configuration": "H5+S-GEO",
+   "fold": 3,
+   "arm": "tuning_sensitivity",
+   "finished": "2026-12-09T14:55:34+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/tuning_sensitivity/MLR/H5_S-GEO/fold3"
+   ]
+  },
+  "tuning_sensitivity|MLR|H5+S-GEO|fold4": {
+   "status": "completed",
+   "phase": "training",
+   "started": "2026-12-09T14:55:34+01:00",
+   "note": "4192s",
+   "family": "MLR",
+   "configuration": "H5+S-GEO",
+   "fold": 4,
+   "arm": "tuning_sensitivity",
+   "finished": "2026-12-09T16:05:25+01:00",
+   "outputs": [
+    "data/interim/spatial_features_experiment8/checkpoints/tuning_sensitivity/MLR/H5_S-GEO/fold4"
+   ]
+  },
+  "independent_audits": {
+   "status": "completed",
+   "phase": "audit",
+   "finished": "2026-12-09T16:12:29+01:00",
+   "note": "Audit 1 features 0.999979 agreement (2 arccos rows <=2.1e-8); audit 2 38 sets / 56 comparisons, max diff 8.5e-15, PASS",
+   "outputs": [
+    "results/spatial_features_experiment8_2026-12-08/audit/independent_audit.md"
+   ]
+  },
+  "test_suite": {
+   "status": "completed",
+   "phase": "tests",
+   "finished": "2026-12-09T16:12:29+01:00",
+   "note": "784 passed full suite + demo test",
+   "outputs": [
+    "results/spatial_features_experiment8_2026-12-08/test_results.txt"
+   ]
+  },
+  "documentation_and_report": {
+   "status": "completed",
+   "phase": "docs",
+   "finished": "2026-12-09T16:12:29+01:00",
+   "note": "figures regenerated; executive summary MLR tuning row filled; PDF 9 pages, latexmk exit 0, no overfull/undefined",
+   "outputs": [
+    "results/spatial_features_experiment8_2026-12-08/executive_summary.md",
+    "results/spatial_features_experiment8_2026-12-08/report/experiment8_report.pdf"
+   ]
+  },
+  "reproducibility_manifest": {
+   "status": "completed",
+   "phase": "final",
+   "finished": "2026-12-09T16:12:29+01:00",
+   "note": "190 checkpoints, 27 code files",
+   "outputs": [
+    "results/spatial_features_experiment8_2026-12-08/reproducibility_manifest.json"
+   ]
+  },
+  "post_experiment_integrity": {
+   "status": "completed",
+   "phase": "final",
+   "finished": "2026-12-09T16:12:29+01:00",
+   "note": "pre/post: historical dirs, data, raw unchanged; HEAD unchanged; nothing staged",
+   "outputs": [
+    "results/spatial_features_experiment8_2026-12-08/post_experiment/pre_post_comparison.json"
+   ]
+  },
+  "experiment8": {
+   "status": "completed",
+   "phase": "final",
+   "finished": "2026-12-09T16:12:29+01:00",
+   "note": "All arms complete; assignment finished 2026-12-09. Not committed."
+  }
+ },
+ "events": [
+  {
+   "time": "2026-12-08T16:08:17+01:00",
+   "task": "feature_extraction",
+   "status": "running",
+   "note": "304 Tier B matches, 4 workers"
+  },
+  {
+   "time": "2026-12-08T16:13:42+01:00",
+   "task": "feature_extraction",
+   "status": "completed",
+   "note": "690147 rows, sha256 d6224a9a11df"
+  },
+  {
+   "time": "2026-12-08T17:10:14+01:00",
+   "task": "primary|MLR|H1|fold0",
+   "status": "running",
+   "note": "started pid 39833"
+  },
+  {
+   "time": "2026-12-08T17:10:14+01:00",
+   "task": "primary|XGB|H1|fold0",
+   "status": "running",
+   "note": "started pid 39834"
+  },
+  {
+   "time": "2026-12-08T17:13:11+01:00",
+   "task": "primary|MLR|H1|fold0",
+   "status": "completed",
+   "note": "177s"
+  },
+  {
+   "time": "2026-12-08T17:13:11+01:00",
+   "task": "primary|MLR|H1|fold1",
+   "status": "running",
+   "note": "started pid 39833"
+  },
+  {
+   "time": "2026-12-08T17:16:48+01:00",
+   "task": "primary|MLR|H1|fold1",
+   "status": "completed",
+   "note": "217s"
+  },
+  {
+   "time": "2026-12-08T17:16:48+01:00",
+   "task": "primary|MLR|H1|fold2",
+   "status": "running",
+   "note": "started pid 39833"
+  },
+  {
+   "time": "2026-12-08T17:20:37+01:00",
+   "task": "primary|MLR|H1|fold2",
+   "status": "completed",
+   "note": "229s"
+  },
+  {
+   "time": "2026-12-08T17:20:37+01:00",
+   "task": "primary|MLR|H1|fold3",
+   "status": "running",
+   "note": "started pid 39833"
+  },
+  {
+   "time": "2026-12-08T17:24:31+01:00",
+   "task": "primary|MLR|H1|fold3",
+   "status": "completed",
+   "note": "233s"
+  },
+  {
+   "time": "2026-12-08T17:24:31+01:00",
+   "task": "primary|MLR|H1|fold4",
+   "status": "running",
+   "note": "started pid 39833"
+  },
+  {
+   "time": "2026-12-08T17:25:15+01:00",
+   "task": "primary|XGB|H1|fold0",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T17:27:57+01:00",
+   "task": "primary|MLR|H1|fold4",
+   "status": "completed",
+   "note": "206s"
+  },
+  {
+   "time": "2026-12-08T17:27:59+01:00",
+   "task": "primary|MLR|H1+S-GEO|fold0",
+   "status": "running",
+   "note": "started pid 39833"
+  },
+  {
+   "time": "2026-12-08T17:31:48+01:00",
+   "task": "primary|XGB|H1|fold0",
+   "status": "completed",
+   "note": "394s"
+  },
+  {
+   "time": "2026-12-08T17:31:48+01:00",
+   "task": "primary|XGB|H1|fold1",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T17:35:54+01:00",
+   "task": "evaluation",
+   "status": "running",
+   "note": "assembling verified checkpoints"
+  },
+  {
+   "time": "2026-12-08T17:36:54+01:00",
+   "task": "evaluation",
+   "status": "running",
+   "note": "7 prediction sets evaluated; 31 missing"
+  },
+  {
+   "time": "2026-12-08T17:38:51+01:00",
+   "task": "primary|XGB|H1|fold1",
+   "status": "completed",
+   "note": "423s"
+  },
+  {
+   "time": "2026-12-08T17:38:51+01:00",
+   "task": "primary|XGB|H1|fold2",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T17:44:51+01:00",
+   "task": "primary|XGB|H1|fold2",
+   "status": "completed",
+   "note": "360s"
+  },
+  {
+   "time": "2026-12-08T17:44:51+01:00",
+   "task": "primary|XGB|H1|fold3",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T17:49:26+01:00",
+   "task": "primary|XGB|H1|fold3",
+   "status": "completed",
+   "note": "275s"
+  },
+  {
+   "time": "2026-12-08T17:49:26+01:00",
+   "task": "primary|XGB|H1|fold4",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T17:53:56+01:00",
+   "task": "primary|XGB|H1|fold4",
+   "status": "completed",
+   "note": "270s"
+  },
+  {
+   "time": "2026-12-08T17:53:57+01:00",
+   "task": "primary|XGB|H1+S-GEO|fold0",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T17:55:18+01:00",
+   "task": "primary|MLR|H1+S-GEO|fold0",
+   "status": "completed",
+   "note": "1639s"
+  },
+  {
+   "time": "2026-12-08T17:55:18+01:00",
+   "task": "primary|MLR|H1+S-GEO|fold1",
+   "status": "running",
+   "note": "started pid 39833"
+  },
+  {
+   "time": "2026-12-08T17:59:59+01:00",
+   "task": "primary|XGB|H1+S-GEO|fold0",
+   "status": "completed",
+   "note": "362s"
+  },
+  {
+   "time": "2026-12-08T17:59:59+01:00",
+   "task": "primary|XGB|H1+S-GEO|fold1",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T18:07:16+01:00",
+   "task": "primary|XGB|H1+S-GEO|fold1",
+   "status": "completed",
+   "note": "437s"
+  },
+  {
+   "time": "2026-12-08T18:07:16+01:00",
+   "task": "primary|XGB|H1+S-GEO|fold2",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T18:15:13+01:00",
+   "task": "primary|XGB|H1+S-GEO|fold2",
+   "status": "completed",
+   "note": "476s"
+  },
+  {
+   "time": "2026-12-08T18:15:13+01:00",
+   "task": "primary|XGB|H1+S-GEO|fold3",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T18:22:24+01:00",
+   "task": "primary|XGB|H1+S-GEO|fold3",
+   "status": "completed",
+   "note": "431s"
+  },
+  {
+   "time": "2026-12-08T18:22:24+01:00",
+   "task": "primary|XGB|H1+S-GEO|fold4",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T18:27:33+01:00",
+   "task": "primary|MLR|H1+S-GEO|fold1",
+   "status": "completed",
+   "note": "1935s"
+  },
+  {
+   "time": "2026-12-08T18:27:33+01:00",
+   "task": "primary|MLR|H1+S-GEO|fold2",
+   "status": "running",
+   "note": "started pid 39833"
+  },
+  {
+   "time": "2026-12-08T18:28:12+01:00",
+   "task": "primary|XGB|H1+S-GEO|fold4",
+   "status": "completed",
+   "note": "349s"
+  },
+  {
+   "time": "2026-12-08T18:28:12+01:00",
+   "task": "primary|XGB|H5|fold0",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T18:36:16+01:00",
+   "task": "primary|XGB|H5|fold0",
+   "status": "completed",
+   "note": "484s"
+  },
+  {
+   "time": "2026-12-08T18:36:16+01:00",
+   "task": "primary|XGB|H5|fold1",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T18:45:04+01:00",
+   "task": "primary|XGB|H5|fold1",
+   "status": "completed",
+   "note": "527s"
+  },
+  {
+   "time": "2026-12-08T18:45:04+01:00",
+   "task": "primary|XGB|H5|fold2",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T18:54:13+01:00",
+   "task": "primary|XGB|H5|fold2",
+   "status": "completed",
+   "note": "548s"
+  },
+  {
+   "time": "2026-12-08T18:54:13+01:00",
+   "task": "primary|XGB|H5|fold3",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T18:54:42+01:00",
+   "task": "primary|MLR|H1+S-GEO|fold2",
+   "status": "completed",
+   "note": "1629s"
+  },
+  {
+   "time": "2026-12-08T18:54:42+01:00",
+   "task": "primary|MLR|H1+S-GEO|fold3",
+   "status": "running",
+   "note": "started pid 39833"
+  },
+  {
+   "time": "2026-12-08T19:02:18+01:00",
+   "task": "primary|XGB|H5|fold3",
+   "status": "completed",
+   "note": "485s"
+  },
+  {
+   "time": "2026-12-08T19:02:18+01:00",
+   "task": "primary|XGB|H5|fold4",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T19:10:13+01:00",
+   "task": "primary|XGB|H5|fold4",
+   "status": "completed",
+   "note": "475s"
+  },
+  {
+   "time": "2026-12-08T19:10:14+01:00",
+   "task": "primary|XGB|H5+S-GEO|fold0",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T19:22:29+01:00",
+   "task": "primary|XGB|H5+S-GEO|fold0",
+   "status": "completed",
+   "note": "735s"
+  },
+  {
+   "time": "2026-12-08T19:22:29+01:00",
+   "task": "primary|XGB|H5+S-GEO|fold1",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T19:26:49+01:00",
+   "task": "primary|MLR|H1+S-GEO|fold3",
+   "status": "completed",
+   "note": "1926s"
+  },
+  {
+   "time": "2026-12-08T19:26:49+01:00",
+   "task": "primary|MLR|H1+S-GEO|fold4",
+   "status": "running",
+   "note": "started pid 39833"
+  },
+  {
+   "time": "2026-12-08T19:33:14+01:00",
+   "task": "primary|XGB|H5+S-GEO|fold1",
+   "status": "completed",
+   "note": "645s"
+  },
+  {
+   "time": "2026-12-08T19:33:14+01:00",
+   "task": "primary|XGB|H5+S-GEO|fold2",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T19:45:05+01:00",
+   "task": "primary|XGB|H5+S-GEO|fold2",
+   "status": "completed",
+   "note": "711s"
+  },
+  {
+   "time": "2026-12-08T19:45:05+01:00",
+   "task": "primary|XGB|H5+S-GEO|fold3",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T19:55:59+01:00",
+   "task": "primary|XGB|H5+S-GEO|fold3",
+   "status": "completed",
+   "note": "654s"
+  },
+  {
+   "time": "2026-12-08T19:55:59+01:00",
+   "task": "primary|XGB|H5+S-GEO|fold4",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T20:01:46+01:00",
+   "task": "primary|MLR|H1+S-GEO|fold4",
+   "status": "completed",
+   "note": "2096s"
+  },
+  {
+   "time": "2026-12-08T20:01:46+01:00",
+   "task": "primary|MLR|H5|fold0",
+   "status": "running",
+   "note": "started pid 39833"
+  },
+  {
+   "time": "2026-12-08T20:06:11+01:00",
+   "task": "primary|XGB|H5+S-GEO|fold4",
+   "status": "completed",
+   "note": "612s"
+  },
+  {
+   "time": "2026-12-08T20:06:11+01:00",
+   "task": "primary|XGB|H2|fold0",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T20:14:14+01:00",
+   "task": "primary|MLR|H5|fold0",
+   "status": "completed",
+   "note": "748s"
+  },
+  {
+   "time": "2026-12-08T20:14:14+01:00",
+   "task": "primary|MLR|H5|fold1",
+   "status": "running",
+   "note": "started pid 39833"
+  },
+  {
+   "time": "2026-12-08T20:19:42+01:00",
+   "task": "primary|XGB|H2|fold0",
+   "status": "completed",
+   "note": "811s"
+  },
+  {
+   "time": "2026-12-08T20:19:42+01:00",
+   "task": "primary|XGB|H2|fold1",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T20:26:58+01:00",
+   "task": "primary|MLR|H5|fold1",
+   "status": "completed",
+   "note": "764s"
+  },
+  {
+   "time": "2026-12-08T20:26:58+01:00",
+   "task": "primary|MLR|H5|fold2",
+   "status": "running",
+   "note": "started pid 39833"
+  },
+  {
+   "time": "2026-12-08T20:33:26+01:00",
+   "task": "primary|XGB|H2|fold1",
+   "status": "completed",
+   "note": "823s"
+  },
+  {
+   "time": "2026-12-08T20:33:26+01:00",
+   "task": "primary|XGB|H2|fold2",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T20:38:36+01:00",
+   "task": "primary|MLR|H5|fold2",
+   "status": "completed",
+   "note": "699s"
+  },
+  {
+   "time": "2026-12-08T20:38:36+01:00",
+   "task": "primary|MLR|H5|fold3",
+   "status": "running",
+   "note": "started pid 39833"
+  },
+  {
+   "time": "2026-12-08T20:46:13+01:00",
+   "task": "primary|XGB|H2|fold2",
+   "status": "completed",
+   "note": "768s"
+  },
+  {
+   "time": "2026-12-08T20:46:13+01:00",
+   "task": "primary|XGB|H2|fold3",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T20:51:27+01:00",
+   "task": "primary|MLR|H5|fold3",
+   "status": "completed",
+   "note": "770s"
+  },
+  {
+   "time": "2026-12-08T20:51:27+01:00",
+   "task": "primary|MLR|H5|fold4",
+   "status": "running",
+   "note": "started pid 39833"
+  },
+  {
+   "time": "2026-12-08T21:03:33+01:00",
+   "task": "primary|MLR|H5+S-GEO+S-VIS|fold0",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-08T21:07:46+01:00",
+   "task": "primary|XGB|H2|fold3",
+   "status": "completed",
+   "note": "1292s"
+  },
+  {
+   "time": "2026-12-08T21:07:46+01:00",
+   "task": "primary|XGB|H2|fold4",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T21:17:23+01:00",
+   "task": "primary|MLR|H5|fold4",
+   "status": "completed",
+   "note": "1556s"
+  },
+  {
+   "time": "2026-12-08T21:17:26+01:00",
+   "task": "primary|MLR|H5+S-GEO|fold0",
+   "status": "running",
+   "note": "started pid 39833"
+  },
+  {
+   "time": "2026-12-08T21:32:52+01:00",
+   "task": "primary|MLR|H5+S-GEO+S-VIS|fold0",
+   "status": "completed",
+   "note": "1758s"
+  },
+  {
+   "time": "2026-12-08T21:32:52+01:00",
+   "task": "primary|MLR|H5+S-GEO+S-VIS|fold1",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-08T21:39:34+01:00",
+   "task": "primary|XGB|H2|fold4",
+   "status": "completed",
+   "note": "1907s"
+  },
+  {
+   "time": "2026-12-08T21:39:35+01:00",
+   "task": "primary|XGB|H2+S-GEO|fold0",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T21:50:51+01:00",
+   "task": "primary|XGB|H2+S-GEO|fold0",
+   "status": "completed",
+   "note": "676s"
+  },
+  {
+   "time": "2026-12-08T21:50:52+01:00",
+   "task": "primary|XGB|H2+S-GEO|fold1",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T21:54:10+01:00",
+   "task": "primary|MLR|H5+S-GEO+S-VIS|fold1",
+   "status": "completed",
+   "note": "1278s"
+  },
+  {
+   "time": "2026-12-08T21:54:10+01:00",
+   "task": "primary|MLR|H5+S-GEO+S-VIS|fold2",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-08T22:04:43+01:00",
+   "task": "primary|XGB|H2+S-GEO|fold1",
+   "status": "completed",
+   "note": "831s"
+  },
+  {
+   "time": "2026-12-08T22:04:43+01:00",
+   "task": "primary|XGB|H2+S-GEO|fold2",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T22:17:38+01:00",
+   "task": "primary|MLR|H5+S-GEO+S-VIS|fold2",
+   "status": "completed",
+   "note": "1408s"
+  },
+  {
+   "time": "2026-12-08T22:17:38+01:00",
+   "task": "primary|MLR|H5+S-GEO+S-VIS|fold3",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-08T22:18:57+01:00",
+   "task": "primary|XGB|H2+S-GEO|fold2",
+   "status": "completed",
+   "note": "854s"
+  },
+  {
+   "time": "2026-12-08T22:18:57+01:00",
+   "task": "primary|XGB|H2+S-GEO|fold3",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T22:33:04+01:00",
+   "task": "primary|XGB|H2+S-GEO|fold3",
+   "status": "completed",
+   "note": "847s"
+  },
+  {
+   "time": "2026-12-08T22:33:04+01:00",
+   "task": "primary|XGB|H2+S-GEO|fold4",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T22:40:22+01:00",
+   "task": "primary|MLR|H5+S-GEO+S-VIS|fold3",
+   "status": "completed",
+   "note": "1363s"
+  },
+  {
+   "time": "2026-12-08T22:40:22+01:00",
+   "task": "primary|MLR|H5+S-GEO+S-VIS|fold4",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-08T22:47:28+01:00",
+   "task": "primary|XGB|H2+S-GEO|fold4",
+   "status": "completed",
+   "note": "864s"
+  },
+  {
+   "time": "2026-12-08T22:47:28+01:00",
+   "task": "primary|XGB|H1+S-ACTOR|fold0",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T22:50:43+01:00",
+   "task": "primary|XGB|H1+S-ACTOR|fold0",
+   "status": "completed",
+   "note": "195s"
+  },
+  {
+   "time": "2026-12-08T22:50:44+01:00",
+   "task": "primary|XGB|H1+S-ACTOR|fold1",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T22:53:02+01:00",
+   "task": "primary|XGB|H1+S-ACTOR|fold1",
+   "status": "completed",
+   "note": "138s"
+  },
+  {
+   "time": "2026-12-08T22:53:02+01:00",
+   "task": "primary|XGB|H1+S-ACTOR|fold2",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T22:55:50+01:00",
+   "task": "primary|XGB|H1+S-ACTOR|fold2",
+   "status": "completed",
+   "note": "168s"
+  },
+  {
+   "time": "2026-12-08T22:55:50+01:00",
+   "task": "primary|XGB|H1+S-ACTOR|fold3",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T22:57:59+01:00",
+   "task": "primary|XGB|H1+S-ACTOR|fold3",
+   "status": "completed",
+   "note": "130s"
+  },
+  {
+   "time": "2026-12-08T22:57:59+01:00",
+   "task": "primary|XGB|H1+S-ACTOR|fold4",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T23:00:14+01:00",
+   "task": "primary|XGB|H1+S-ACTOR|fold4",
+   "status": "completed",
+   "note": "135s"
+  },
+  {
+   "time": "2026-12-08T23:00:14+01:00",
+   "task": "primary|XGB|H1+S-LOCAL|fold0",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T23:00:42+01:00",
+   "task": "primary|MLR|H5+S-GEO+S-VIS|fold4",
+   "status": "completed",
+   "note": "1220s"
+  },
+  {
+   "time": "2026-12-08T23:00:43+01:00",
+   "task": "primary|MLR|H5+S-VIS|fold0",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-08T23:02:37+01:00",
+   "task": "primary|MLR|H5+S-GEO|fold0",
+   "status": "completed",
+   "note": "6311s"
+  },
+  {
+   "time": "2026-12-08T23:02:38+01:00",
+   "task": "primary|MLR|H5+S-GEO|fold1",
+   "status": "running",
+   "note": "started pid 39833"
+  },
+  {
+   "time": "2026-12-08T23:03:47+01:00",
+   "task": "primary|XGB|H1+S-LOCAL|fold0",
+   "status": "completed",
+   "note": "212s"
+  },
+  {
+   "time": "2026-12-08T23:03:47+01:00",
+   "task": "primary|XGB|H1+S-LOCAL|fold1",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T23:06:58+01:00",
+   "task": "primary|XGB|H1+S-LOCAL|fold1",
+   "status": "completed",
+   "note": "191s"
+  },
+  {
+   "time": "2026-12-08T23:06:58+01:00",
+   "task": "primary|XGB|H1+S-LOCAL|fold2",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T23:09:58+01:00",
+   "task": "primary|XGB|H1+S-LOCAL|fold2",
+   "status": "completed",
+   "note": "180s"
+  },
+  {
+   "time": "2026-12-08T23:09:58+01:00",
+   "task": "primary|XGB|H1+S-LOCAL|fold3",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T23:10:06+01:00",
+   "task": "primary|MLR|H5+S-VIS|fold0",
+   "status": "completed",
+   "note": "563s"
+  },
+  {
+   "time": "2026-12-08T23:10:06+01:00",
+   "task": "primary|MLR|H5+S-VIS|fold1",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-08T23:13:04+01:00",
+   "task": "primary|XGB|H1+S-LOCAL|fold3",
+   "status": "completed",
+   "note": "186s"
+  },
+  {
+   "time": "2026-12-08T23:13:04+01:00",
+   "task": "primary|XGB|H1+S-LOCAL|fold4",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T23:16:37+01:00",
+   "task": "primary|XGB|H1+S-LOCAL|fold4",
+   "status": "completed",
+   "note": "213s"
+  },
+  {
+   "time": "2026-12-08T23:16:37+01:00",
+   "task": "primary|XGB|H1+S-DIRECTIONAL|fold0",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T23:18:28+01:00",
+   "task": "primary|MLR|H5+S-VIS|fold1",
+   "status": "completed",
+   "note": "502s"
+  },
+  {
+   "time": "2026-12-08T23:18:28+01:00",
+   "task": "primary|MLR|H5+S-VIS|fold2",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-08T23:21:02+01:00",
+   "task": "primary|XGB|H1+S-DIRECTIONAL|fold0",
+   "status": "completed",
+   "note": "265s"
+  },
+  {
+   "time": "2026-12-08T23:21:02+01:00",
+   "task": "primary|XGB|H1+S-DIRECTIONAL|fold1",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T23:25:11+01:00",
+   "task": "primary|XGB|H1+S-DIRECTIONAL|fold1",
+   "status": "completed",
+   "note": "250s"
+  },
+  {
+   "time": "2026-12-08T23:25:11+01:00",
+   "task": "primary|XGB|H1+S-DIRECTIONAL|fold2",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T23:28:31+01:00",
+   "task": "primary|MLR|H5+S-VIS|fold2",
+   "status": "completed",
+   "note": "602s"
+  },
+  {
+   "time": "2026-12-08T23:28:31+01:00",
+   "task": "primary|MLR|H5+S-VIS|fold3",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-08T23:29:40+01:00",
+   "task": "primary|XGB|H1+S-DIRECTIONAL|fold2",
+   "status": "completed",
+   "note": "268s"
+  },
+  {
+   "time": "2026-12-08T23:29:40+01:00",
+   "task": "primary|XGB|H1+S-DIRECTIONAL|fold3",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T23:33:48+01:00",
+   "task": "primary|XGB|H1+S-DIRECTIONAL|fold3",
+   "status": "completed",
+   "note": "248s"
+  },
+  {
+   "time": "2026-12-08T23:33:48+01:00",
+   "task": "primary|XGB|H1+S-DIRECTIONAL|fold4",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T23:37:56+01:00",
+   "task": "primary|XGB|H1+S-DIRECTIONAL|fold4",
+   "status": "completed",
+   "note": "248s"
+  },
+  {
+   "time": "2026-12-08T23:37:56+01:00",
+   "task": "primary|XGB|H1+S-SHAPE|fold0",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T23:38:36+01:00",
+   "task": "primary|MLR|H5+S-VIS|fold3",
+   "status": "completed",
+   "note": "606s"
+  },
+  {
+   "time": "2026-12-08T23:38:36+01:00",
+   "task": "primary|MLR|H5+S-VIS|fold4",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-08T23:42:57+01:00",
+   "task": "primary|XGB|H1+S-SHAPE|fold0",
+   "status": "completed",
+   "note": "300s"
+  },
+  {
+   "time": "2026-12-08T23:42:57+01:00",
+   "task": "primary|XGB|H1+S-SHAPE|fold1",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T23:47:01+01:00",
+   "task": "primary|MLR|H5+S-VIS|fold4",
+   "status": "completed",
+   "note": "504s"
+  },
+  {
+   "time": "2026-12-08T23:47:02+01:00",
+   "task": "primary|MLR|S-GEO|fold0",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-08T23:47:45+01:00",
+   "task": "primary|XGB|H1+S-SHAPE|fold1",
+   "status": "completed",
+   "note": "288s"
+  },
+  {
+   "time": "2026-12-08T23:47:45+01:00",
+   "task": "primary|XGB|H1+S-SHAPE|fold2",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T23:52:59+01:00",
+   "task": "primary|MLR|S-GEO|fold0",
+   "status": "completed",
+   "note": "357s"
+  },
+  {
+   "time": "2026-12-08T23:52:59+01:00",
+   "task": "primary|MLR|S-GEO|fold1",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-08T23:53:02+01:00",
+   "task": "primary|XGB|H1+S-SHAPE|fold2",
+   "status": "completed",
+   "note": "316s"
+  },
+  {
+   "time": "2026-12-08T23:53:02+01:00",
+   "task": "primary|XGB|H1+S-SHAPE|fold3",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T23:55:32+01:00",
+   "task": "primary|MLR|H5+S-GEO|fold1",
+   "status": "completed",
+   "note": "3174s"
+  },
+  {
+   "time": "2026-12-08T23:55:32+01:00",
+   "task": "primary|MLR|H5+S-GEO|fold2",
+   "status": "running",
+   "note": "started pid 39833"
+  },
+  {
+   "time": "2026-12-08T23:57:35+01:00",
+   "task": "primary|XGB|H1+S-SHAPE|fold3",
+   "status": "completed",
+   "note": "273s"
+  },
+  {
+   "time": "2026-12-08T23:57:35+01:00",
+   "task": "primary|XGB|H1+S-SHAPE|fold4",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-08T23:58:09+01:00",
+   "task": "primary|MLR|S-GEO|fold1",
+   "status": "completed",
+   "note": "310s"
+  },
+  {
+   "time": "2026-12-08T23:58:09+01:00",
+   "task": "primary|MLR|S-GEO|fold2",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T00:01:58+01:00",
+   "task": "primary|XGB|H1+S-SHAPE|fold4",
+   "status": "completed",
+   "note": "263s"
+  },
+  {
+   "time": "2026-12-09T00:01:58+01:00",
+   "task": "primary|XGB|H1+S-VIS|fold0",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-09T00:03:22+01:00",
+   "task": "primary|MLR|S-GEO|fold2",
+   "status": "completed",
+   "note": "313s"
+  },
+  {
+   "time": "2026-12-09T00:03:22+01:00",
+   "task": "primary|MLR|S-GEO|fold3",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T00:05:40+01:00",
+   "task": "primary|XGB|H1+S-VIS|fold0",
+   "status": "completed",
+   "note": "221s"
+  },
+  {
+   "time": "2026-12-09T00:05:40+01:00",
+   "task": "primary|XGB|H1+S-VIS|fold1",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-09T00:07:59+01:00",
+   "task": "primary|MLR|S-GEO|fold3",
+   "status": "completed",
+   "note": "277s"
+  },
+  {
+   "time": "2026-12-09T00:07:59+01:00",
+   "task": "primary|MLR|S-GEO|fold4",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T00:09:37+01:00",
+   "task": "primary|XGB|H1+S-VIS|fold1",
+   "status": "completed",
+   "note": "237s"
+  },
+  {
+   "time": "2026-12-09T00:09:37+01:00",
+   "task": "primary|XGB|H1+S-VIS|fold2",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-09T00:12:38+01:00",
+   "task": "primary|MLR|S-GEO|fold4",
+   "status": "completed",
+   "note": "279s"
+  },
+  {
+   "time": "2026-12-09T00:12:38+01:00",
+   "task": "primary|MLR|H1+S-VIS|fold0",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T00:13:36+01:00",
+   "task": "primary|XGB|H1+S-VIS|fold2",
+   "status": "completed",
+   "note": "238s"
+  },
+  {
+   "time": "2026-12-09T00:13:36+01:00",
+   "task": "primary|XGB|H1+S-VIS|fold3",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-09T00:15:26+01:00",
+   "task": "primary|MLR|H1+S-VIS|fold0",
+   "status": "completed",
+   "note": "168s"
+  },
+  {
+   "time": "2026-12-09T00:15:26+01:00",
+   "task": "primary|MLR|H1+S-VIS|fold1",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T00:17:14+01:00",
+   "task": "primary|XGB|H1+S-VIS|fold3",
+   "status": "completed",
+   "note": "218s"
+  },
+  {
+   "time": "2026-12-09T00:17:14+01:00",
+   "task": "primary|XGB|H1+S-VIS|fold4",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-09T00:18:16+01:00",
+   "task": "primary|MLR|H1+S-VIS|fold1",
+   "status": "completed",
+   "note": "170s"
+  },
+  {
+   "time": "2026-12-09T00:18:16+01:00",
+   "task": "primary|MLR|H1+S-VIS|fold2",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T00:20:39+01:00",
+   "task": "primary|MLR|H1+S-VIS|fold2",
+   "status": "completed",
+   "note": "143s"
+  },
+  {
+   "time": "2026-12-09T00:20:39+01:00",
+   "task": "primary|MLR|H1+S-VIS|fold3",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T00:21:16+01:00",
+   "task": "primary|XGB|H1+S-VIS|fold4",
+   "status": "completed",
+   "note": "241s"
+  },
+  {
+   "time": "2026-12-09T00:21:16+01:00",
+   "task": "primary|XGB|S-GEO|fold0",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-09T00:23:25+01:00",
+   "task": "primary|MLR|H1+S-VIS|fold3",
+   "status": "completed",
+   "note": "165s"
+  },
+  {
+   "time": "2026-12-09T00:23:25+01:00",
+   "task": "primary|MLR|H1+S-VIS|fold4",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T00:26:05+01:00",
+   "task": "primary|MLR|H1+S-VIS|fold4",
+   "status": "completed",
+   "note": "160s"
+  },
+  {
+   "time": "2026-12-09T00:26:05+01:00",
+   "task": "primary|MLR|H1+S-SHAPE|fold0",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T00:28:02+01:00",
+   "task": "primary|XGB|S-GEO|fold0",
+   "status": "completed",
+   "note": "406s"
+  },
+  {
+   "time": "2026-12-09T00:28:02+01:00",
+   "task": "primary|XGB|S-GEO|fold1",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-09T00:29:19+01:00",
+   "task": "primary|MLR|H1+S-SHAPE|fold0",
+   "status": "completed",
+   "note": "194s"
+  },
+  {
+   "time": "2026-12-09T00:29:19+01:00",
+   "task": "primary|MLR|H1+S-SHAPE|fold1",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T00:32:30+01:00",
+   "task": "primary|MLR|H1+S-SHAPE|fold1",
+   "status": "completed",
+   "note": "191s"
+  },
+  {
+   "time": "2026-12-09T00:32:30+01:00",
+   "task": "primary|MLR|H1+S-SHAPE|fold2",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T00:34:49+01:00",
+   "task": "primary|XGB|S-GEO|fold1",
+   "status": "completed",
+   "note": "406s"
+  },
+  {
+   "time": "2026-12-09T00:34:49+01:00",
+   "task": "primary|XGB|S-GEO|fold2",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-09T00:35:38+01:00",
+   "task": "primary|MLR|H1+S-SHAPE|fold2",
+   "status": "completed",
+   "note": "188s"
+  },
+  {
+   "time": "2026-12-09T00:35:38+01:00",
+   "task": "primary|MLR|H1+S-SHAPE|fold3",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T00:38:54+01:00",
+   "task": "primary|MLR|H1+S-SHAPE|fold3",
+   "status": "completed",
+   "note": "195s"
+  },
+  {
+   "time": "2026-12-09T00:38:54+01:00",
+   "task": "primary|MLR|H1+S-SHAPE|fold4",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T00:39:25+01:00",
+   "task": "primary|MLR|H5+S-GEO|fold2",
+   "status": "completed",
+   "note": "2632s"
+  },
+  {
+   "time": "2026-12-09T00:39:25+01:00",
+   "task": "primary|MLR|H5+S-GEO|fold3",
+   "status": "running",
+   "note": "started pid 39833"
+  },
+  {
+   "time": "2026-12-09T00:41:24+01:00",
+   "task": "primary|XGB|S-GEO|fold2",
+   "status": "completed",
+   "note": "395s"
+  },
+  {
+   "time": "2026-12-09T00:41:24+01:00",
+   "task": "primary|XGB|S-GEO|fold3",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-09T00:41:54+01:00",
+   "task": "primary|MLR|H1+S-SHAPE|fold4",
+   "status": "completed",
+   "note": "180s"
+  },
+  {
+   "time": "2026-12-09T00:41:54+01:00",
+   "task": "primary|MLR|H1+S-DIRECTIONAL|fold0",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T00:43:49+01:00",
+   "task": "primary|MLR|H1+S-DIRECTIONAL|fold0",
+   "status": "completed",
+   "note": "115s"
+  },
+  {
+   "time": "2026-12-09T00:43:49+01:00",
+   "task": "primary|MLR|H1+S-DIRECTIONAL|fold1",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T00:46:45+01:00",
+   "task": "primary|MLR|H1+S-DIRECTIONAL|fold1",
+   "status": "completed",
+   "note": "175s"
+  },
+  {
+   "time": "2026-12-09T00:46:45+01:00",
+   "task": "primary|MLR|H1+S-DIRECTIONAL|fold2",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T00:47:29+01:00",
+   "task": "primary|XGB|S-GEO|fold3",
+   "status": "completed",
+   "note": "365s"
+  },
+  {
+   "time": "2026-12-09T00:47:29+01:00",
+   "task": "primary|XGB|S-GEO|fold4",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-09T00:48:42+01:00",
+   "task": "primary|MLR|H1+S-DIRECTIONAL|fold2",
+   "status": "completed",
+   "note": "118s"
+  },
+  {
+   "time": "2026-12-09T00:48:42+01:00",
+   "task": "primary|MLR|H1+S-DIRECTIONAL|fold3",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T00:50:42+01:00",
+   "task": "primary|MLR|H1+S-DIRECTIONAL|fold3",
+   "status": "completed",
+   "note": "119s"
+  },
+  {
+   "time": "2026-12-09T00:50:42+01:00",
+   "task": "primary|MLR|H1+S-DIRECTIONAL|fold4",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T00:52:38+01:00",
+   "task": "primary|MLR|H1+S-DIRECTIONAL|fold4",
+   "status": "completed",
+   "note": "117s"
+  },
+  {
+   "time": "2026-12-09T00:52:39+01:00",
+   "task": "primary|MLR|H1+S-LOCAL|fold0",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T00:54:16+01:00",
+   "task": "primary|XGB|S-GEO|fold4",
+   "status": "completed",
+   "note": "407s"
+  },
+  {
+   "time": "2026-12-09T00:54:16+01:00",
+   "task": "primary|XGB|H5+S-VIS|fold0",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-09T00:56:00+01:00",
+   "task": "primary|MLR|H1+S-LOCAL|fold0",
+   "status": "completed",
+   "note": "201s"
+  },
+  {
+   "time": "2026-12-09T00:56:00+01:00",
+   "task": "primary|MLR|H1+S-LOCAL|fold1",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T01:01:34+01:00",
+   "task": "primary|MLR|H1+S-LOCAL|fold1",
+   "status": "completed",
+   "note": "334s"
+  },
+  {
+   "time": "2026-12-09T01:01:34+01:00",
+   "task": "primary|MLR|H1+S-LOCAL|fold2",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T01:04:43+01:00",
+   "task": "primary|XGB|H5+S-VIS|fold0",
+   "status": "completed",
+   "note": "626s"
+  },
+  {
+   "time": "2026-12-09T01:04:43+01:00",
+   "task": "primary|XGB|H5+S-VIS|fold1",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-09T01:05:55+01:00",
+   "task": "primary|MLR|H1+S-LOCAL|fold2",
+   "status": "completed",
+   "note": "260s"
+  },
+  {
+   "time": "2026-12-09T01:05:55+01:00",
+   "task": "primary|MLR|H1+S-LOCAL|fold3",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T01:08:57+01:00",
+   "task": "primary|MLR|H1+S-LOCAL|fold3",
+   "status": "completed",
+   "note": "182s"
+  },
+  {
+   "time": "2026-12-09T01:08:57+01:00",
+   "task": "primary|MLR|H1+S-LOCAL|fold4",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T01:11:57+01:00",
+   "task": "primary|MLR|H1+S-LOCAL|fold4",
+   "status": "completed",
+   "note": "180s"
+  },
+  {
+   "time": "2026-12-09T01:11:57+01:00",
+   "task": "primary|MLR|H1+S-ACTOR|fold0",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T01:15:17+01:00",
+   "task": "primary|MLR|H1+S-ACTOR|fold0",
+   "status": "completed",
+   "note": "200s"
+  },
+  {
+   "time": "2026-12-09T01:15:17+01:00",
+   "task": "primary|MLR|H1+S-ACTOR|fold1",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T01:15:18+01:00",
+   "task": "primary|XGB|H5+S-VIS|fold1",
+   "status": "completed",
+   "note": "636s"
+  },
+  {
+   "time": "2026-12-09T01:15:18+01:00",
+   "task": "primary|XGB|H5+S-VIS|fold2",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-09T01:18:16+01:00",
+   "task": "primary|MLR|H1+S-ACTOR|fold1",
+   "status": "completed",
+   "note": "179s"
+  },
+  {
+   "time": "2026-12-09T01:18:16+01:00",
+   "task": "primary|MLR|H1+S-ACTOR|fold2",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T01:21:18+01:00",
+   "task": "primary|MLR|H1+S-ACTOR|fold2",
+   "status": "completed",
+   "note": "181s"
+  },
+  {
+   "time": "2026-12-09T01:21:18+01:00",
+   "task": "primary|MLR|H1+S-ACTOR|fold3",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T01:24:12+01:00",
+   "task": "primary|MLR|H1+S-ACTOR|fold3",
+   "status": "completed",
+   "note": "174s"
+  },
+  {
+   "time": "2026-12-09T01:24:12+01:00",
+   "task": "primary|MLR|H1+S-ACTOR|fold4",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T01:25:29+01:00",
+   "task": "primary|XGB|H5+S-VIS|fold2",
+   "status": "completed",
+   "note": "610s"
+  },
+  {
+   "time": "2026-12-09T01:25:29+01:00",
+   "task": "primary|XGB|H5+S-VIS|fold3",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-09T01:27:34+01:00",
+   "task": "primary|MLR|H1+S-ACTOR|fold4",
+   "status": "completed",
+   "note": "203s"
+  },
+  {
+   "time": "2026-12-09T01:27:35+01:00",
+   "task": "primary|MLR|H2+S-GEO|fold0",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T01:28:07+01:00",
+   "task": "primary|MLR|H5+S-GEO|fold3",
+   "status": "completed",
+   "note": "2922s"
+  },
+  {
+   "time": "2026-12-09T01:28:07+01:00",
+   "task": "primary|MLR|H5+S-GEO|fold4",
+   "status": "running",
+   "note": "started pid 39833"
+  },
+  {
+   "time": "2026-12-09T01:35:09+01:00",
+   "task": "primary|XGB|H5+S-VIS|fold3",
+   "status": "completed",
+   "note": "580s"
+  },
+  {
+   "time": "2026-12-09T01:35:09+01:00",
+   "task": "primary|XGB|H5+S-VIS|fold4",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-09T01:37:33+01:00",
+   "task": "primary|MLR|H2+S-GEO|fold0",
+   "status": "completed",
+   "note": "598s"
+  },
+  {
+   "time": "2026-12-09T01:37:33+01:00",
+   "task": "primary|MLR|H2+S-GEO|fold1",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T01:45:33+01:00",
+   "task": "primary|XGB|H5+S-VIS|fold4",
+   "status": "completed",
+   "note": "624s"
+  },
+  {
+   "time": "2026-12-09T01:45:34+01:00",
+   "task": "primary|XGB|H5+S-GEO+S-VIS|fold0",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-09T01:48:00+01:00",
+   "task": "primary|MLR|H2+S-GEO|fold1",
+   "status": "completed",
+   "note": "627s"
+  },
+  {
+   "time": "2026-12-09T01:48:00+01:00",
+   "task": "primary|MLR|H2+S-GEO|fold2",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T01:58:05+01:00",
+   "task": "primary|MLR|H2+S-GEO|fold2",
+   "status": "completed",
+   "note": "605s"
+  },
+  {
+   "time": "2026-12-09T01:58:05+01:00",
+   "task": "primary|MLR|H2+S-GEO|fold3",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T01:59:44+01:00",
+   "task": "primary|XGB|H5+S-GEO+S-VIS|fold0",
+   "status": "completed",
+   "note": "850s"
+  },
+  {
+   "time": "2026-12-09T01:59:44+01:00",
+   "task": "primary|XGB|H5+S-GEO+S-VIS|fold1",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-09T02:08:13+01:00",
+   "task": "primary|MLR|H2+S-GEO|fold3",
+   "status": "completed",
+   "note": "607s"
+  },
+  {
+   "time": "2026-12-09T02:08:13+01:00",
+   "task": "primary|MLR|H2+S-GEO|fold4",
+   "status": "running",
+   "note": "started pid 53888"
+  },
+  {
+   "time": "2026-12-09T02:13:50+01:00",
+   "task": "primary|XGB|H5+S-GEO+S-VIS|fold1",
+   "status": "completed",
+   "note": "846s"
+  },
+  {
+   "time": "2026-12-09T02:13:50+01:00",
+   "task": "primary|XGB|H5+S-GEO+S-VIS|fold2",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-09T02:16:24+01:00",
+   "task": "primary|MLR|H2+S-GEO|fold4",
+   "status": "completed",
+   "note": "491s"
+  },
+  {
+   "time": "2026-12-09T02:16:39+01:00",
+   "task": "primary|MLR|H2|fold0",
+   "status": "running",
+   "note": "started pid 71975"
+  },
+  {
+   "time": "2026-12-09T02:18:21+01:00",
+   "task": "primary|MLR|H2|fold0",
+   "status": "completed",
+   "note": "102s"
+  },
+  {
+   "time": "2026-12-09T02:18:21+01:00",
+   "task": "primary|MLR|H2|fold1",
+   "status": "running",
+   "note": "started pid 71975"
+  },
+  {
+   "time": "2026-12-09T02:20:22+01:00",
+   "task": "primary|MLR|H2|fold1",
+   "status": "completed",
+   "note": "121s"
+  },
+  {
+   "time": "2026-12-09T02:20:22+01:00",
+   "task": "primary|MLR|H2|fold2",
+   "status": "running",
+   "note": "started pid 71975"
+  },
+  {
+   "time": "2026-12-09T02:22:27+01:00",
+   "task": "primary|MLR|H2|fold2",
+   "status": "completed",
+   "note": "125s"
+  },
+  {
+   "time": "2026-12-09T02:22:27+01:00",
+   "task": "primary|MLR|H2|fold3",
+   "status": "running",
+   "note": "started pid 71975"
+  },
+  {
+   "time": "2026-12-09T02:24:12+01:00",
+   "task": "primary|MLR|H2|fold3",
+   "status": "completed",
+   "note": "104s"
+  },
+  {
+   "time": "2026-12-09T02:24:12+01:00",
+   "task": "primary|MLR|H2|fold4",
+   "status": "running",
+   "note": "started pid 71975"
+  },
+  {
+   "time": "2026-12-09T02:25:56+01:00",
+   "task": "primary|MLR|H2|fold4",
+   "status": "completed",
+   "note": "104s"
+  },
+  {
+   "time": "2026-12-09T02:26:36+01:00",
+   "task": "tuning_sensitivity|MLR|H5|fold0",
+   "status": "running",
+   "note": "started pid 71976"
+  },
+  {
+   "time": "2026-12-09T02:27:15+01:00",
+   "task": "primary|XGB|H5+S-GEO+S-VIS|fold2",
+   "status": "completed",
+   "note": "805s"
+  },
+  {
+   "time": "2026-12-09T02:27:15+01:00",
+   "task": "primary|XGB|H5+S-GEO+S-VIS|fold3",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-09T02:40:46+01:00",
+   "task": "primary|XGB|H5+S-GEO+S-VIS|fold3",
+   "status": "completed",
+   "note": "810s"
+  },
+  {
+   "time": "2026-12-09T02:40:46+01:00",
+   "task": "primary|XGB|H5+S-GEO+S-VIS|fold4",
+   "status": "running",
+   "note": "started pid 40819"
+  },
+  {
+   "time": "2026-12-09T02:41:08+01:00",
+   "task": "primary|MLR|H5+S-GEO|fold4",
+   "status": "completed",
+   "note": "4381s"
+  },
+  {
+   "time": "2026-12-09T02:52:14+01:00",
+   "task": "primary|XGB|H5+S-GEO+S-VIS|fold4",
+   "status": "completed",
+   "note": "688s"
+  },
+  {
+   "time": "2026-12-09T02:52:57+01:00",
+   "task": "tuning_sensitivity|XGB|H5|fold0",
+   "status": "running",
+   "note": "started pid 70803"
+  },
+  {
+   "time": "2026-12-09T02:58:14+01:00",
+   "task": "evaluation",
+   "status": "running",
+   "note": "assembling verified checkpoints"
+  },
+  {
+   "time": "2026-12-09T03:03:41+01:00",
+   "task": "evaluation",
+   "status": "running",
+   "note": "36 prediction sets evaluated; 4 missing"
+  },
+  {
+   "time": "2026-12-09T03:22:32+01:00",
+   "task": "tuning_sensitivity|MLR|H5|fold0",
+   "status": "completed",
+   "note": "3355s"
+  },
+  {
+   "time": "2026-12-09T03:22:32+01:00",
+   "task": "tuning_sensitivity|MLR|H5|fold1",
+   "status": "running",
+   "note": "started pid 71976"
+  },
+  {
+   "time": "2026-12-09T03:31:38+01:00",
+   "task": "tuning_sensitivity|XGB|H5|fold0",
+   "status": "completed",
+   "note": "2321s"
+  },
+  {
+   "time": "2026-12-09T03:31:38+01:00",
+   "task": "tuning_sensitivity|XGB|H5|fold1",
+   "status": "running",
+   "note": "started pid 70803"
+  },
+  {
+   "time": "2026-12-09T03:59:29+01:00",
+   "task": "tuning_sensitivity|MLR|H5|fold1",
+   "status": "completed",
+   "note": "2217s"
+  },
+  {
+   "time": "2026-12-09T03:59:29+01:00",
+   "task": "tuning_sensitivity|MLR|H5|fold2",
+   "status": "running",
+   "note": "started pid 71976"
+  },
+  {
+   "time": "2026-12-09T04:07:31+01:00",
+   "task": "tuning_sensitivity|XGB|H5|fold1",
+   "status": "completed",
+   "note": "2153s"
+  },
+  {
+   "time": "2026-12-09T04:07:31+01:00",
+   "task": "tuning_sensitivity|XGB|H5|fold2",
+   "status": "running",
+   "note": "started pid 70803"
+  },
+  {
+   "time": "2026-12-09T04:37:29+01:00",
+   "task": "tuning_sensitivity|MLR|H5|fold2",
+   "status": "completed",
+   "note": "2279s"
+  },
+  {
+   "time": "2026-12-09T04:37:29+01:00",
+   "task": "tuning_sensitivity|MLR|H5|fold3",
+   "status": "running",
+   "note": "started pid 71976"
+  },
+  {
+   "time": "2026-12-09T04:41:36+01:00",
+   "task": "tuning_sensitivity|XGB|H5|fold2",
+   "status": "completed",
+   "note": "2045s"
+  },
+  {
+   "time": "2026-12-09T04:41:36+01:00",
+   "task": "tuning_sensitivity|XGB|H5|fold3",
+   "status": "running",
+   "note": "started pid 70803"
+  },
+  {
+   "time": "2026-12-09T05:17:10+01:00",
+   "task": "tuning_sensitivity|XGB|H5|fold3",
+   "status": "completed",
+   "note": "2134s"
+  },
+  {
+   "time": "2026-12-09T05:17:10+01:00",
+   "task": "tuning_sensitivity|XGB|H5|fold4",
+   "status": "running",
+   "note": "started pid 70803"
+  },
+  {
+   "time": "2026-12-09T05:20:33+01:00",
+   "task": "tuning_sensitivity|MLR|H5|fold3",
+   "status": "completed",
+   "note": "2584s"
+  },
+  {
+   "time": "2026-12-09T05:20:33+01:00",
+   "task": "tuning_sensitivity|MLR|H5|fold4",
+   "status": "running",
+   "note": "started pid 71976"
+  },
+  {
+   "time": "2026-12-09T05:51:37+01:00",
+   "task": "tuning_sensitivity|XGB|H5|fold4",
+   "status": "completed",
+   "note": "2067s"
+  },
+  {
+   "time": "2026-12-09T05:51:38+01:00",
+   "task": "tuning_sensitivity|XGB|H5+S-GEO|fold0",
+   "status": "running",
+   "note": "started pid 70803"
+  },
+  {
+   "time": "2026-12-09T06:08:41+01:00",
+   "task": "tuning_sensitivity|MLR|H5|fold4",
+   "status": "completed",
+   "note": "2887s"
+  },
+  {
+   "time": "2026-12-09T06:08:42+01:00",
+   "task": "tuning_sensitivity|MLR|H5+S-GEO|fold0",
+   "status": "running",
+   "note": "started pid 71976"
+  },
+  {
+   "time": "2026-12-09T06:24:09+01:00",
+   "task": "tuning_sensitivity|XGB|H5+S-GEO|fold0",
+   "status": "completed",
+   "note": "1951s"
+  },
+  {
+   "time": "2026-12-09T06:24:09+01:00",
+   "task": "tuning_sensitivity|XGB|H5+S-GEO|fold1",
+   "status": "running",
+   "note": "started pid 70803"
+  },
+  {
+   "time": "2026-12-09T06:57:23+01:00",
+   "task": "tuning_sensitivity|XGB|H5+S-GEO|fold1",
+   "status": "completed",
+   "note": "1994s"
+  },
+  {
+   "time": "2026-12-09T06:57:23+01:00",
+   "task": "tuning_sensitivity|XGB|H5+S-GEO|fold2",
+   "status": "running",
+   "note": "started pid 70803"
+  },
+  {
+   "time": "2026-12-09T07:30:26+01:00",
+   "task": "interpretability",
+   "status": "running",
+   "note": "permutation / coefficients / TreeSHAP"
+  },
+  {
+   "time": "2026-12-09T07:32:33+01:00",
+   "task": "tuning_sensitivity|XGB|H5+S-GEO|fold2",
+   "status": "completed",
+   "note": "2110s"
+  },
+  {
+   "time": "2026-12-09T07:32:33+01:00",
+   "task": "tuning_sensitivity|XGB|H5+S-GEO|fold3",
+   "status": "running",
+   "note": "started pid 70803"
+  },
+  {
+   "time": "2026-12-09T07:42:10+01:00",
+   "task": "interpretability",
+   "status": "completed",
+   "note": "2738 rows"
+  },
+  {
+   "time": "2026-12-09T08:22:35+01:00",
+   "task": "tuning_sensitivity|XGB|H5+S-GEO|fold3",
+   "status": "completed",
+   "note": "3001s"
+  },
+  {
+   "time": "2026-12-09T08:22:35+01:00",
+   "task": "tuning_sensitivity|XGB|H5+S-GEO|fold4",
+   "status": "running",
+   "note": "started pid 70803"
+  },
+  {
+   "time": "2026-12-09T08:58:00+01:00",
+   "task": "tuning_sensitivity|XGB|H5+S-GEO|fold4",
+   "status": "completed",
+   "note": "2125s"
+  },
+  {
+   "time": "2026-12-09T08:58:10+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-ACTOR|fold0",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T09:08:10+01:00",
+   "task": "tuning_sensitivity|MLR|H5+S-GEO|fold0",
+   "status": "completed",
+   "note": "10767s"
+  },
+  {
+   "time": "2026-12-09T09:08:10+01:00",
+   "task": "tuning_sensitivity|MLR|H5+S-GEO|fold1",
+   "status": "running",
+   "note": "started pid 71976"
+  },
+  {
+   "time": "2026-12-09T09:09:31+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-ACTOR|fold0",
+   "status": "completed",
+   "note": "681s"
+  },
+  {
+   "time": "2026-12-09T09:09:31+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-ACTOR|fold1",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T09:19:46+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-ACTOR|fold1",
+   "status": "completed",
+   "note": "614s"
+  },
+  {
+   "time": "2026-12-09T09:19:46+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-ACTOR|fold2",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T09:30:09+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-ACTOR|fold2",
+   "status": "completed",
+   "note": "624s"
+  },
+  {
+   "time": "2026-12-09T09:30:09+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-ACTOR|fold3",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T09:40:46+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-ACTOR|fold3",
+   "status": "completed",
+   "note": "637s"
+  },
+  {
+   "time": "2026-12-09T09:40:46+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-ACTOR|fold4",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T09:50:39+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-ACTOR|fold4",
+   "status": "completed",
+   "note": "592s"
+  },
+  {
+   "time": "2026-12-09T09:50:40+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-LOCAL|fold0",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T10:00:21+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-LOCAL|fold0",
+   "status": "completed",
+   "note": "582s"
+  },
+  {
+   "time": "2026-12-09T10:00:21+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-LOCAL|fold1",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T10:09:26+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-LOCAL|fold1",
+   "status": "completed",
+   "note": "544s"
+  },
+  {
+   "time": "2026-12-09T10:09:26+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-LOCAL|fold2",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T10:18:43+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-LOCAL|fold2",
+   "status": "completed",
+   "note": "557s"
+  },
+  {
+   "time": "2026-12-09T10:18:43+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-LOCAL|fold3",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T10:28:24+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-LOCAL|fold3",
+   "status": "completed",
+   "note": "581s"
+  },
+  {
+   "time": "2026-12-09T10:28:24+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-LOCAL|fold4",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T10:38:17+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-LOCAL|fold4",
+   "status": "completed",
+   "note": "593s"
+  },
+  {
+   "time": "2026-12-09T10:38:18+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-DIRECTIONAL|fold0",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T10:48:13+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-DIRECTIONAL|fold0",
+   "status": "completed",
+   "note": "594s"
+  },
+  {
+   "time": "2026-12-09T10:48:13+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-DIRECTIONAL|fold1",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T10:59:42+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-DIRECTIONAL|fold1",
+   "status": "completed",
+   "note": "689s"
+  },
+  {
+   "time": "2026-12-09T10:59:42+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-DIRECTIONAL|fold2",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T11:09:45+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-DIRECTIONAL|fold2",
+   "status": "completed",
+   "note": "603s"
+  },
+  {
+   "time": "2026-12-09T11:09:45+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-DIRECTIONAL|fold3",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T11:20:56+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-DIRECTIONAL|fold3",
+   "status": "completed",
+   "note": "671s"
+  },
+  {
+   "time": "2026-12-09T11:20:56+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-DIRECTIONAL|fold4",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T11:31:04+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-DIRECTIONAL|fold4",
+   "status": "completed",
+   "note": "607s"
+  },
+  {
+   "time": "2026-12-09T11:31:04+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-SHAPE|fold0",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T11:40:18+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-SHAPE|fold0",
+   "status": "completed",
+   "note": "554s"
+  },
+  {
+   "time": "2026-12-09T11:40:18+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-SHAPE|fold1",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T11:49:14+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-SHAPE|fold1",
+   "status": "completed",
+   "note": "536s"
+  },
+  {
+   "time": "2026-12-09T11:49:14+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-SHAPE|fold2",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T11:52:20+01:00",
+   "task": "tuning_sensitivity|MLR|H5+S-GEO|fold1",
+   "status": "completed",
+   "note": "9849s"
+  },
+  {
+   "time": "2026-12-09T11:52:20+01:00",
+   "task": "tuning_sensitivity|MLR|H5+S-GEO|fold2",
+   "status": "running",
+   "note": "started pid 71976"
+  },
+  {
+   "time": "2026-12-09T11:59:04+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-SHAPE|fold2",
+   "status": "completed",
+   "note": "590s"
+  },
+  {
+   "time": "2026-12-09T11:59:04+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-SHAPE|fold3",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T12:08:00+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-SHAPE|fold3",
+   "status": "completed",
+   "note": "535s"
+  },
+  {
+   "time": "2026-12-09T12:08:00+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-SHAPE|fold4",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T12:17:59+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-SHAPE|fold4",
+   "status": "completed",
+   "note": "599s"
+  },
+  {
+   "time": "2026-12-09T12:18:00+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-VIS|fold0",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T12:27:35+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-VIS|fold0",
+   "status": "completed",
+   "note": "575s"
+  },
+  {
+   "time": "2026-12-09T12:27:35+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-VIS|fold1",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T12:37:12+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-VIS|fold1",
+   "status": "completed",
+   "note": "577s"
+  },
+  {
+   "time": "2026-12-09T12:37:12+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-VIS|fold2",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T12:46:54+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-VIS|fold2",
+   "status": "completed",
+   "note": "582s"
+  },
+  {
+   "time": "2026-12-09T12:46:54+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-VIS|fold3",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T12:56:12+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-VIS|fold3",
+   "status": "completed",
+   "note": "558s"
+  },
+  {
+   "time": "2026-12-09T12:56:12+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-VIS|fold4",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T13:05:32+01:00",
+   "task": "exploratory|XGB|H5+S-GEO+S-VIS-minus-S-VIS|fold4",
+   "status": "completed",
+   "note": "561s"
+  },
+  {
+   "time": "2026-12-09T13:05:33+01:00",
+   "task": "exploratory|XGB|H1+S-LOCAL-exclGK|fold0",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T13:08:43+01:00",
+   "task": "exploratory|XGB|H1+S-LOCAL-exclGK|fold0",
+   "status": "completed",
+   "note": "190s"
+  },
+  {
+   "time": "2026-12-09T13:08:43+01:00",
+   "task": "exploratory|XGB|H1+S-LOCAL-exclGK|fold1",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T13:11:34+01:00",
+   "task": "exploratory|XGB|H1+S-LOCAL-exclGK|fold1",
+   "status": "completed",
+   "note": "171s"
+  },
+  {
+   "time": "2026-12-09T13:11:34+01:00",
+   "task": "exploratory|XGB|H1+S-LOCAL-exclGK|fold2",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T13:14:40+01:00",
+   "task": "exploratory|XGB|H1+S-LOCAL-exclGK|fold2",
+   "status": "completed",
+   "note": "186s"
+  },
+  {
+   "time": "2026-12-09T13:14:40+01:00",
+   "task": "exploratory|XGB|H1+S-LOCAL-exclGK|fold3",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T13:17:52+01:00",
+   "task": "exploratory|XGB|H1+S-LOCAL-exclGK|fold3",
+   "status": "completed",
+   "note": "192s"
+  },
+  {
+   "time": "2026-12-09T13:17:52+01:00",
+   "task": "exploratory|XGB|H1+S-LOCAL-exclGK|fold4",
+   "status": "running",
+   "note": "started pid 70815"
+  },
+  {
+   "time": "2026-12-09T13:20:55+01:00",
+   "task": "exploratory|XGB|H1+S-LOCAL-exclGK|fold4",
+   "status": "completed",
+   "note": "183s"
+  },
+  {
+   "time": "2026-12-09T13:21:20+01:00",
+   "task": "evaluation",
+   "status": "running",
+   "note": "assembling verified checkpoints"
+  },
+  {
+   "time": "2026-12-09T13:26:14+01:00",
+   "task": "evaluation",
+   "status": "running",
+   "note": "45 prediction sets evaluated; 1 missing"
+  },
+  {
+   "time": "2026-12-09T13:40:25+01:00",
+   "task": "tuning_sensitivity|MLR|H5+S-GEO|fold2",
+   "status": "completed",
+   "note": "6485s"
+  },
+  {
+   "time": "2026-12-09T13:40:25+01:00",
+   "task": "tuning_sensitivity|MLR|H5+S-GEO|fold3",
+   "status": "running",
+   "note": "started pid 71976"
+  },
+  {
+   "time": "2026-12-09T14:55:34+01:00",
+   "task": "tuning_sensitivity|MLR|H5+S-GEO|fold3",
+   "status": "completed",
+   "note": "4508s"
+  },
+  {
+   "time": "2026-12-09T14:55:34+01:00",
+   "task": "tuning_sensitivity|MLR|H5+S-GEO|fold4",
+   "status": "running",
+   "note": "started pid 71976"
+  },
+  {
+   "time": "2026-12-09T16:05:25+01:00",
+   "task": "tuning_sensitivity|MLR|H5+S-GEO|fold4",
+   "status": "completed",
+   "note": "4192s"
+  },
+  {
+   "time": "2026-12-09T16:06:12+01:00",
+   "task": "evaluation",
+   "status": "running",
+   "note": "assembling verified checkpoints"
+  },
+  {
+   "time": "2026-12-09T16:09:56+01:00",
+   "task": "evaluation",
+   "status": "completed",
+   "note": "46 prediction sets evaluated; 0 missing"
+  },
+  {
+   "time": "2026-12-09T16:12:29+01:00",
+   "task": "independent_audits",
+   "status": "completed",
+   "note": "Audit 1 features 0.999979 agreement (2 arccos rows <=2.1e-8); audit 2 38 sets / 56 comparisons, max diff 8.5e-15, PASS"
+  },
+  {
+   "time": "2026-12-09T16:12:29+01:00",
+   "task": "test_suite",
+   "status": "completed",
+   "note": "784 passed full suite + demo test"
+  },
+  {
+   "time": "2026-12-09T16:12:29+01:00",
+   "task": "documentation_and_report",
+   "status": "completed",
+   "note": "figures regenerated; executive summary MLR tuning row filled; PDF 9 pages, latexmk exit 0, no overfull/undefined"
+  },
+  {
+   "time": "2026-12-09T16:12:29+01:00",
+   "task": "reproducibility_manifest",
+   "status": "completed",
+   "note": "190 checkpoints, 27 code files"
+  },
+  {
+   "time": "2026-12-09T16:12:29+01:00",
+   "task": "post_experiment_integrity",
+   "status": "completed",
+   "note": "pre/post: historical dirs, data, raw unchanged; HEAD unchanged; nothing staged"
+  },
+  {
+   "time": "2026-12-09T16:12:29+01:00",
+   "task": "experiment8",
+   "status": "completed",
+   "note": "All arms complete; assignment finished 2026-12-09. Not committed."
+  }
+ ],
+ "continuation_command": "caffeinate -dims & ; .venv/bin/python -u scripts/spatial_experiment8/run_training.py --resume (skips every completed (config, fold) checkpoint); see CONTINUATION.md"
+}

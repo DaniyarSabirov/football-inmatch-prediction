@@ -1,0 +1,59 @@
+Experiment 8 - test results
+Full suite: .venv/bin/python -m pytest -q tests/  (run 2026-12-09 07:51, with two training workers active)
+................................................................         [100%]
+784 passed in 1461.64s (0:24:21)
+exit=0
+
+Earlier full suite after the OpenMP fix (2026-12-08 17:02): 779 passed in 460.31s (0:07:40)
+
+Experiment-8 tests (verbose):
+PASSED tests/test_spatial_experiment8_geometry.py::test_nominal_metre_transform_corners_and_centre
+PASSED tests/test_spatial_experiment8_geometry.py::test_distance_uses_transformed_coordinates_not_scaled_sb_distance
+PASSED tests/test_spatial_experiment8_geometry.py::test_rotation_180_is_an_involution_and_maps_goals
+PASSED tests/test_spatial_experiment8_geometry.py::test_goal_opening_angle_hand_calculated
+PASSED tests/test_spatial_experiment8_geometry.py::test_goal_opening_angle_matches_law_of_cosines_randomly
+PASSED tests/test_spatial_experiment8_geometry.py::test_goal_angle_symmetric_about_centreline
+PASSED tests/test_spatial_experiment8_geometry.py::test_actor_features_hand_example
+PASSED tests/test_spatial_experiment8_geometry.py::test_centroid_dispersion_hull_hand_values
+PASSED tests/test_spatial_experiment8_geometry.py::test_degenerate_hulls[pts0-nan]
+PASSED tests/test_spatial_experiment8_geometry.py::test_degenerate_hulls[pts1-0.0]
+PASSED tests/test_spatial_experiment8_geometry.py::test_degenerate_hulls[pts2-0.0]
+PASSED tests/test_spatial_experiment8_geometry.py::test_degenerate_hulls[pts3-0.0]
+PASSED tests/test_spatial_experiment8_geometry.py::test_degenerate_hulls[pts4-0.0]
+PASSED tests/test_spatial_experiment8_geometry.py::test_convex_hull_area_matches_scipy_and_is_permutation_invariant
+PASSED tests/test_spatial_experiment8_geometry.py::test_empty_and_single_sets
+PASSED tests/test_spatial_experiment8_geometry.py::test_point_in_polygon_including_boundary
+PASSED tests/test_spatial_experiment8_geometry.py::test_simple_polygon_detection
+PASSED tests/test_spatial_experiment8_geometry.py::test_clip_polygon_to_rectangle_area
+PASSED tests/test_spatial_experiment8_geometry.py::test_circle_polygon_area_closed_forms
+PASSED tests/test_spatial_experiment8_geometry.py::test_circle_polygon_area_matches_grid_integration_and_orientation
+PASSED tests/test_spatial_experiment8_geometry.py::test_circle_pitch_area_at_corner_and_centre
+PASSED tests/test_spatial_experiment8_geometry.py::test_points_in_triangle
+PASSED tests/test_spatial_experiment8_geometry.py::test_player_features_hand_example
+PASSED tests/test_spatial_experiment8_geometry.py::test_player_features_empty_and_small_sets_are_nan_not_zero
+PASSED tests/test_spatial_experiment8_geometry.py::test_radius_boundary_is_closed
+PASSED tests/test_spatial_experiment8_geometry.py::test_player_features_permutation_invariant
+PASSED tests/test_spatial_experiment8_geometry.py::test_distance_features_invariant_under_reflection_about_centreline
+PASSED tests/test_spatial_experiment8_geometry.py::test_visibility_features_full_and_partial_coverage
+PASSED tests/test_spatial_experiment8_geometry.py::test_visibility_features_missing_and_invalid_polygons
+PASSED tests/test_spatial_experiment8_models.py::test_experiment_modules_never_import_torch_or_eager_xgboost
+PASSED tests/test_spatial_experiment8_models.py::test_no_torch_import_in_experiment8_sources
+PASSED tests/test_spatial_experiment8_models.py::test_runtime_guard_refuses_torch_and_xgboost_in_mlr_worker
+PASSED tests/test_spatial_experiment8_models.py::test_objective_gradient_matches_finite_differences
+PASSED tests/test_spatial_experiment8_models.py::test_lbfgs_mlr_equals_sklearn_multinomial_logistic_regression
+PASSED tests/test_spatial_experiment8_models.py::test_lbfgs_mlr_warm_start_reaches_same_optimum
+PASSED tests/test_spatial_experiment8_models.py::test_mlr_probabilities_valid_and_softmax_stable
+PASSED tests/test_spatial_experiment8_models.py::test_lbfgs_mlr_refuses_missing_class
+PASSED tests/test_spatial_experiment8_models.py::test_preprocessor_uses_training_statistics_only
+PASSED tests/test_spatial_experiment8_models.py::test_preprocessor_rejects_unregistered_category
+PASSED tests/test_spatial_experiment8_models.py::test_registry_groups_partition_the_features
+PASSED tests/test_spatial_experiment8_models.py::test_xgb_design_keeps_nan_and_history_width
+PASSED tests/test_spatial_experiment8_models.py::test_features_invariant_to_truncating_the_future
+PASSED tests/test_spatial_experiment8_models.py::test_features_invariant_to_perturbing_future_snapshots
+PASSED tests/test_spatial_experiment8_models.py::test_lockstep_min_delta_stops_earlier_and_zero_reproduces_strict_rule
+PASSED tests/test_spatial_experiment8_models.py::test_mlr_hessian_matches_finite_differences_of_gradient
+PASSED tests/test_spatial_experiment8_models.py::test_newton_polish_equals_sklearn_and_lbfgs
+PASSED tests/test_spatial_experiment8_models.py::test_lbfgs_default_polish_unchanged
+PASSED tests/test_spatial_experiment8_models.py::test_float32_hessian_newton_reaches_same_optimum
+48 passed in 67.86s (0:01:07)
+Added after the full run: test_demo_cli_refuses_final_test_match_before_reading_data -> 1 passed (2026-12-09 08:18). Total spatial-experiment-8 tests: 49.

@@ -1,0 +1,5 @@
+row_id,match_id,class,orientation,recomputed_equals_stored
+272538,3837987,Pass,NORMAL,True
+644407,3998838,Pressure,NORMAL,True
+623081,3941019,Shot,NORMAL,True
+142017,3795220,Pass,ROTATED_180,True
