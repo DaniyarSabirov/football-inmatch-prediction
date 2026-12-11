@@ -1,0 +1,458 @@
+check,passed,detail
+no final-test match id in the evaluation manifest,True,83 final-test ids known; overlap 0
+"manifest: 690,147 rows, 304 matches, 5 folds",True,
+manifest: every match in exactly one fold,True,
+manifest: window ends at the current event (e_t == current_class_id),True,
+manifest: <START> exactly at the window positions before the sequence start,True,
+manifest: every lag equals the class of the earlier observation (where that observation is a row),True,2478237/2478237
+manifest: target event differs from current event,True,
+"class order: configs/actions15_360current_v1.yaml == registry CLASSES (15, Shot = 5)",True,"('Pass', 'Carry', 'Ball Recovery', 'Clearance', 'Dribble', 'Shot', 'Miscontrol', 'Dispossessed', 'Pressure', 'Duel', 'Interception', 'Block', 'Goal Keeper', 'Foul Committed', '50/50')"
+class order: manifest target/current names agree with their ids,True,
+folds: manifest validation matches == experiment-2 folds file,True,
+folds: train and validation matches disjoint; union = 304 matches in every fold,True,
+FREQ|-: strict log loss independently recomputed,True,1.596176755792466 vs 1.596176755792466; zeros 0
+FREQ|-: clipped log loss = sklearn.metrics.log_loss,True,
+FREQ|-: Brier (unscaled) recomputed,True,
+FREQ|-: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+FREQ|-: Shot AP = sklearn,True,
+"FREQ|-: probabilities valid (finite, >= 0, rows sum to 1)",True,
+MARKOV|H1: strict log loss independently recomputed,True,1.1585019751961265 vs 1.1585019751961263; zeros 0
+MARKOV|H1: clipped log loss = sklearn.metrics.log_loss,True,
+MARKOV|H1: Brier (unscaled) recomputed,True,
+MARKOV|H1: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+MARKOV|H1: Shot AP = sklearn,True,
+"MARKOV|H1: probabilities valid (finite, >= 0, rows sum to 1)",True,
+MARKOV|H2: strict log loss independently recomputed,True,1.067839071047985 vs 1.067839071047985; zeros 0
+MARKOV|H2: clipped log loss = sklearn.metrics.log_loss,True,
+MARKOV|H2: Brier (unscaled) recomputed,True,
+MARKOV|H2: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+MARKOV|H2: Shot AP = sklearn,True,
+"MARKOV|H2: probabilities valid (finite, >= 0, rows sum to 1)",True,
+MARKOV|H5: strict log loss independently recomputed,True,1.066915402070441 vs 1.066915402070441; zeros 0
+MARKOV|H5: clipped log loss = sklearn.metrics.log_loss,True,
+MARKOV|H5: Brier (unscaled) recomputed,True,
+MARKOV|H5: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+MARKOV|H5: Shot AP = sklearn,True,
+"MARKOV|H5: probabilities valid (finite, >= 0, rows sum to 1)",True,
+MLR|H1: strict log loss independently recomputed,True,1.1585044264374615 vs 1.1585044264374615; zeros 0
+MLR|H1: clipped log loss = sklearn.metrics.log_loss,True,
+MLR|H1: Brier (unscaled) recomputed,True,
+MLR|H1: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+MLR|H1: Shot AP = sklearn,True,
+"MLR|H1: probabilities valid (finite, >= 0, rows sum to 1)",True,
+MLR|H2: strict log loss independently recomputed,True,1.1126618538501083 vs 1.1126618538501083; zeros 0
+MLR|H2: clipped log loss = sklearn.metrics.log_loss,True,
+MLR|H2: Brier (unscaled) recomputed,True,
+MLR|H2: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+MLR|H2: Shot AP = sklearn,True,
+"MLR|H2: probabilities valid (finite, >= 0, rows sum to 1)",True,
+MLR|H5: strict log loss independently recomputed,True,1.1029695266300397 vs 1.1029695266300397; zeros 0
+MLR|H5: clipped log loss = sklearn.metrics.log_loss,True,
+MLR|H5: Brier (unscaled) recomputed,True,
+MLR|H5: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+MLR|H5: Shot AP = sklearn,True,
+"MLR|H5: probabilities valid (finite, >= 0, rows sum to 1)",True,
+XGB|H1: strict log loss independently recomputed,True,1.158501133400133 vs 1.158501133400133; zeros 0
+XGB|H1: clipped log loss = sklearn.metrics.log_loss,True,
+XGB|H1: Brier (unscaled) recomputed,True,
+XGB|H1: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+XGB|H1: Shot AP = sklearn,True,
+"XGB|H1: probabilities valid (finite, >= 0, rows sum to 1)",True,
+XGB|H2: strict log loss independently recomputed,True,1.0676052404815128 vs 1.0676052404815128; zeros 0
+XGB|H2: clipped log loss = sklearn.metrics.log_loss,True,
+XGB|H2: Brier (unscaled) recomputed,True,
+XGB|H2: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+XGB|H2: Shot AP = sklearn,True,
+"XGB|H2: probabilities valid (finite, >= 0, rows sum to 1)",True,
+XGB|H5: strict log loss independently recomputed,True,1.0518492905242276 vs 1.0518492905242276; zeros 0
+XGB|H5: clipped log loss = sklearn.metrics.log_loss,True,
+XGB|H5: Brier (unscaled) recomputed,True,
+XGB|H5: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+XGB|H5: Shot AP = sklearn,True,
+"XGB|H5: probabilities valid (finite, >= 0, rows sum to 1)",True,
+MLP|H1: strict log loss independently recomputed,True,1.159045390808787 vs 1.159045390808787; zeros 0
+MLP|H1: clipped log loss = sklearn.metrics.log_loss,True,
+MLP|H1: Brier (unscaled) recomputed,True,
+MLP|H1: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+MLP|H1: Shot AP = sklearn,True,
+"MLP|H1: probabilities valid (finite, >= 0, rows sum to 1)",True,
+MLP|H2: strict log loss independently recomputed,True,1.0690239841128315 vs 1.0690239841128315; zeros 0
+MLP|H2: clipped log loss = sklearn.metrics.log_loss,True,
+MLP|H2: Brier (unscaled) recomputed,True,
+MLP|H2: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+MLP|H2: Shot AP = sklearn,True,
+"MLP|H2: probabilities valid (finite, >= 0, rows sum to 1)",True,
+MLP|H5: strict log loss independently recomputed,True,1.0526701242246679 vs 1.052670124224668; zeros 0
+MLP|H5: clipped log loss = sklearn.metrics.log_loss,True,
+MLP|H5: Brier (unscaled) recomputed,True,
+MLP|H5: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+MLP|H5: Shot AP = sklearn,True,
+"MLP|H5: probabilities valid (finite, >= 0, rows sum to 1)",True,
+LSTM|H1: strict log loss independently recomputed,True,1.1591824475082526 vs 1.1591824475082526; zeros 0
+LSTM|H1: clipped log loss = sklearn.metrics.log_loss,True,
+LSTM|H1: Brier (unscaled) recomputed,True,
+LSTM|H1: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+LSTM|H1: Shot AP = sklearn,True,
+"LSTM|H1: probabilities valid (finite, >= 0, rows sum to 1)",True,
+LSTM|H2: strict log loss independently recomputed,True,1.0687964998566808 vs 1.0687964998566808; zeros 0
+LSTM|H2: clipped log loss = sklearn.metrics.log_loss,True,
+LSTM|H2: Brier (unscaled) recomputed,True,
+LSTM|H2: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+LSTM|H2: Shot AP = sklearn,True,
+"LSTM|H2: probabilities valid (finite, >= 0, rows sum to 1)",True,
+LSTM|H5: strict log loss independently recomputed,True,1.0514654685293843 vs 1.0514654685293845; zeros 0
+LSTM|H5: clipped log loss = sklearn.metrics.log_loss,True,
+LSTM|H5: Brier (unscaled) recomputed,True,
+LSTM|H5: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+LSTM|H5: Shot AP = sklearn,True,
+"LSTM|H5: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H1: strict log loss independently recomputed,True,1.1804686473635222 vs 1.1804686473635222; zeros 0
+RF|H1: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H1: Brier (unscaled) recomputed,True,
+RF|H1: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H1: Shot AP = sklearn,True,
+"RF|H1: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H2: strict log loss independently recomputed,True,1.0754861343117395 vs 1.0754861343117397; zeros 0
+RF|H2: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H2: Brier (unscaled) recomputed,True,
+RF|H2: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H2: Shot AP = sklearn,True,
+"RF|H2: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H5: strict log loss independently recomputed,True,inf vs inf; zeros 2
+RF|H5: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H5: Brier (unscaled) recomputed,True,
+RF|H5: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H5: Shot AP = sklearn,True,
+"RF|H5: probabilities valid (finite, >= 0, rows sum to 1)",True,
+NB|H1: strict log loss independently recomputed,True,1.1585019798141116 vs 1.1585019798141116; zeros 0
+NB|H1: clipped log loss = sklearn.metrics.log_loss,True,
+NB|H1: Brier (unscaled) recomputed,True,
+NB|H1: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+NB|H1: Shot AP = sklearn,True,
+"NB|H1: probabilities valid (finite, >= 0, rows sum to 1)",True,
+NB|H2: strict log loss independently recomputed,True,1.1902389520902301 vs 1.19023895209023; zeros 0
+NB|H2: clipped log loss = sklearn.metrics.log_loss,True,
+NB|H2: Brier (unscaled) recomputed,True,
+NB|H2: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+NB|H2: Shot AP = sklearn,True,
+"NB|H2: probabilities valid (finite, >= 0, rows sum to 1)",True,
+NB|H5: strict log loss independently recomputed,True,1.2810019085721207 vs 1.2810019085721207; zeros 0
+NB|H5: clipped log loss = sklearn.metrics.log_loss,True,
+NB|H5: Brier (unscaled) recomputed,True,
+NB|H5: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+NB|H5: Shot AP = sklearn,True,
+"NB|H5: probabilities valid (finite, >= 0, rows sum to 1)",True,
+hist:frequency: strict log loss independently recomputed,True,1.596176755792466 vs 1.596176755792466; zeros 0
+hist:frequency: clipped log loss = sklearn.metrics.log_loss,True,
+hist:frequency: Brier (unscaled) recomputed,True,
+hist:frequency: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+hist:frequency: Shot AP = sklearn,True,
+"hist:frequency: probabilities valid (finite, >= 0, rows sum to 1)",True,
+hist:markov1: strict log loss independently recomputed,True,1.1585019751961265 vs 1.1585019751961263; zeros 0
+hist:markov1: clipped log loss = sklearn.metrics.log_loss,True,
+hist:markov1: Brier (unscaled) recomputed,True,
+hist:markov1: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+hist:markov1: Shot AP = sklearn,True,
+"hist:markov1: probabilities valid (finite, >= 0, rows sum to 1)",True,
+hist:markov2: strict log loss independently recomputed,True,1.0680735403493773 vs 1.0680735403493773; zeros 0
+hist:markov2: clipped log loss = sklearn.metrics.log_loss,True,
+hist:markov2: Brier (unscaled) recomputed,True,
+hist:markov2: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+hist:markov2: Shot AP = sklearn,True,
+"hist:markov2: probabilities valid (finite, >= 0, rows sum to 1)",True,
+MARKOV|H2 historical rule: strict log loss independently recomputed,True,1.0680735403493773 vs 1.0680735403493773; zeros 0
+MARKOV|H2 historical rule: clipped log loss = sklearn.metrics.log_loss,True,
+MARKOV|H2 historical rule: Brier (unscaled) recomputed,True,
+MARKOV|H2 historical rule: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+MARKOV|H2 historical rule: Shot AP = sklearn,True,
+"MARKOV|H2 historical rule: probabilities valid (finite, >= 0, rows sum to 1)",True,
+hist:logistic_F0: strict log loss independently recomputed,True,1.1585044243438112 vs 1.1585044243438112; zeros 0
+hist:logistic_F0: clipped log loss = sklearn.metrics.log_loss,True,
+hist:logistic_F0: Brier (unscaled) recomputed,True,
+hist:logistic_F0: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+hist:logistic_F0: Shot AP = sklearn,True,
+"hist:logistic_F0: probabilities valid (finite, >= 0, rows sum to 1)",True,
+hist:MLR-H5: strict log loss independently recomputed,True,1.1029695266300397 vs 1.1029695266300397; zeros 0
+hist:MLR-H5: clipped log loss = sklearn.metrics.log_loss,True,
+hist:MLR-H5: Brier (unscaled) recomputed,True,
+hist:MLR-H5: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+hist:MLR-H5: Shot AP = sklearn,True,
+"hist:MLR-H5: probabilities valid (finite, >= 0, rows sum to 1)",True,
+MLP|H5 seed1: strict log loss independently recomputed,True,1.052152960360642 vs 1.052152960360642; zeros 0
+MLP|H5 seed1: clipped log loss = sklearn.metrics.log_loss,True,
+MLP|H5 seed1: Brier (unscaled) recomputed,True,
+MLP|H5 seed1: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+MLP|H5 seed1: Shot AP = sklearn,True,
+"MLP|H5 seed1: probabilities valid (finite, >= 0, rows sum to 1)",True,
+MLP|H5 seed2: strict log loss independently recomputed,True,1.0525790908845178 vs 1.0525790908845178; zeros 0
+MLP|H5 seed2: clipped log loss = sklearn.metrics.log_loss,True,
+MLP|H5 seed2: Brier (unscaled) recomputed,True,
+MLP|H5 seed2: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+MLP|H5 seed2: Shot AP = sklearn,True,
+"MLP|H5 seed2: probabilities valid (finite, >= 0, rows sum to 1)",True,
+LSTM|H5 seed1: strict log loss independently recomputed,True,1.0512180060736094 vs 1.0512180060736094; zeros 0
+LSTM|H5 seed1: clipped log loss = sklearn.metrics.log_loss,True,
+LSTM|H5 seed1: Brier (unscaled) recomputed,True,
+LSTM|H5 seed1: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+LSTM|H5 seed1: Shot AP = sklearn,True,
+"LSTM|H5 seed1: probabilities valid (finite, >= 0, rows sum to 1)",True,
+LSTM|H5 seed2: strict log loss independently recomputed,True,1.0513443429464664 vs 1.0513443429464664; zeros 0
+LSTM|H5 seed2: clipped log loss = sklearn.metrics.log_loss,True,
+LSTM|H5 seed2: Brier (unscaled) recomputed,True,
+LSTM|H5 seed2: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+LSTM|H5 seed2: Shot AP = sklearn,True,
+"LSTM|H5 seed2: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H5 seed1: strict log loss independently recomputed,True,inf vs inf; zeros 1
+RF|H5 seed1: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H5 seed1: Brier (unscaled) recomputed,True,
+RF|H5 seed1: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H5 seed1: Shot AP = sklearn,True,
+"RF|H5 seed1: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H5 seed2: strict log loss independently recomputed,True,inf vs inf; zeros 1
+RF|H5 seed2: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H5 seed2: Brier (unscaled) recomputed,True,
+RF|H5 seed2: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H5 seed2: Shot AP = sklearn,True,
+"RF|H5 seed2: probabilities valid (finite, >= 0, rows sum to 1)",True,
+MLP|H1 seed1: strict log loss independently recomputed,True,1.1589469077643717 vs 1.1589469077643717; zeros 0
+MLP|H1 seed1: clipped log loss = sklearn.metrics.log_loss,True,
+MLP|H1 seed1: Brier (unscaled) recomputed,True,
+MLP|H1 seed1: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+MLP|H1 seed1: Shot AP = sklearn,True,
+"MLP|H1 seed1: probabilities valid (finite, >= 0, rows sum to 1)",True,
+MLP|H1 seed2: strict log loss independently recomputed,True,1.159076671898112 vs 1.159076671898112; zeros 0
+MLP|H1 seed2: clipped log loss = sklearn.metrics.log_loss,True,
+MLP|H1 seed2: Brier (unscaled) recomputed,True,
+MLP|H1 seed2: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+MLP|H1 seed2: Shot AP = sklearn,True,
+"MLP|H1 seed2: probabilities valid (finite, >= 0, rows sum to 1)",True,
+MLP|H2 seed1: strict log loss independently recomputed,True,1.068932620339801 vs 1.068932620339801; zeros 0
+MLP|H2 seed1: clipped log loss = sklearn.metrics.log_loss,True,
+MLP|H2 seed1: Brier (unscaled) recomputed,True,
+MLP|H2 seed1: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+MLP|H2 seed1: Shot AP = sklearn,True,
+"MLP|H2 seed1: probabilities valid (finite, >= 0, rows sum to 1)",True,
+MLP|H2 seed2: strict log loss independently recomputed,True,1.0691647286724832 vs 1.0691647286724832; zeros 0
+MLP|H2 seed2: clipped log loss = sklearn.metrics.log_loss,True,
+MLP|H2 seed2: Brier (unscaled) recomputed,True,
+MLP|H2 seed2: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+MLP|H2 seed2: Shot AP = sklearn,True,
+"MLP|H2 seed2: probabilities valid (finite, >= 0, rows sum to 1)",True,
+LSTM|H1 seed1: strict log loss independently recomputed,True,1.159280872026115 vs 1.159280872026115; zeros 0
+LSTM|H1 seed1: clipped log loss = sklearn.metrics.log_loss,True,
+LSTM|H1 seed1: Brier (unscaled) recomputed,True,
+LSTM|H1 seed1: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+LSTM|H1 seed1: Shot AP = sklearn,True,
+"LSTM|H1 seed1: probabilities valid (finite, >= 0, rows sum to 1)",True,
+LSTM|H1 seed2: strict log loss independently recomputed,True,1.159609718371251 vs 1.159609718371251; zeros 0
+LSTM|H1 seed2: clipped log loss = sklearn.metrics.log_loss,True,
+LSTM|H1 seed2: Brier (unscaled) recomputed,True,
+LSTM|H1 seed2: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+LSTM|H1 seed2: Shot AP = sklearn,True,
+"LSTM|H1 seed2: probabilities valid (finite, >= 0, rows sum to 1)",True,
+LSTM|H2 seed1: strict log loss independently recomputed,True,1.0691035597010519 vs 1.069103559701052; zeros 0
+LSTM|H2 seed1: clipped log loss = sklearn.metrics.log_loss,True,
+LSTM|H2 seed1: Brier (unscaled) recomputed,True,
+LSTM|H2 seed1: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+LSTM|H2 seed1: Shot AP = sklearn,True,
+"LSTM|H2 seed1: probabilities valid (finite, >= 0, rows sum to 1)",True,
+LSTM|H2 seed2: strict log loss independently recomputed,True,1.0687712507859803 vs 1.0687712507859803; zeros 0
+LSTM|H2 seed2: clipped log loss = sklearn.metrics.log_loss,True,
+LSTM|H2 seed2: Brier (unscaled) recomputed,True,
+LSTM|H2 seed2: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+LSTM|H2 seed2: Shot AP = sklearn,True,
+"LSTM|H2 seed2: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H1 seed1: strict log loss independently recomputed,True,1.1816532752456848 vs 1.1816532752456848; zeros 0
+RF|H1 seed1: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H1 seed1: Brier (unscaled) recomputed,True,
+RF|H1 seed1: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H1 seed1: Shot AP = sklearn,True,
+"RF|H1 seed1: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H1 seed2: strict log loss independently recomputed,True,1.1826857995599376 vs 1.1826857995599376; zeros 0
+RF|H1 seed2: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H1 seed2: Brier (unscaled) recomputed,True,
+RF|H1 seed2: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H1 seed2: Shot AP = sklearn,True,
+"RF|H1 seed2: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H2 seed1: strict log loss independently recomputed,True,1.075589436513617 vs 1.075589436513617; zeros 0
+RF|H2 seed1: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H2 seed1: Brier (unscaled) recomputed,True,
+RF|H2 seed1: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H2 seed1: Shot AP = sklearn,True,
+"RF|H2 seed1: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H2 seed2: strict log loss independently recomputed,True,1.075948556913167 vs 1.075948556913167; zeros 0
+RF|H2 seed2: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H2 seed2: Brier (unscaled) recomputed,True,
+RF|H2 seed2: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H2 seed2: Shot AP = sklearn,True,
+"RF|H2 seed2: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H1 mix_uniform: strict log loss independently recomputed,True,1.1804689420025998 vs 1.1804689420025998; zeros 0
+RF|H1 mix_uniform: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H1 mix_uniform: Brier (unscaled) recomputed,True,
+RF|H1 mix_uniform: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H1 mix_uniform: Shot AP = sklearn,True,
+"RF|H1 mix_uniform: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H1 mix_prior: strict log loss independently recomputed,True,1.1804688424734 vs 1.1804688424734; zeros 0
+RF|H1 mix_prior: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H1 mix_prior: Brier (unscaled) recomputed,True,
+RF|H1 mix_prior: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H1 mix_prior: Shot AP = sklearn,True,
+"RF|H1 mix_prior: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H1 leaf_dirichlet: strict log loss independently recomputed,True,1.1804687017016569 vs 1.1804687017016569; zeros 0
+RF|H1 leaf_dirichlet: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H1 leaf_dirichlet: Brier (unscaled) recomputed,True,
+RF|H1 leaf_dirichlet: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H1 leaf_dirichlet: Shot AP = sklearn,True,
+"RF|H1 leaf_dirichlet: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H1 leaf_laplace: strict log loss independently recomputed,True,1.1805824485725218 vs 1.1805824485725218; zeros 0
+RF|H1 leaf_laplace: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H1 leaf_laplace: Brier (unscaled) recomputed,True,
+RF|H1 leaf_laplace: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H1 leaf_laplace: Shot AP = sklearn,True,
+"RF|H1 leaf_laplace: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H1 reselect_mix1e-6: strict log loss independently recomputed,True,1.158641029589613 vs 1.158641029589613; zeros 0
+RF|H1 reselect_mix1e-6: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H1 reselect_mix1e-6: Brier (unscaled) recomputed,True,
+RF|H1 reselect_mix1e-6: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H1 reselect_mix1e-6: Shot AP = sklearn,True,
+"RF|H1 reselect_mix1e-6: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H2 mix_uniform: strict log loss independently recomputed,True,1.0754862633915565 vs 1.0754862633915565; zeros 0
+RF|H2 mix_uniform: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H2 mix_uniform: Brier (unscaled) recomputed,True,
+RF|H2 mix_uniform: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H2 mix_uniform: Shot AP = sklearn,True,
+"RF|H2 mix_uniform: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H2 mix_prior: strict log loss independently recomputed,True,1.0754863268192605 vs 1.0754863268192605; zeros 0
+RF|H2 mix_prior: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H2 mix_prior: Brier (unscaled) recomputed,True,
+RF|H2 mix_prior: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H2 mix_prior: Shot AP = sklearn,True,
+"RF|H2 mix_prior: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H2 leaf_dirichlet: strict log loss independently recomputed,True,1.0754866014982805 vs 1.0754866014982805; zeros 0
+RF|H2 leaf_dirichlet: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H2 leaf_dirichlet: Brier (unscaled) recomputed,True,
+RF|H2 leaf_dirichlet: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H2 leaf_dirichlet: Shot AP = sklearn,True,
+"RF|H2 leaf_dirichlet: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H2 leaf_laplace: strict log loss independently recomputed,True,1.0764586677181116 vs 1.0764586677181116; zeros 0
+RF|H2 leaf_laplace: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H2 leaf_laplace: Brier (unscaled) recomputed,True,
+RF|H2 leaf_laplace: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H2 leaf_laplace: Shot AP = sklearn,True,
+"RF|H2 leaf_laplace: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H2 reselect_mix1e-6: strict log loss independently recomputed,True,1.0680514535814385 vs 1.0680514535814385; zeros 0
+RF|H2 reselect_mix1e-6: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H2 reselect_mix1e-6: Brier (unscaled) recomputed,True,
+RF|H2 reselect_mix1e-6: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H2 reselect_mix1e-6: Shot AP = sklearn,True,
+"RF|H2 reselect_mix1e-6: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H5 mix_uniform: strict log loss independently recomputed,True,1.0718332483125392 vs 1.0718332483125392; zeros 0
+RF|H5 mix_uniform: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H5 mix_uniform: Brier (unscaled) recomputed,True,
+RF|H5 mix_uniform: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H5 mix_uniform: Shot AP = sklearn,True,
+"RF|H5 mix_uniform: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H5 mix_prior: strict log loss independently recomputed,True,1.0718383200364807 vs 1.0718383200364807; zeros 0
+RF|H5 mix_prior: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H5 mix_prior: Brier (unscaled) recomputed,True,
+RF|H5 mix_prior: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H5 mix_prior: Shot AP = sklearn,True,
+"RF|H5 mix_prior: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H5 leaf_dirichlet: strict log loss independently recomputed,True,1.0718316207818832 vs 1.0718316207818832; zeros 0
+RF|H5 leaf_dirichlet: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H5 leaf_dirichlet: Brier (unscaled) recomputed,True,
+RF|H5 leaf_dirichlet: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H5 leaf_dirichlet: Shot AP = sklearn,True,
+"RF|H5 leaf_dirichlet: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H5 leaf_laplace: strict log loss independently recomputed,True,1.0801789054729856 vs 1.0801789054729856; zeros 0
+RF|H5 leaf_laplace: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H5 leaf_laplace: Brier (unscaled) recomputed,True,
+RF|H5 leaf_laplace: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H5 leaf_laplace: Shot AP = sklearn,True,
+"RF|H5 leaf_laplace: probabilities valid (finite, >= 0, rows sum to 1)",True,
+RF|H5 reselect_mix1e-6: strict log loss independently recomputed,True,1.0526789768549791 vs 1.0526789768549791; zeros 0
+RF|H5 reselect_mix1e-6: clipped log loss = sklearn.metrics.log_loss,True,
+RF|H5 reselect_mix1e-6: Brier (unscaled) recomputed,True,
+RF|H5 reselect_mix1e-6: accuracy / macro-F1 / weighted-F1 = sklearn,True,
+RF|H5 reselect_mix1e-6: Shot AP = sklearn,True,
+"RF|H5 reselect_mix1e-6: probabilities valid (finite, >= 0, rows sum to 1)",True,
+model_comparison.csv has 22 primary configurations,True,22
+MLP-H1 fold 0: validation rows = manifest fold rows,True,
+MLP-H1 fold 0: selected candidate minimises pooled inner log loss,True,"selected H (index 7), argmin index 7, 1.1585831472512342"
+MLP-H1 fold 1: validation rows = manifest fold rows,True,
+MLP-H1 fold 1: selected candidate minimises pooled inner log loss,True,"selected H (index 7), argmin index 7, 1.15989839242334"
+MLP-H1 fold 2: validation rows = manifest fold rows,True,
+MLP-H1 fold 2: selected candidate minimises pooled inner log loss,True,"selected H (index 7), argmin index 7, 1.1581075319485283"
+MLP-H1 fold 3: validation rows = manifest fold rows,True,
+MLP-H1 fold 3: selected candidate minimises pooled inner log loss,True,"selected H (index 7), argmin index 7, 1.1593649140676487"
+MLP-H1 fold 4: validation rows = manifest fold rows,True,
+MLP-H1 fold 4: selected candidate minimises pooled inner log loss,True,"selected A (index 0), argmin index 0, 1.1596526827758806"
+MLP-H2 fold 0: validation rows = manifest fold rows,True,
+MLP-H2 fold 0: selected candidate minimises pooled inner log loss,True,"selected F (index 5), argmin index 5, 1.0688076013238414"
+MLP-H2 fold 1: validation rows = manifest fold rows,True,
+MLP-H2 fold 1: selected candidate minimises pooled inner log loss,True,"selected B (index 1), argmin index 1, 1.070387942376432"
+MLP-H2 fold 2: validation rows = manifest fold rows,True,
+MLP-H2 fold 2: selected candidate minimises pooled inner log loss,True,"selected F (index 5), argmin index 5, 1.068604421920884"
+MLP-H2 fold 3: validation rows = manifest fold rows,True,
+MLP-H2 fold 3: selected candidate minimises pooled inner log loss,True,"selected F (index 5), argmin index 5, 1.0692448380043724"
+MLP-H2 fold 4: validation rows = manifest fold rows,True,
+MLP-H2 fold 4: selected candidate minimises pooled inner log loss,True,"selected E (index 4), argmin index 4, 1.0696372105039813"
+LSTM-H1 fold 0: validation rows = manifest fold rows,True,
+LSTM-H1 fold 0: selected candidate minimises pooled inner log loss,True,"selected A (index 0), argmin index 0, 1.158769500236277"
+LSTM-H1 fold 1: validation rows = manifest fold rows,True,
+LSTM-H1 fold 1: selected candidate minimises pooled inner log loss,True,"selected H (index 7), argmin index 7, 1.160067272957444"
+LSTM-H1 fold 2: validation rows = manifest fold rows,True,
+LSTM-H1 fold 2: selected candidate minimises pooled inner log loss,True,"selected H (index 7), argmin index 7, 1.1582986139666278"
+LSTM-H1 fold 3: validation rows = manifest fold rows,True,
+LSTM-H1 fold 3: selected candidate minimises pooled inner log loss,True,"selected A (index 0), argmin index 0, 1.1594610472140419"
+LSTM-H1 fold 4: validation rows = manifest fold rows,True,
+LSTM-H1 fold 4: selected candidate minimises pooled inner log loss,True,"selected A (index 0), argmin index 0, 1.1597206003865599"
+LSTM-H2 fold 0: validation rows = manifest fold rows,True,
+LSTM-H2 fold 0: selected candidate minimises pooled inner log loss,True,"selected F (index 5), argmin index 5, 1.0686021519367934"
+LSTM-H2 fold 1: validation rows = manifest fold rows,True,
+LSTM-H2 fold 1: selected candidate minimises pooled inner log loss,True,"selected F (index 5), argmin index 5, 1.070726804034383"
+LSTM-H2 fold 2: validation rows = manifest fold rows,True,
+LSTM-H2 fold 2: selected candidate minimises pooled inner log loss,True,"selected F (index 5), argmin index 5, 1.0686470168737376"
+LSTM-H2 fold 3: validation rows = manifest fold rows,True,
+LSTM-H2 fold 3: selected candidate minimises pooled inner log loss,True,"selected F (index 5), argmin index 5, 1.0697537856025288"
+LSTM-H2 fold 4: validation rows = manifest fold rows,True,
+LSTM-H2 fold 4: selected candidate minimises pooled inner log loss,True,"selected F (index 5), argmin index 5, 1.0696591085674074"
+RF-H1 fold 0: validation rows = manifest fold rows,True,
+RF-H1 fold 0: selected candidate minimises pooled inner log loss,True,"selected A (index 0), argmin index 0, 1.1801736789009716"
+RF-H1 fold 1: validation rows = manifest fold rows,True,
+RF-H1 fold 1: selected candidate minimises pooled inner log loss,True,"selected A (index 0), argmin index 0, 1.1838859963378636"
+RF-H1 fold 2: validation rows = manifest fold rows,True,
+RF-H1 fold 2: selected candidate minimises pooled inner log loss,True,"selected A (index 0), argmin index 0, 1.18142690151605"
+RF-H1 fold 3: validation rows = manifest fold rows,True,
+RF-H1 fold 3: selected candidate minimises pooled inner log loss,True,"selected A (index 0), argmin index 0, 1.1819456209280141"
+RF-H1 fold 4: validation rows = manifest fold rows,True,
+RF-H1 fold 4: selected candidate minimises pooled inner log loss,True,"selected A (index 0), argmin index 0, 1.1822726947062792"
+RF-H2 fold 0: validation rows = manifest fold rows,True,
+RF-H2 fold 0: selected candidate minimises pooled inner log loss,True,"selected D (index 3), argmin index 3, 1.0764968668343111"
+RF-H2 fold 1: validation rows = manifest fold rows,True,
+RF-H2 fold 1: selected candidate minimises pooled inner log loss,True,"selected D (index 3), argmin index 3, 1.0777049434724393"
+RF-H2 fold 2: validation rows = manifest fold rows,True,
+RF-H2 fold 2: selected candidate minimises pooled inner log loss,True,"selected D (index 3), argmin index 3, 1.0775704556098376"
+RF-H2 fold 3: validation rows = manifest fold rows,True,
+RF-H2 fold 3: selected candidate minimises pooled inner log loss,True,"selected D (index 3), argmin index 3, 1.0766703781902476"
+RF-H2 fold 4: validation rows = manifest fold rows,True,
+RF-H2 fold 4: selected candidate minimises pooled inner log loss,True,"selected D (index 3), argmin index 3, 1.0780773558557284"
+leakage: every MLP/LSTM/RF H1/H2 fit uses exactly the allowed matches (outer fold and held inner fold excluded),True,"1050 fits, 0 violations"
+selection FREQ_H1: no hyperparameter (closed form),True,
+selection MARKOVHIST_H2: chosen value minimises inner log loss in all folds,True,"[(0.1, 0.1), (0.1, 0.1), (0.3, 0.3), (0.1, 0.1), (0.1, 0.1)]"
+selection MARKOV_H1: chosen value minimises inner log loss in all folds,True,"[(0.3, 0.3), (0.3, 0.3), (0.3, 0.3), (0.3, 0.3), (0.3, 0.3)]"
+selection MARKOV_H2: chosen value minimises inner log loss in all folds,True,"[(0.1, 0.1), (0.1, 0.1), (0.1, 0.1), (0.1, 0.1), (0.1, 0.1)]"
+selection MARKOV_H5: chosen value minimises inner log loss in all folds,True,"[(0.1, 0.1), (0.1, 0.1), (0.1, 0.1), (0.1, 0.1), (0.1, 0.1)]"
+selection MLR_H1: chosen value minimises inner log loss in all folds,True,"[(10.0, 10.0), (10.0, 10.0), (10.0, 10.0), (10.0, 10.0), (10.0, 10.0)]"
+selection MLR_H2: chosen value minimises inner log loss in all folds,True,"[(10.0, 10.0), (10.0, 10.0), (10.0, 10.0), (10.0, 10.0), (10.0, 10.0)]"
+selection MLR_H5: chosen value minimises inner log loss in all folds,True,"[(10.0, 10.0), (1.0, 1.0), (1.0, 1.0), (1.0, 1.0), (10.0, 10.0)]"
+selection NB_H1: chosen value minimises inner log loss in all folds,True,"[(0.3, 0.3), (0.3, 0.3), (0.3, 0.3), (0.3, 0.3), (0.3, 0.3)]"
+selection NB_H2: chosen value minimises inner log loss in all folds,True,"[(0.3, 0.3), (0.3, 0.3), (0.3, 0.3), (0.3, 0.3), (0.3, 0.3)]"
+selection NB_H5: chosen value minimises inner log loss in all folds,True,"[(0.3, 0.3), (1.0, 1.0), (1.0, 1.0), (1.0, 1.0), (0.3, 0.3)]"
+"bootstrap LSTM|H5 vs XGB|H5: point exact, CI within 1e-4 of an independent 4000-replicate bootstrap",True,"point -0.000383822 vs -0.000383822; CI (-0.000677329, -8.29333e-05) vs (-0.000690134, -8.8471e-05)"
+"bootstrap RF|H5 reselect_mix1e-6 vs XGB|H5: point exact, CI within 1e-4 of an independent 4000-replicate bootstrap",True,"point 0.000829686 vs 0.000829686; CI (0.000544342, 0.00110132) vs (0.000563247, 0.00109911)"
+"bootstrap MARKOV|H5 vs MARKOV|H2: point exact, CI within 1e-4 of an independent 4000-replicate bootstrap",True,"point -0.000923669 vs -0.000923669; CI (-0.00171724, -0.000104581) vs (-0.00171083, -0.000193661)"
+integrity: historical_result_dirs: every pre-audit entry unchanged; only audit-created entries added,True,changed []; added []
+integrity: data_files: every pre-audit entry unchanged; only audit-created entries added,True,changed []; added []
+integrity: config_files: every pre-audit entry unchanged; only audit-created entries added,True,changed []; added ['configs/unified_benchmark_audit_v1.yaml']
+integrity: development_raw_files: every pre-audit entry unchanged; only audit-created entries added,True,changed []; added []

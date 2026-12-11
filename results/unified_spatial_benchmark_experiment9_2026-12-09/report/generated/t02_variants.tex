@@ -1,0 +1,31 @@
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{l>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{2.7cm}}
+\caption{Model-variant inventory (table 2).}\label{tab:variants}\\
+\toprule
+variant & family & definition & status \\
+\midrule
+\endfirsthead
+\toprule
+variant & family & definition & status \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+FREQ & Empirical Frequency & unconditional class frequency p\_k = (N\_k + 1)/(N + K) & canonical \\
+MARKOV & Markov Chain & order-(w-1) back-off Markov chain on H\_w (unified benchmark) & canonical \\
+SMARKOV & Markov Chain & spatially conditioned back-off Markov chain P(e\_{t+1} | H\_w, q(s\_t)) & adapted \\
+MLR & Multinomial Logistic Regression & softmax regression on [one-hot(H\_w); phi(s\_t)] & canonical \\
+XGB & XGBoost & multi:softprob gradient-boosted trees on [one-hot(H\_w); s\_t] & canonical \\
+MLP & Multilayer Perceptron & MLP [128, 64] on [one-hot(H\_w); phi(s\_t)] & canonical \\
+LSTM & Long Short-Term Memory & late fusion: u\_t = [LSTM(H\_w); phi(s\_t)] $\to$ 64 ReLU $\to$ 15 logits & canonical \\
+FusionHead & Long Short-Term Memory & the LSTM-fusion classification head on phi(s\_t) alone (no sequence branch; NOT an LSTM) & adapted \\
+RF-orig & Random Forest & 200-tree random forest, unsmoothed leaf-frequency probabilities & canonical \\
+RF-mix & Random Forest & same forest, p = (1 - lambda) p\_RF + lambda pi (lambda by OOB, training only) & canonical \\
+NB & Naive Bayes & categorical naive Bayes on H\_w (unified benchmark) & canonical \\
+HNB-hist & Naive Bayes & hybrid NB: categorical history + histogram / categorical spatial likelihoods & adapted \\
+HNB-gauss & Naive Bayes & hybrid NB with Gaussian continuous likelihoods (sensitivity variant) & adapted \\
+HNB-hist-T & Naive Bayes & HNB-hist with temperature scaling p $\sim$ exp(z / T); T fitted on the inner-CV out-of-fold predictions (training only). Registered after the fold-0 smoke run showed severe over-confidence (calibration variant) & adapted \\
+HNB-gauss-T & Naive Bayes & HNB-gauss with the same inner-CV temperature scaling & adapted \\
+HMM & Hidden Markov Model & categorical HMM (8 states), windowed forward filtering over H\_w; optional zone emission (S-DISC-ZONE) & exploratory\_adapted \\
+\end{longtable}
+}

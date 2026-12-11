@@ -1,0 +1,5 @@
+# Result files whose SHA-256 checksums are recorded with CRLF line endings in the
+# experiment reproducibility manifests: store them byte-for-byte.
+results/spatial_features_experiment8_2026-12-08/spatial_feature_registry.csv -text
+results/unified_spatial_benchmark_experiment9_2026-12-09/performance/eta_history.csv -text
+results/unified_spatial_benchmark_experiment9_2026-12-09/performance/supervisor_samples.csv -text

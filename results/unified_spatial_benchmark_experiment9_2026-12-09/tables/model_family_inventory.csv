@@ -1,0 +1,10 @@
+family,status,notes,variants
+Empirical Frequency,canonical,unified benchmark FREQ (unconditional); re-used after verification,FREQ
+Hidden Markov Model,historical + exploratory_adapted,"historical HMMs (pilot / v2: filtered8 / scenarioD15 tasks, Tier A selection) NOT imported; canonical windowed-filtering HMM trained as an exploratory adapted family",HMM
+Long Short-Term Memory,canonical,6C LSTM (candidate F) + late-fusion head; 24 cells + 7 FusionHead,"LSTM, FusionHead"
+Markov Chain,canonical,unified MarkovBackoff on H1/H2/H5 (re-used); SMARKOV = adapted spatial version (S-DISC),"MARKOV, SMARKOV"
+Multilayer Perceptron,canonical,6B architecture (candidate F) with fused spatial input; 31 cells trained,MLP
+Multinomial Logistic Regression,canonical,"experiment-8 protocol; 14 cells re-used, 17 trained",MLR
+Naive Bayes,canonical,"categorical NB (unified, history only, re-used) + hybrid NB variants (adapted)","NB, HNB-hist, HNB-gauss, HNB-hist-T, HNB-gauss-T"
+Random Forest,canonical,exp. 7 candidate C; RF-orig and RF-mix from the same forests; 31 cells,"RF-orig, RF-mix"
+XGBoost,canonical,"experiment-8 protocol; 14 cells re-used, 17 trained",XGB

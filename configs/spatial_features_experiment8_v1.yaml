@@ -1,0 +1,108 @@
+# Experiment 8: incremental predictive value of StatsBomb 360 spatial features (registered 2026-12-08,
+# BEFORE any spatial model was trained or evaluated). New file; no existing configuration is edited.
+# Read by scripts/spatial_experiment8/*.py and copied into the result directory.
+experiment_name: spatial_features_experiment8_v1
+task_config: configs/actions15_360current_v1.yaml        # canonical task, used unchanged (loader refuses drift)
+evaluation_rows: results/unified_benchmark_audit_2026-12-07/canonical_evaluation_manifest.parquet   # 690,147 rows, 5 folds
+output_dir: results/spatial_features_experiment8_2026-12-08
+artefact_dir: data/interim/spatial_features_experiment8   # git-ignored: feature table, checkpoints, predictions
+
+features:
+  registry: src/spatial_experiment8/registry.py            # written to spatial_feature_registry.{csv,json}
+  version: spatial_features_experiment8_v1
+  coordinate_transform: {x_m: "x * 105 / 120", y_m: "y * 68 / 80"}   # nominal metres (declared approximation)
+  reference_point: annotated_event_location               # a_t; StatsBomb event `location`, actor-team frame
+  orientation: causal                                     # orientation_resolution.resolve_causal_orientations
+  team_identity: causal                                   # team_identity.resolve_match_team_identity(causal=True)
+  goalkeepers_in_player_sets: true                        # *_excl_gk diagnostics stored for a sensitivity check
+  radii_m: [5, 10, 15]
+
+# Experiment matrix (both families). window = number of observed event types incl. e_t (0 = no history).
+configurations:
+  H1:                {window: 1, groups: []}
+  H2:                {window: 2, groups: []}
+  H5:                {window: 5, groups: []}
+  S-GEO:             {window: 0, groups: [S-GEO]}
+  H1+S-ACTOR:        {window: 1, groups: [S-ACTOR]}
+  H1+S-LOCAL:        {window: 1, groups: [S-LOCAL]}
+  H1+S-DIRECTIONAL:  {window: 1, groups: [S-DIRECTIONAL]}
+  H1+S-SHAPE:        {window: 1, groups: [S-SHAPE]}
+  H1+S-VIS:          {window: 1, groups: [S-VIS]}
+  H1+S-GEO:          {window: 1, groups: [S-GEO]}
+  H2+S-GEO:          {window: 2, groups: [S-GEO]}
+  H5+S-GEO:          {window: 5, groups: [S-GEO]}
+  H5+S-VIS:          {window: 5, groups: [S-VIS]}
+  H5+S-GEO+S-VIS:    {window: 5, groups: [S-GEO, S-VIS]}
+# Execution order (priority: main comparisons first).
+order: [H1, H1+S-GEO, H5, H5+S-GEO, H2, H2+S-GEO, H1+S-ACTOR, H1+S-LOCAL, H1+S-DIRECTIONAL, H1+S-SHAPE,
+        H1+S-VIS, S-GEO, H5+S-VIS, H5+S-GEO+S-VIS]
+
+# ---------------------------------------------------------------------------------------------------
+# Hyperparameter protocol. Computational constraint (measured before registration, timing only):
+# ~0.39 s per boosting round on an inner-training set (8 threads); MLR ~0.1-0.2 s per L-BFGS
+# iteration. Experiment 5's 20-candidate search would need > 300 h for 14 spatial configurations,
+# so every configuration of a family gets the SAME, smaller tuning opportunity:
+#   XGBoost: one fixed candidate; the number of rounds is tuned by nested leave-one-inner-fold-out CV
+#            (4 lockstep inner boosters on the outer-training folds; pooled inner log loss; patience).
+#   MLR:     one fixed L2 strength C (no tuning; justified below), refit on the outer-training folds.
+# Both primary protocols are re-applied to the history-only baselines (matched protocol); historical
+# baselines are reported separately. Tuning-sensitivity arms (below) check that conclusions about the
+# spatial effect do not depend on the fixed choices.
+xgboost:
+  version: "3.1.3"
+  objective: multi:softprob
+  num_class: 15
+  tree_method: hist
+  nthread: 6                      # fixed (determinism of CPU hist depends on the thread count)
+  seed: 20261208
+  fixed: {subsample: 1.0, gamma: 0.0, reg_alpha: 0.0, max_bin: 256}
+  # theta_A: mid-grid values of experiment 5's space (no value at a grid edge); learning rate 0.2 as
+  # selected for XGB-H2 in experiment 5B; avoids the 2000-round cap that bound XGB-H5 at eta 0.1.
+  primary_candidate: {max_depth: 6, learning_rate: 0.2, min_child_weight: 20, reg_lambda: 10.0, colsample_bytree: 0.75}
+  max_rounds: 3000
+  patience: 50
+  # AMENDMENT 2026-12-08 17:25 (before any outer-fold prediction existed; reason: computational).
+  # Observed on the inner CV curve of XGB-H1 fold 0 only: the pooled inner log loss still decreased by
+  # ~1e-6 nats per 100 rounds at round 1,200, so a strict "any improvement resets patience" rule
+  # would run every configuration to the 3,000-round cap (~70 h). Patience now counts only
+  # improvements larger than min_delta; the selected number of rounds is still the argmin of the
+  # whole pooled inner curve. Rounds that change the inner log loss by < 1e-5 nats are not pursued.
+  min_delta: 1.0e-5
+  tuning_sensitivity:             # secondary arm, same nested CV, selection over 3 candidates
+    configurations: [H5, H5+S-GEO]
+    candidates:
+      - {max_depth: 6, learning_rate: 0.2, min_child_weight: 20, reg_lambda: 10.0, colsample_bytree: 0.75}   # theta_A
+      - {max_depth: 4, learning_rate: 0.2, min_child_weight: 1, reg_lambda: 100.0, colsample_bytree: 0.75}   # theta_B (exp. 5 XGB-H5 winner, eta 0.2)
+      - {max_depth: 8, learning_rate: 0.2, min_child_weight: 50, reg_lambda: 30.0, colsample_bytree: 0.5}    # theta_C
+mlr:
+  solver: LBFGSMLR                # scipy L-BFGS-B, sklearn's objective; float32 phase + float64 check/polish
+  # C = 10: in the unified benchmark's nested CV (grid 1e-4 ... 1e4) every one of the 15 history-only
+  # fold selections was C = 1 or C = 10, and their pooled inner log losses differ by <= 4e-6 nats
+  # (MLR_H5); with n ~ 5.5e5 rows the penalty ||W||^2/(2 C n) is negligible. Fixed a priori.
+  C: 10.0
+  gtol_float64: 1.0e-6            # convergence criterion (max-abs float64 gradient); non-converged fits are flagged
+  max_iter_float32: 3000
+  max_iter_float64: 3000
+  blas_threads: 2                 # VECLIB_MAXIMUM_THREADS of the MLR worker (runs concurrently with XGBoost)
+  tuning_sensitivity:
+    configurations: [H5, H5+S-GEO]
+    C_grid: [1.0, 10.0, 100.0]    # nested leave-one-inner-fold-out, pooled strict inner log loss, ties -> smaller C
+
+exploratory:                      # labelled exploratory; not part of the primary matrix
+  leave_one_group_out_of: H5+S-GEO+S-VIS    # XGBoost, primary protocol, if computationally feasible
+  goalkeeper_sensitivity: true    # S-LOCAL with goalkeepers excluded (H1+S-LOCAL-exclGK), XGBoost
+  complete_case_subset: true      # rows with a resolved snapshot orientation; all models re-scored on that subset
+
+evaluation:
+  primary_metric: strict_out_of_fold_log_loss   # natural log; evaluator src/unified_benchmark/evaluation.py
+  brier: unscaled multiclass (range [0, 2])     # same convention as the unified benchmark
+  bootstrap_replicates: 1000
+  bootstrap_seed: 7                              # same resampled matches as all canonical experiments
+  bootstrap_unit: match                          # paired; per-match sufficient statistics
+  probability_tolerance: 1.0e-9
+  multiple_comparisons: >-
+    The pre-specified confirmatory comparisons are H1 vs H1+S-GEO, H2 vs H2+S-GEO and H5 vs H5+S-GEO
+    (Holm correction over these three; family-wise alpha 0.05). Everything else is reported with
+    unadjusted 95% intervals and labelled descriptive.
+  permutation_importance: {repeats: 3, seed: 11, unit: feature group, within: outer validation fold}
+  shap: {method: xgboost pred_contribs (TreeSHAP), sample_rows: 20000, seed: 13, folds: outer validation (development only)}

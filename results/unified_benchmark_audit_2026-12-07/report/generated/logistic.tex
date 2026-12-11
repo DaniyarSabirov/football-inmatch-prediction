@@ -1,0 +1,16 @@
+The repository's logistic regression is \textbf{multinomial} (softmax over 15 classes). In scikit-learn~1.9 every
+solver except liblinear fits the multinomial loss for three or more classes, and liblinear is never used.
+\code{coef_} has one row per class: shapes $(15,15)$, $(15,31)$ and $(15,79)$ for H1, H2 and H5. A one-vs-rest
+model would instead fit 15 sigmoid models whose outputs do not sum to one. The objective is
+$\frac1N\sum_i-\ln p_{i,y_i}+\|W\|_F^2/(2CN)$, with the intercept unpenalised. An independent numpy gradient at the
+fitted parameters is $2\times10^{-13}$ (H1), $3\times10^{-12}$ (H2) and $4\times10^{-15}$ (H5). On H2, where the model is additive, a one-vs-rest fit differs substantially: raw sigmoid sums range from 0.73 to 1.81 and probabilities differ by up to 0.23.
+
+\textbf{Markov equivalence.} With H1 the model is saturated. As $C$ grows, converged fits approach the empirical
+transition matrix at a rate of about $1/C$: the maximum deviation is $5.8\times10^{-3}$ at $C=1$ and
+$1.7\times10^{-6}$ at $C=10^4$. For $C\ge10^5$ the solver does not converge, because 38 of the 225 transitions have
+zero training count and no finite maximum-likelihood estimate. Out of fold, MLR H1 and Markov H1 differ in mean log
+loss by $2.5\times10^{-6}$ nats and agree on every argmax decision. Individual probabilities still differ by up to
+0.0026, and per-row log losses on rare transitions by up to 1.82 nats. ``Identical'' is therefore correct only for
+the averaged metrics. The precise statement is that the two are reparametrisations of the same first-order model
+that differ through their regularisation. With H2, MLR is additive across positions and falls 0.045 nats behind
+the Markov chain and XGBoost.

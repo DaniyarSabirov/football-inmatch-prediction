@@ -1,0 +1,37 @@
+,count
+rows,690147
+snapshot orientation NORMAL (causal),671897
+snapshot orientation ROTATED_180 (causal; whole snapshot rotated),18213
+snapshot orientation UNCERTAIN (freeze-frame features missing),37
+orientation route: geometry (own record only),689758
+orientation route: causal kick-off own-half rule,332
+orientation route: earlier copy of the same snapshot,20
+orientation route: earlier-neighbour anchor,0
+event location missing,0
+"event location outside [0,120]x[0,80]",1
+rows with >= 1 freeze-frame point outside the pitch,80534
+freeze-frame points with invalid location,0
+rows with duplicate player coordinates (pairs < 1e-6 SB),159
+rows with 0 actor-flagged points,1
+rows with 2 actor-flagged points,17
+actor flag on a point resolved to the actor's team,687779
+actor flag on a point resolved to the OTHER team (borrowed snapshot),1882
+actor flag on an identity-UNRESOLVED point,448
+actor excluded via flag,687779
+actor excluded via location match (<= 1 SB unit),565
+actor not identifiable among teammates (none excluded),1766
+actor-flag point within 1e-3 SB of the event location,671491
+actor-flag point within 1 SB of the event location,681414
+actor-flag point > 5 SB from the event location,156
+rows with >= 1 identity-UNRESOLVED point,3484
+rows with >= 1 identity-corrected point (causal copy/goalkeeper rules),2950
+rows with > 10 visible teammates excl. actor (identity inconsistency),76
+rows with > 11 visible opponents (identity inconsistency),12
+rows with >= 2 goalkeeper flags,13
+visible-area polygon missing/invalid (incl. orientation-unresolved rows),37
+polygon vertices outside the pitch by > 1e-6 m,0
+actor outside its visible area,293
+degenerate teammate hull (1-2 points or collinear; area 0),10762
+degenerate opponent hull (area 0),10749
+no visible teammate (excl. actor),1091
+no visible opponent,1097

@@ -1,0 +1,17 @@
+code,family,family_code,description,history,continuous_spatial,discrete_spatial,needs_history,status,spatial_only_comparator,notes,reuse_sources
+FREQ,Empirical Frequency,FREQ,unconditional class frequency p_k = (N_k + 1)/(N + K),False,False,False,False,canonical,,unconditional by definition: no history and no spatial cell exists,
+MARKOV,Markov Chain,MARKOV,order-(w-1) back-off Markov chain on H_w (unified benchmark),True,False,False,True,canonical,,a count model over discrete contexts; continuous s_t has no count representation -> SMARKOV,unified_benchmark
+SMARKOV,Markov Chain,MARKOV,"spatially conditioned back-off Markov chain P(e_{t+1} | H_w, q(s_t))",True,False,True,False,adapted,,"uses discrete q(s_t) (S-DISC), not the continuous S-GEO representation",
+MLR,Multinomial Logistic Regression,MLR,softmax regression on [one-hot(H_w); phi(s_t)],True,True,False,False,canonical,,,experiment8
+XGB,XGBoost,XGB,multi:softprob gradient-boosted trees on [one-hot(H_w); s_t],True,True,False,False,canonical,,,experiment8
+MLP,Multilayer Perceptron,MLP,"MLP [128, 64] on [one-hot(H_w); phi(s_t)]",True,True,False,False,canonical,,,
+LSTM,Long Short-Term Memory,LSTM,late fusion: u_t = [LSTM(H_w); phi(s_t)] -> 64 ReLU -> 15 logits,True,True,False,True,canonical,FusionHead,without a sequence input there is no LSTM; spatial-only cells use FusionHead,
+FusionHead,Long Short-Term Memory,LSTM,the LSTM-fusion classification head on phi(s_t) alone (no sequence branch; NOT an LSTM),False,True,False,False,adapted,,,
+RF-orig,Random Forest,RF,"200-tree random forest, unsmoothed leaf-frequency probabilities",True,True,False,False,canonical,,,
+RF-mix,Random Forest,RF,"same forest, p = (1 - lambda) p_RF + lambda pi (lambda by OOB, training only)",True,True,False,False,canonical,,,
+NB,Naive Bayes,NB,categorical naive Bayes on H_w (unified benchmark),True,False,False,True,canonical,,categorical likelihoods only; continuous s_t requires the hybrid model -> HNB-hist / HNB-gauss,unified_benchmark
+HNB-hist,Naive Bayes,NB,hybrid NB: categorical history + histogram / categorical spatial likelihoods,True,True,False,False,adapted,,,
+HNB-gauss,Naive Bayes,NB,hybrid NB with Gaussian continuous likelihoods (sensitivity variant),True,True,False,False,adapted,,,
+HNB-hist-T,Naive Bayes,NB,HNB-hist with temperature scaling p ~ exp(z / T); T fitted on the inner-CV out-of-fold predictions (training only). Registered after the fold-0 smoke run showed severe over-confidence (calibration variant),True,True,False,False,adapted,,,
+HNB-gauss-T,Naive Bayes,NB,HNB-gauss with the same inner-CV temperature scaling,True,True,False,False,adapted,,,
+HMM,Hidden Markov Model,HMM,"categorical HMM (8 states), windowed forward filtering over H_w; optional zone emission (S-DISC-ZONE)",True,False,True,True,exploratory_adapted,,historical HMMs (pilot / v2) used another taxonomy and population and are never imported,

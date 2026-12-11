@@ -1,0 +1,37 @@
+{
+ "checks": [
+  {
+   "variant": "MLP",
+   "configuration": "H5+S-GEO",
+   "status": "checked",
+   "max_abs_diff_vs_stored": 0.0,
+   "max_abs_diff_probe_rows_after_mutation": 0.0,
+   "rows_mutated": 135423
+  },
+  {
+   "variant": "MLP",
+   "configuration": "H1+S-GEO+S-VIS",
+   "status": "checked",
+   "max_abs_diff_vs_stored": 0.0,
+   "max_abs_diff_probe_rows_after_mutation": 0.0,
+   "rows_mutated": 135423
+  },
+  {
+   "variant": "LSTM",
+   "configuration": "H5+S-GEO",
+   "status": "checked",
+   "max_abs_diff_vs_stored": 0.0,
+   "max_abs_diff_probe_rows_after_mutation": 0.0,
+   "rows_mutated": 135423
+  },
+  {
+   "variant": "LSTM",
+   "configuration": "H1+S-GEO+S-VIS",
+   "status": "checked",
+   "max_abs_diff_vs_stored": 0.0,
+   "max_abs_diff_probe_rows_after_mutation": 0.0,
+   "rows_mutated": 135423
+  }
+ ],
+ "pass": true
+}

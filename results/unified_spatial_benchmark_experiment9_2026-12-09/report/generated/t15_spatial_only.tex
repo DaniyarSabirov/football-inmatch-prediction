@@ -1,0 +1,25 @@
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lrrrrrrrr}
+\caption{Spatial-only models (no history; table 15), strict log loss. Frequency baseline: 1.5962.}\label{tab:spatialonly}\\
+\toprule
+configuration & XGB & MLR & MLP & FusionHead & RF-mix & HNB-hist-T & HNB-gauss-T & SMARKOV \\
+\midrule
+\endfirsthead
+\toprule
+configuration & XGB & MLR & MLP & FusionHead & RF-mix & HNB-hist-T & HNB-gauss-T & SMARKOV \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+S-ACTOR & 1.5350 & 1.5489 & 1.5368 & 1.5381 & 1.5710 & 1.9699 & 1.9489 & -- \\
+S-DIRECTIONAL & 1.4681 & 1.5222 & 1.4657 & 1.4754 & 1.4779 & 1.6411 & 1.6843 & -- \\
+S-DISC-PRESS & -- & -- & -- & -- & -- & -- & -- & 1.5529 \\
+S-DISC-ZONE & -- & -- & -- & -- & -- & -- & -- & 1.5632 \\
+S-DISC-ZP & -- & -- & -- & -- & -- & -- & -- & 1.5189 \\
+S-GEO & 1.3791 & 1.4469 & 1.3774 & 1.3938 & 1.3899 & 2.1418 & 2.1931 & -- \\
+S-GEO+S-VIS & 1.3759 & 1.4442 & 1.3737 & 1.3918 & 1.3884 & 2.1525 & 2.2544 & -- \\
+S-LOCAL & 1.4815 & 1.5161 & 1.4828 & 1.4884 & 1.4896 & 1.9044 & 2.0321 & -- \\
+S-SHAPE & 1.4641 & 1.5152 & 1.4505 & 1.4707 & 1.4697 & 1.9158 & 1.8899 & -- \\
+S-VIS & 1.5339 & 1.5597 & 1.5331 & 1.5377 & 1.5388 & 1.5765 & $+\infty$ & -- \\
+\end{longtable}
+}

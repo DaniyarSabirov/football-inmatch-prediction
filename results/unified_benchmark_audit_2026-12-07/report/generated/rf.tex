@@ -1,0 +1,28 @@
+The infinite strict log loss of RF H5 is genuine. In outer fold~2 two rows receive probability exactly zero for
+the observed event. One is a Shot directly after an extra-time kick-off pass (window
+\code{<START>}$\times4$, Pass); the other is a Dribble after (Duel, Clearance, Pass, Pass, Pass). The Shot row has
+probability zero under all three seed replicates. In total, 2{,}414 of the 10{,}352{,}205 predicted probabilities
+are exactly zero, all in rare classes. No softmax model produces an exact zero; their smallest true-class
+probabilities are $6\times10^{-8}$ to $7\times10^{-6}$.
+
+\paragraph{Smoothing the selected forest.} Remedies are reported as \emph{separate model variants}, tuned only in
+inner cross-validation: uniform and prior mixtures, prior-centred leaf Dirichlet smoothing, and untuned Laplace
+leaf smoothing. Every tuned remedy selects the smallest smoothing on its grid, and this is structural. The forest
+of each fold was selected because its strict inner log loss was finite, so it has \emph{no} inner
+zero-probability rows. Inner data therefore cannot reward smoothing, and extending the grid down to $10^{-12}$
+moves the optimum to the new edge. The mixture remedy (log loss 1.07183) removes the $+\infty$ but leaves RF H5
+0.020 nats behind XGBoost H5.
+
+\paragraph{The selection rule is the cause (correction of an earlier draft).} Pooled \emph{strict} inner log loss
+assigns $+\infty$ to every candidate that produces a single inner zero, and these are exactly the deep forests.
+On H1 every candidate except the depth-8 forest is $+\infty$ in every fold. On H2 and H5 the four candidates E--H
+are $+\infty$ in all folds. As a diagnostic, a mixture $(1-\lambda)p+\lambda/K$ with $\lambda=10^{-6}$ fixed a
+priori was applied to \emph{all} candidates before inner selection. The inner CV then selects candidate F
+(\code{max_depth} 16, \code{max_features} 0.5) in all folds of H2 and H5. The choice is unchanged for every
+$\lambda\le10^{-4}$, using inner data only. Refitted on the outer-training folds, the variant reaches a strict log
+loss of 1.05268 on H5: $+0.00083$ vs XGBoost H5 (95\,\% CI $0.00056$ to $0.00110$) and level with MLP H5
+($+0.00001$, CI $-0.00039$ to $0.00038$). On H1 and H2 it is within 0.0002 nats of the Markov chain of the same
+order (1.15864 and 1.06805). The primary RF's deficit is therefore an artefact of strict selection for a model
+family that can output exact zeros, not a property of random forests on this task. Because this variant was
+designed after the primary results were known and refitted for one seed replicate only, it is reported as a
+labelled diagnostic; the unsmoothed RF with $+\infty$ remains the primary RF result.

@@ -1,0 +1,19 @@
+model,check,passed,detail
+frequency,"row identity (event_id, match_id, fold_id, y) vs canonical manifest",True,"{""event_id"": true, ""match_id"": true, ""fold_id"": true, ""y"": true}"
+markov1,"row identity (event_id, match_id, fold_id, y) vs canonical manifest",True,"{""event_id"": true, ""match_id"": true, ""fold_id"": true, ""y"": true}"
+markov2,"row identity (event_id, match_id, fold_id, y) vs canonical manifest",True,"{""event_id"": true, ""match_id"": true, ""fold_id"": true, ""y"": true}"
+logistic_F0,"row identity (event_id, match_id, fold_id, y) vs canonical manifest",True,"{""event_id"": true, ""match_id"": true, ""fold_id"": true, ""y"": true}"
+XGB-F0,"row identity (event_id, match_id, fold_id, y) vs canonical manifest",True,"{""event_id"": true, ""match_id"": true, ""fold_id"": true, ""y"": true}"
+XGB-H5,"row identity (event_id, match_id, fold_id, y) vs canonical manifest",True,"{""event_id"": true, ""match_id"": true, ""fold_id"": true, ""y"": true}"
+XGB-H2,"row identity (event_id, match_id, fold_id, y) vs canonical manifest",True,"{""event_id"": true, ""match_id"": true, ""fold_id"": true, ""y"": true}"
+MLR-H5,"row identity (event_id, match_id, fold_id, y) vs canonical manifest",True,"{""event_id"": true, ""match_id"": true, ""fold_id"": true, ""y"": true}"
+MLP-H5,"row identity (event_id, match_id, fold_id, y) vs canonical manifest",True,"{""event_id"": true, ""match_id"": true, ""fold_id"": true, ""y"": true}"
+LSTM-H5,"row identity (event_id, match_id, fold_id, y) vs canonical manifest",True,"{""event_id"": true, ""match_id"": true, ""fold_id"": true, ""y"": true}"
+RF-H5,"row identity (event_id, match_id, fold_id, y) vs canonical manifest",True,"{""event_id"": true, ""match_id"": true, ""fold_id"": true, ""y"": true}"
+XGB-F0,"re-prediction from stored model, all 5 folds (registry window H1)",True,max |diff| = 0.000e+00; bit-identical = True
+XGB-H5,"re-prediction from stored model, all 5 folds (registry window H5)",True,max |diff| = 0.000e+00; bit-identical = True
+XGB-H2,"re-prediction from stored model, all 5 folds (registry window H2)",True,max |diff| = 0.000e+00; bit-identical = True
+MLR-H5,"re-prediction from stored model, all 5 folds (softmax(x W^T + b), registry one-hot H5)",True,max |diff| = 0.000e+00; bit-identical = True
+MLP-H5,"re-prediction from stored model, all 5 folds (generic MLPw, 79 inputs)",True,max |diff| = 0.000e+00; bit-identical = True
+LSTM-H5,"re-prediction from stored model, all 5 folds (LSTMH5, windows of length 5)",True,max |diff| = 0.000e+00; bit-identical = True
+RF-H5,"re-prediction from stored model, all 5 folds (stored tree arrays, primary replicate)",True,max |diff| = 0.000e+00; bit-identical = True

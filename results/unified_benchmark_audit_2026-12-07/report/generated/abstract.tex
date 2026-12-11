@@ -1,0 +1,13 @@
+This report audits the next-event prediction experiments of the thesis project. It places eight model
+families (empirical frequency, Markov chain, multinomial logistic regression, XGBoost, multilayer perceptron,
+LSTM, random forest and categorical Naive Bayes) on one benchmark, with three event-history windows (H1, H2,
+H5). All 22 configurations are evaluated on the identical 690{,}147 rows of the canonical task
+\code{actions15_360current_v1}. Every configuration uses the same five match-grouped folds and nested inner
+cross-validation. The held-out final-test matches were not used. The evaluator reproduces all 77 historically
+reported values. Logistic regression is verified to be multinomial; on H1 it coincides with the first-order
+Markov chain. History matters: moving from H1 to H2 reduces the log loss by about 0.09~nats in every
+flexible family. The best H5 models (LSTM 1.0515, XGBoost 1.0518, MLP 1.0527) differ by at most 0.0012~nats.
+These differences are statistically detectable but practically negligible. The random forest's infinite strict
+log loss is genuine, caused by exact zero probabilities. Its 0.020-nat deficit is traced to the selection
+rule: re-selected under a small smoothing fixed a priori, it matches the MLP. Naive Bayes becomes
+over-confident as the window grows. The overall verdict is \emph{pass with limitations}.

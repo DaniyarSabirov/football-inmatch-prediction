@@ -1,0 +1,30 @@
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lrrrr}
+\caption{Training time (table 25; wall-clock seconds per fold fit, includes inner CV).}\label{tab:time}\\
+\toprule
+variant & source & fold fits & total (s) & mean per fold (s) \\
+\midrule
+\endfirsthead
+\toprule
+variant & source & fold fits & total (s) & mean per fold (s) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+FusionHead & exp9 & 35 & 2,657 & 76 \\
+HMM & exp9 & 30 & 3,568 & 119 \\
+HNB-gauss & exp9 & 155 & 12,041 & 78 \\
+HNB-gauss-T & exp9 & 155 & 12,051 & 78 \\
+HNB-hist & exp9 & 155 & 12,020 & 78 \\
+HNB-hist-T & exp9 & 155 & 12,032 & 78 \\
+LSTM & exp9 & 120 & 65,952 & 550 \\
+MLP & exp9 & 155 & 22,547 & 145 \\
+MLR & exp8 & 70 & 53,563 & 765 \\
+MLR & exp9 & 85 & 45,925 & 540 \\
+RF-mix & exp9 & 155 & 39,144 & 253 \\
+RF-orig & exp9 & 155 & 39,133 & 252 \\
+SMARKOV & exp9 & 60 & 777 & 13 \\
+XGB & exp8 & 70 & 34,005 & 486 \\
+XGB & exp9 & 85 & 31,167 & 367 \\
+\end{longtable}
+}

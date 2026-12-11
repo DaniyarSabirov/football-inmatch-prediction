@@ -1,0 +1,25 @@
+\begin{enumerate}
+\item \emph{Space matters, and its value is robust across model classes.} Under one protocol, every
+  discriminative family gains 0.076--0.159~nats (7--14\,\%) from the 360 snapshot of the current event.
+  The gain holds in every one of the 304 matches, and it survives:
+  \begin{itemize}
+  \item complete-case analysis;
+  \item alternative neural candidates and seeds;
+  \item a different choice of the RF smoothing weight.
+  \end{itemize}
+  Experiment~8's estimates for XGB and MLR ($+0.114$ and $+0.076$ at H5) are reproduced, and three further
+  families confirm them.
+\item \emph{Snapshot over history.} A single snapshot with the current event (H1+S-GEO) is worth more than
+  four additional past events. Beyond two events, history adds only about 0.005~nats once space is known.
+\item \emph{Model choice.} For this task MLP and XGBoost are equivalent within the bootstrap noise (0.9376
+  and 0.9387 nats), followed closely by the LSTM. The LSTM's recurrence over five events brings no
+  advantage once the snapshot is available. Linear-additive MLR leaves 0.088~nats on the table, so the
+  spatial signal is non-linear.
+\item \emph{Which spatial information.} Shape, directional and local-pressure geometry each carry most of
+  the signal, with large overlap between them. Visibility (S-VIS) is almost redundant given S-GEO.
+\item \emph{Generative models.} Naive Bayes does not scale to rich, correlated spatial descriptors, even
+  with temperature calibration. A coarse discrete state (zone and pressure) in a smoothed Markov chain does
+  capture part of the signal: about a quarter to a half of the XGB gain.
+\item \emph{Next step.} A single held-out evaluation of the selected configurations on the 83 final-test
+  matches, which requires the researcher's explicit approval.
+\end{enumerate}

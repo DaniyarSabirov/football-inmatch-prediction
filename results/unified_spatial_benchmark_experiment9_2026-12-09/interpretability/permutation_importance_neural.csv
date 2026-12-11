@@ -1,0 +1,13 @@
+method,variant,configuration,group,increase_strict_nll,sd_over_repeats,baseline_strict_nll,n_rows,seed,repeats
+"grouped permutation importance (outer folds, pooled)",MLP,H5+S-GEO+S-VIS,history,3.5817452256970697,0.005754043880615633,0.9375887202868719,690147,11,3
+"grouped permutation importance (outer folds, pooled)",MLP,H5+S-GEO+S-VIS,S-ACTOR,0.15376742413779024,0.000723696094554047,0.9375887202868719,690147,11,3
+"grouped permutation importance (outer folds, pooled)",MLP,H5+S-GEO+S-VIS,S-LOCAL,0.1167210542689923,0.00033333251111988387,0.9375887202868719,690147,11,3
+"grouped permutation importance (outer folds, pooled)",MLP,H5+S-GEO+S-VIS,S-DIRECTIONAL,0.02196653265019762,0.0002955730778880611,0.9375887202868719,690147,11,3
+"grouped permutation importance (outer folds, pooled)",MLP,H5+S-GEO+S-VIS,S-SHAPE,0.08084581745471513,7.30722437105395e-05,0.9375887202868719,690147,11,3
+"grouped permutation importance (outer folds, pooled)",MLP,H5+S-GEO+S-VIS,S-VIS,0.010239715567294971,0.00032257660319934235,0.9375887202868719,690147,11,3
+"grouped permutation importance (outer folds, pooled)",LSTM,H5+S-GEO+S-VIS,history,3.0674630416916258,0.0038695238388580847,0.9416896230210592,690147,11,3
+"grouped permutation importance (outer folds, pooled)",LSTM,H5+S-GEO+S-VIS,S-ACTOR,0.12355899710753593,0.0007431834904095936,0.9416896230210592,690147,11,3
+"grouped permutation importance (outer folds, pooled)",LSTM,H5+S-GEO+S-VIS,S-LOCAL,0.11566454093602492,0.0003289515936571192,0.9416896230210592,690147,11,3
+"grouped permutation importance (outer folds, pooled)",LSTM,H5+S-GEO+S-VIS,S-DIRECTIONAL,0.02110546718911525,8.711840247741628e-05,0.9416896230210592,690147,11,3
+"grouped permutation importance (outer folds, pooled)",LSTM,H5+S-GEO+S-VIS,S-SHAPE,0.06302367061686283,0.00015770238884875519,0.9416896230210592,690147,11,3
+"grouped permutation importance (outer folds, pooled)",LSTM,H5+S-GEO+S-VIS,S-VIS,0.009629326533175312,0.00015887085606547654,0.9416896230210592,690147,11,3

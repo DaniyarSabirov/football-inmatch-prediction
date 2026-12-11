@@ -1,0 +1,13 @@
+method,variant,configuration,group,increase_strict_nll,sd_over_repeats,baseline_strict_nll,n_rows,seed,repeats
+"grouped permutation importance (outer folds, pooled)",HNB-hist-T,H5+S-GEO+S-VIS,history,0.3892521228040973,7.957798659518794e-05,1.8976218517810133,690147,11,3
+"grouped permutation importance (outer folds, pooled)",HNB-hist-T,H5+S-GEO+S-VIS,S-ACTOR,-0.0839938533844063,0.00024785858872885375,1.8976218517810133,690147,11,3
+"grouped permutation importance (outer folds, pooled)",HNB-hist-T,H5+S-GEO+S-VIS,S-LOCAL,-0.04277432139907574,0.00027712647434148524,1.8976218517810133,690147,11,3
+"grouped permutation importance (outer folds, pooled)",HNB-hist-T,H5+S-GEO+S-VIS,S-DIRECTIONAL,-0.03740525158038895,0.0004386891002878311,1.8976218517810133,690147,11,3
+"grouped permutation importance (outer folds, pooled)",HNB-hist-T,H5+S-GEO+S-VIS,S-SHAPE,-0.1128819288683461,0.0006927647826564587,1.8976218517810133,690147,11,3
+"grouped permutation importance (outer folds, pooled)",HNB-hist-T,H5+S-GEO+S-VIS,S-VIS,-0.031209701762414294,5.604658287354603e-05,1.8976218517810133,690147,11,3
+"grouped permutation importance (outer folds, pooled)",RF-mix,H5+S-GEO+S-VIS,history,1.0368919443146147,0.0016676441508558428,0.974751390553521,690147,11,3
+"grouped permutation importance (outer folds, pooled)",RF-mix,H5+S-GEO+S-VIS,S-ACTOR,0.0502281176739805,0.00015118684892660475,0.974751390553521,690147,11,3
+"grouped permutation importance (outer folds, pooled)",RF-mix,H5+S-GEO+S-VIS,S-LOCAL,0.08024719547611163,2.7090459327600498e-05,0.974751390553521,690147,11,3
+"grouped permutation importance (outer folds, pooled)",RF-mix,H5+S-GEO+S-VIS,S-DIRECTIONAL,0.04057293756241457,0.00013771870533374106,0.974751390553521,690147,11,3
+"grouped permutation importance (outer folds, pooled)",RF-mix,H5+S-GEO+S-VIS,S-SHAPE,0.0480668554268456,5.432815362750005e-05,0.974751390553521,690147,11,3
+"grouped permutation importance (outer folds, pooled)",RF-mix,H5+S-GEO+S-VIS,S-VIS,0.003811987612187706,1.6749914380555967e-05,0.974751390553521,690147,11,3

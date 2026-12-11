@@ -1,0 +1,44 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrr}
+\toprule
+Configuration & Zero entries & Rows with a zero & True class $=0$ & True class $<10^{-6}$ \\
+\midrule
+MARKOV\textbar{}H5 & 0 & 0 & 0 & 0 \\
+MLR\textbar{}H5 & 0 & 0 & 0 & 3 \\
+XGB\textbar{}H5 & 0 & 0 & 0 & 0 \\
+MLP\textbar{}H5 & 0 & 0 & 0 & 2 \\
+LSTM\textbar{}H5 & 0 & 0 & 0 & 0 \\
+RF\textbar{}H1 & 0 & 0 & 0 & 0 \\
+RF\textbar{}H2 & 0 & 0 & 0 & 1 \\
+RF\textbar{}H5 & 2,414 & 1,466 & 2 & 2 \\
+NB\textbar{}H5 & 0 & 0 & 0 & 2 \\
+RF\textbar{}H5 seed1 & 2,128 & 1,270 & 1 & 1 \\
+RF\textbar{}H5 seed2 & 2,304 & 1,654 & 1 & 1 \\
+RF\textbar{}H1 seed1 & 0 & 0 & 0 & 0 \\
+RF\textbar{}H1 seed2 & 0 & 0 & 0 & 0 \\
+RF\textbar{}H2 seed1 & 0 & 0 & 0 & 0 \\
+RF\textbar{}H2 seed2 & 337 & 337 & 0 & 0 \\
+RF\textbar{}H1 mix\_uniform & 0 & 0 & 0 & 0 \\
+RF\textbar{}H1 mix\_prior & 0 & 0 & 0 & 0 \\
+RF\textbar{}H1 leaf\_dirichlet & 0 & 0 & 0 & 0 \\
+RF\textbar{}H1 leaf\_laplace & 0 & 0 & 0 & 0 \\
+RF\textbar{}H1 reselect\_mix1e-6 & 0 & 0 & 0 & 17 \\
+RF\textbar{}H2 mix\_uniform & 0 & 0 & 0 & 1 \\
+RF\textbar{}H2 mix\_prior & 0 & 0 & 0 & 1 \\
+RF\textbar{}H2 leaf\_dirichlet & 0 & 0 & 0 & 1 \\
+RF\textbar{}H2 leaf\_laplace & 0 & 0 & 0 & 0 \\
+RF\textbar{}H2 reselect\_mix1e-6 & 0 & 0 & 0 & 19 \\
+RF\textbar{}H5 mix\_uniform & 0 & 0 & 0 & 2 \\
+RF\textbar{}H5 mix\_prior & 0 & 0 & 0 & 2 \\
+RF\textbar{}H5 leaf\_dirichlet & 0 & 0 & 0 & 2 \\
+RF\textbar{}H5 leaf\_laplace & 0 & 0 & 0 & 0 \\
+RF\textbar{}H5 reselect\_mix1e-6 & 0 & 0 & 0 & 37 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Exact zero probabilities in out-of-fold predictions.}
+\label{tab:zero}
+\end{table}

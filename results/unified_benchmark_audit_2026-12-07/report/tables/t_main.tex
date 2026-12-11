@@ -1,0 +1,40 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Configuration & Strict LL & Zero rows & Clipped LL & Brier & Acc. & Macro-F1 & Shot AP \\
+\midrule
+Empirical Frequency - & 1.59618 & 0 & 1.59618 & 0.7116 & 0.4019 & 0.0382 & 0.0103 \\
+Markov Chain H1 & 1.15850 & 0 & 1.15850 & 0.5225 & 0.6505 & 0.1004 & 0.0336 \\
+Markov Chain H2 & 1.06784 & 0 & 1.06784 & 0.4937 & 0.6659 & 0.1204 & 0.0527 \\
+Markov Chain H5 & 1.06692 & 0 & 1.06692 & 0.4894 & 0.6664 & 0.1356 & 0.0739 \\
+Multinomial Logistic Regression H1 & 1.15850 & 0 & 1.15850 & 0.5225 & 0.6505 & 0.1004 & 0.0336 \\
+Multinomial Logistic Regression H2 & 1.11266 & 0 & 1.11266 & 0.5095 & 0.6491 & 0.1201 & 0.0446 \\
+Multinomial Logistic Regression H5 & 1.10297 & 0 & 1.10297 & 0.5057 & 0.6491 & 0.1219 & 0.0585 \\
+XGBoost H1 & 1.15850 & 0 & 1.15850 & 0.5225 & 0.6505 & 0.1004 & 0.0337 \\
+XGBoost H2 & 1.06761 & 0 & 1.06761 & 0.4937 & 0.6659 & 0.1208 & 0.0529 \\
+XGBoost H5 & 1.05185 & 0 & 1.05185 & 0.4880 & 0.6668 & 0.1325 & 0.0769 \\
+Multilayer Perceptron H1 & 1.15905 & 0 & 1.15905 & 0.5225 & 0.6505 & 0.1004 & 0.0341 \\
+Multilayer Perceptron H2 & 1.06902 & 0 & 1.06902 & 0.4940 & 0.6657 & 0.1197 & 0.0519 \\
+Multilayer Perceptron H5 & 1.05267 & 0 & 1.05267 & 0.4884 & 0.6668 & 0.1302 & 0.0757 \\
+Long Short-Term Memory H1 & 1.15918 & 0 & 1.15918 & 0.5226 & 0.6505 & 0.1004 & 0.0343 \\
+Long Short-Term Memory H2 & 1.06880 & 0 & 1.06880 & 0.4940 & 0.6661 & 0.1177 & 0.0526 \\
+Long Short-Term Memory H5 & 1.05147 & 0 & 1.05147 & 0.4880 & 0.6669 & 0.1298 & 0.0808 \\
+Random Forest H1 & 1.18047 & 0 & 1.18047 & 0.5257 & 0.6491 & 0.1003 & 0.0337 \\
+Random Forest H2 & 1.07549 & 0 & 1.07549 & 0.4943 & 0.6658 & 0.1088 & 0.0521 \\
+Random Forest H5 & $+\infty$ & 2 & 1.07189 & 0.4906 & 0.6659 & 0.1081 & 0.0753 \\
+Naive Bayes H1 & 1.15850 & 0 & 1.15850 & 0.5225 & 0.6505 & 0.1004 & 0.0336 \\
+Naive Bayes H2 & 1.19024 & 0 & 1.19024 & 0.5470 & 0.5982 & 0.1270 & 0.0379 \\
+Naive Bayes H5 & 1.28100 & 0 & 1.28100 & 0.5795 & 0.5903 & 0.1535 & 0.0419 \\
+\midrule
+Diagnostic: Random Forest H1 re-selected & 1.15864 & 0 & 1.15864 & 0.5225 & 0.6505 & 0.1004 & 0.0336 \\
+Diagnostic: Random Forest H2 re-selected & 1.06805 & 0 & 1.06805 & 0.4937 & 0.6661 & 0.1149 & 0.0529 \\
+Diagnostic: Random Forest H5 re-selected & 1.05268 & 0 & 1.05268 & 0.4878 & 0.6671 & 0.1293 & 0.0771 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Out-of-fold results of all model--feature configurations (690{,}147 rows, 304 development matches). Strict LL: mean negative log-likelihood in nats, $+\infty$ if any true class has probability 0. Clipped LL: scikit-learn convention ($\varepsilon=2.2\times10^{-16}$), descriptive only. Brier unscaled (range $[0,2]$). The three diagnostic rows (random forest re-selected under a mixture $\lambda=10^{-6}$ fixed a priori, Section~\ref{sec:rf}) are not primary results.}
+\label{tab:main}
+\end{table}

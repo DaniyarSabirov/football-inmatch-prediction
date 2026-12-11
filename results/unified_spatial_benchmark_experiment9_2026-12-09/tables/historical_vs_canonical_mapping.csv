@@ -1,0 +1,23 @@
+family,configuration,unified_benchmark_strict_nll,unified_benchmark_clipped_nll,unified_provenance,experiment9_strict_nll,experiment9_clipped_nll,experiment9_source,difference_exp9_minus_unified,note
+FREQ,none,1.596176755792466,1.596176755792466,unified refit (alpha = 1),1.596176755792466,1.596176755792466,unified,0.0,identical artefact
+MARKOV,H1,1.1585019751961263,1.1585019751961263,unified refit (nested alpha),1.1585019751961263,1.1585019751961263,unified,0.0,identical artefact
+MARKOV,H2,1.067839071047985,1.067839071047985,"unified refit, <START> as context symbol",1.067839071047985,1.067839071047985,unified,0.0,identical artefact
+MARKOV,H5,1.066915402070441,1.066915402070441,"unified refit, order-4 back-off",1.066915402070441,1.066915402070441,unified,0.0,identical artefact
+MLR,H1,1.1585044264374615,1.1585044264374615,"unified refit (newton-cholesky, nested C)",1.1585046774663237,1.1585046774663237,exp8,2.5102886214156683e-07,matched experiment-9 protocol (reduced tuning) vs historical tuning; same rows
+MLR,H2,1.1126618538501083,1.1126618538501083,unified refit (NEW combination),1.1126617404261534,1.1126617404261534,exp8,-1.1342395489499779e-07,matched experiment-9 protocol (reduced tuning) vs historical tuning; same rows
+MLR,H5,1.1029695266300397,1.1029695266300397,unified refit,1.1029504969723956,1.1029504969723956,exp8,-1.9029657644109577e-05,matched experiment-9 protocol (reduced tuning) vs historical tuning; same rows
+XGB,H1,1.158501133400133,1.158501133400133,experiment 5 (verified by re-prediction),1.158632323989912,1.158632323989912,exp8,0.00013119058977895115,matched experiment-9 protocol (reduced tuning) vs historical tuning; same rows
+XGB,H2,1.0676052404815128,1.0676052404815128,experiment 5B (verified by re-prediction),1.0677239981028468,1.0677239981028468,exp8,0.00011875762133395362,matched experiment-9 protocol (reduced tuning) vs historical tuning; same rows
+XGB,H5,1.0518492905242276,1.0518492905242276,experiment 5 (verified by re-prediction),1.05227363371925,1.05227363371925,exp8,0.0004243431950223808,matched experiment-9 protocol (reduced tuning) vs historical tuning; same rows
+MLP,H1,1.159045390808787,1.159045390808787,"unified run, protocol of 6B (NEW combination)",1.159367260283675,1.159367260283675,exp9,0.00032186947488810347,matched experiment-9 protocol (reduced tuning) vs historical tuning; same rows
+MLP,H2,1.0690239841128315,1.0690239841128315,"unified run, protocol of 6B (NEW combination)",1.0688611509606183,1.0688611509606183,exp9,-0.00016283315221321537,matched experiment-9 protocol (reduced tuning) vs historical tuning; same rows
+MLP,H5,1.052670124224668,1.052670124224668,experiment 6B (verified by re-prediction),1.052220591826589,1.052220591826589,exp9,-0.00044953239807909995,matched experiment-9 protocol (reduced tuning) vs historical tuning; same rows
+LSTM,H1,1.1591824475082526,1.1591824475082526,"unified run, protocol of 6C (NEW combination)",1.1596552250551602,1.1596552250551602,exp9,0.0004727775469075546,matched experiment-9 protocol (reduced tuning) vs historical tuning; same rows
+LSTM,H2,1.0687964998566808,1.0687964998566808,"unified run, protocol of 6C (NEW combination)",1.0687622052661392,1.0687622052661392,exp9,-3.4294590541605885e-05,matched experiment-9 protocol (reduced tuning) vs historical tuning; same rows
+LSTM,H5,1.0514654685293845,1.0514654685293845,experiment 6C (verified by re-prediction),1.0513854734650148,1.0513854734650148,exp9,-7.999506436973114e-05,matched experiment-9 protocol (reduced tuning) vs historical tuning; same rows
+RF-orig,H1,1.1804686473635222,1.1804686473635222,"unified run, protocol of 7 (NEW combination)",inf,1.159128143811925,exp9,,matched experiment-9 protocol (reduced tuning) vs historical tuning; same rows
+RF-orig,H2,1.0754861343117397,1.0754861343117397,"unified run, protocol of 7 (NEW combination)",inf,1.084571817785145,exp9,,matched experiment-9 protocol (reduced tuning) vs historical tuning; same rows
+RF-orig,H5,inf,1.0718894753893478,experiment 7 (verified by re-prediction),1.068225392339913,1.068225392339913,exp9,,matched experiment-9 protocol (reduced tuning) vs historical tuning; same rows
+NB,H1,1.1585019798141116,1.1585019798141116,unified (NEW family),1.1585019798141116,1.1585019798141116,unified,0.0,identical artefact
+NB,H2,1.19023895209023,1.19023895209023,unified (NEW family),1.19023895209023,1.19023895209023,unified,0.0,identical artefact
+NB,H5,1.2810019085721207,1.2810019085721207,unified (NEW family),1.2810019085721207,1.2810019085721207,unified,0.0,identical artefact

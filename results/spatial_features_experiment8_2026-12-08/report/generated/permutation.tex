@@ -1,0 +1,20 @@
+\begin{table}[htbp]\centering\small
+\caption{Grouped permutation importance: increase in strict log loss when one group is permuted jointly within each outer validation fold (fold models; pooled over the 5 folds).}\label{tab:perm}
+\begin{tabular}{llrr}
+\toprule
+XGB model & Permuted group & $\Delta$ LL & SD (3 repeats) \\
+\midrule
+H5+S-GEO+S-VIS & history & 2.0252 & 0.00181 \\
+H5+S-GEO+S-VIS & S-ACTOR & 0.0781 & 0.00008 \\
+H5+S-GEO+S-VIS & S-LOCAL & 0.0899 & 0.00014 \\
+H5+S-GEO+S-VIS & S-DIRECTIONAL & 0.0273 & 0.00024 \\
+H5+S-GEO+S-VIS & S-SHAPE & 0.0447 & 0.00006 \\
+H5+S-GEO+S-VIS & S-VIS & 0.0040 & 0.00013 \\
+H1+S-GEO & history & 1.8476 & 0.00308 \\
+H1+S-GEO & S-ACTOR & 0.0754 & 0.00014 \\
+H1+S-GEO & S-LOCAL & 0.0969 & 0.00063 \\
+H1+S-GEO & S-DIRECTIONAL & 0.0376 & 0.00038 \\
+H1+S-GEO & S-SHAPE & 0.0597 & 0.00025 \\
+\bottomrule
+\end{tabular}
+\end{table}

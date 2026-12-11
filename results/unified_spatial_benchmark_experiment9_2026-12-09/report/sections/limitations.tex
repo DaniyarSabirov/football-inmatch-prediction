@@ -1,0 +1,35 @@
+\begin{enumerate}
+\item \emph{Cross-validated, not held-out, estimates.} Every number is an out-of-fold estimate on the 304
+  Tier-B matches. The 83 final-test matches were deliberately not used, so no result here is a final
+  held-out confirmation.
+\item \emph{HMM convergence.} In 15 of the 30 HMM fits, Baum--Welch stopped at the 200-iteration cap without
+  meeting the absolute tolerance $10^{-6}$ on a log-likelihood of about $7\times10^5$; the relative change
+  was about $10^{-12}$. The objective was monotone. The HMM is exploratory and clearly worse than the Markov
+  chain.
+\item \emph{MLR convergence.} Nine MLR folds reused from experiment~8 (H1+S-GEO and H5+S-GEO) end with a
+  float64 gradient norm of $1$--$6\times10^{-6}$, against a criterion of $10^{-6}$. Experiment~8 showed
+  that a Newton polish changes its comparisons by at most $2\times10^{-6}$~nats. All 85 MLR folds trained
+  in this experiment converged.
+\item \emph{FusionHead epoch cap.} In 5 of the 35 spatial-only FusionHead folds, early stopping did not
+  trigger before the registered cap of 60 epochs (best epoch 56--60). These fits may be slightly
+  under-trained, so their spatial-only losses may be slightly pessimistic.
+\item \emph{RF-orig strict loss.} Unsmoothed forests give infinite strict loss in 23 of 31
+  configurations. RF-mix, the registered remedy, is the RF variant used for inference.
+\item \emph{Registered versus selected LSTM candidate.} Selecting the LSTM candidate by early-stopping loss
+  would have chosen candidate~0 over the registered primary candidate~1, which is 0.0017~nats better at
+  H5+S-GEO. The primary analysis keeps the registered candidate.
+\item \emph{Exploratory analyses.} Leave-one-group-out, the goalkeeper and complete-case analyses, the HMM
+  and spatial Markov comparisons, and the neural sensitivity arms are exploratory and outside the Holm
+  family. Their intervals are unadjusted.
+\item \emph{Bootstrap resolution.} With 1{,}000 replicates the smallest attainable two-sided $p$ is about
+  0.001. A reported $p=0$ means that no replicate had the opposite sign.
+\item \emph{Snapshot coverage.} Features come from 360 freeze frames with partial visibility. 10.1\,\% of
+  rows have at least one missing S-GEO value; missingness is modelled explicitly, and the complete-case
+  analysis confirms the conclusion.
+\item \emph{Execution amendments mid-run.} Scheduling and threading were changed during training. Bitwise
+  equivalence was verified directly for the torch thread count (LSTM fold re-run) and the RF
+  \texttt{n\_jobs}, and MLR kept one BLAS thread setting throughout. Fold wall times were measured under
+  varying contention and include the period of about 7.3 hours (18:03--01:21) during which one MLR fold was paused; they are not
+  benchmark-quality timings.
+\item \emph{Hardware.} All neural models were trained on CPU. MPS results would not be bitwise comparable.
+\end{enumerate}

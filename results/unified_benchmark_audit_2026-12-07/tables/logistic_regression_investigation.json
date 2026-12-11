@@ -1,0 +1,263 @@
+{
+ "estimator_facts": [
+  {
+   "feature": "H1",
+   "estimator": "LogisticRegression",
+   "solver": "newton-cholesky",
+   "C": 10.0,
+   "lambda_equivalent_1_over_CN": 1.8092212388099667e-07,
+   "n_train_rows": 552724.0,
+   "n_unique_cells": 187,
+   "coef_shape": [
+    15,
+    15
+   ],
+   "intercept_shape": [
+    15
+   ],
+   "classes_": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "n_iter": 18,
+   "converged": true,
+   "objective_numpy": 1.1577357525263525,
+   "max_abs_gradient_numpy": 2.1456459522079867e-13,
+   "multinomial_evidence": "coef_ has 15 rows (one per class) and predict_proba == softmax(X W^T + b), rows sum to 1"
+  },
+  {
+   "feature": "H2",
+   "estimator": "LogisticRegression",
+   "solver": "newton-cholesky",
+   "C": 10.0,
+   "lambda_equivalent_1_over_CN": 1.8092212388099667e-07,
+   "n_train_rows": 552724.0,
+   "n_unique_cells": 1197,
+   "coef_shape": [
+    15,
+    31
+   ],
+   "intercept_shape": [
+    15
+   ],
+   "classes_": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "n_iter": 23,
+   "converged": true,
+   "objective_numpy": 1.1115306838138068,
+   "max_abs_gradient_numpy": 3.0082484924707534e-12,
+   "multinomial_evidence": "coef_ has 15 rows (one per class) and predict_proba == softmax(X W^T + b), rows sum to 1"
+  },
+  {
+   "feature": "H5",
+   "estimator": "LogisticRegression",
+   "solver": "newton-cholesky",
+   "C": 10.0,
+   "lambda_equivalent_1_over_CN": 1.8092212388099667e-07,
+   "n_train_rows": 552724.0,
+   "n_unique_cells": 36507,
+   "coef_shape": [
+    15,
+    79
+   ],
+   "intercept_shape": [
+    15
+   ],
+   "classes_": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "n_iter": 17,
+   "converged": true,
+   "objective_numpy": 1.1006801598979277,
+   "max_abs_gradient_numpy": 4.2352020549808964e-15,
+   "multinomial_evidence": "coef_ has 15 rows (one per class) and predict_proba == softmax(X W^T + b), rows sum to 1"
+  }
+ ],
+ "saturated_h1": {
+  "n_zero_transition_counts_in_training": 38,
+  "n_current_classes_without_zero_counts": 3,
+  "zero_count_cells": [
+   "Carry -> Carry",
+   "Carry -> 50/50",
+   "Clearance -> Carry",
+   "Clearance -> Dribble",
+   "Clearance -> Dispossessed",
+   "Dribble -> Dribble",
+   "Dribble -> Miscontrol",
+   "Dribble -> Dispossessed",
+   "Dribble -> Interception",
+   "Shot -> Carry",
+   "Shot -> Dribble",
+   "Shot -> Miscontrol",
+   "Shot -> Dispossessed",
+   "Shot -> Interception",
+   "Miscontrol -> Carry",
+   "Miscontrol -> Shot",
+   "Miscontrol -> Miscontrol",
+   "Dispossessed -> Dribble",
+   "Dispossessed -> Miscontrol",
+   "Dispossessed -> Dispossessed",
+   "Duel -> Carry",
+   "Duel -> Dribble",
+   "Duel -> Dispossessed",
+   "Duel -> 50/50",
+   "Interception -> Dispossessed",
+   "Block -> Carry",
+   "Block -> Dispossessed",
+   "Goal Keeper -> Shot",
+   "Goal Keeper -> Dispossessed",
+   "Goal Keeper -> Interception",
+   "Foul Committed -> Clearance",
+   "Foul Committed -> 50/50",
+   "50/50 -> Dribble",
+   "50/50 -> Miscontrol",
+   "50/50 -> Dispossessed",
+   "50/50 -> Duel",
+   "50/50 -> Interception",
+   "50/50 -> Goal Keeper"
+  ],
+  "C_sweep": [
+   {
+    "C": 1.0,
+    "n_iter": 16,
+    "converged": true,
+    "max_abs_diff_to_MLE_positive_cells": 0.005755782943691112,
+    "max_abs_diff_to_MLE_rows_without_zero_counts": 0.00020538895502231203,
+    "max_prob_on_zero_count_cells": 0.0018693670614815324
+   },
+   {
+    "C": 10.0,
+    "n_iter": 18,
+    "converged": true,
+    "max_abs_diff_to_MLE_positive_cells": 0.0008256266353292019,
+    "max_abs_diff_to_MLE_rows_without_zero_counts": 2.3328667447142237e-05,
+    "max_prob_on_zero_count_cells": 0.0004372616301421111
+   },
+   {
+    "C": 100.0,
+    "n_iter": 21,
+    "converged": true,
+    "max_abs_diff_to_MLE_positive_cells": 0.0001110103889598868,
+    "max_abs_diff_to_MLE_rows_without_zero_counts": 2.5834135528590707e-06,
+    "max_prob_on_zero_count_cells": 7.409017362871144e-05
+   },
+   {
+    "C": 1000.0,
+    "n_iter": 19,
+    "converged": true,
+    "max_abs_diff_to_MLE_positive_cells": 1.4117984313388732e-05,
+    "max_abs_diff_to_MLE_rows_without_zero_counts": 2.826422754731439e-07,
+    "max_prob_on_zero_count_cells": 1.0678909074874241e-05
+   },
+   {
+    "C": 10000.0,
+    "n_iter": 18,
+    "converged": true,
+    "max_abs_diff_to_MLE_positive_cells": 1.7227105981731938e-06,
+    "max_abs_diff_to_MLE_rows_without_zero_counts": 3.068188703103658e-08,
+    "max_prob_on_zero_count_cells": 1.4077621026380041e-06
+   },
+   {
+    "C": 100000.0,
+    "n_iter": 1999,
+    "converged": false,
+    "max_abs_diff_to_MLE_positive_cells": 0.0004798053994712441,
+    "max_abs_diff_to_MLE_rows_without_zero_counts": 1.90130057219004e-05,
+    "max_prob_on_zero_count_cells": 5.401380892995702e-05
+   },
+   {
+    "C": 1000000.0,
+    "n_iter": 1999,
+    "converged": false,
+    "max_abs_diff_to_MLE_positive_cells": 0.021236936051555966,
+    "max_abs_diff_to_MLE_rows_without_zero_counts": 0.00245126986007127,
+    "max_prob_on_zero_count_cells": 0.0022453145373582963
+   },
+   {
+    "C": 100000000.0,
+    "n_iter": 1999,
+    "converged": false,
+    "max_abs_diff_to_MLE_positive_cells": 0.9459763229812282,
+    "max_abs_diff_to_MLE_rows_without_zero_counts": 0.40167514972630286,
+    "max_prob_on_zero_count_cells": 3.221800450561902e-107
+   }
+  ],
+  "note": "no finite MLE exists when a transition count is zero (logit -> -inf); Newton-Cholesky stops converging for C >= 1e5 within 2000 iterations; converged fits approach the MLE at rate ~1/C"
+ },
+ "h1_tables": {
+  "C_chosen": 10.0,
+  "alpha_chosen": 0.3,
+  "max_abs_MLR_vs_MLE_positive_cells": 0.0008256266353292019,
+  "max_abs_Markov_vs_MLE_positive_cells": 0.0033544855045414823,
+  "max_abs_MLR_vs_Markov": 0.0025288588692122804,
+  "argmax_identical_all_15_inputs": true
+ },
+ "one_vs_rest_vs_multinomial_fold0_H1": {
+  "C": 10.0,
+  "raw_sigmoid_row_sums_min": 0.9993632862580443,
+  "raw_sigmoid_row_sums_max": 1.0003157404495853,
+  "ovr_strict_nll": 1.160189179366089,
+  "multinomial_strict_nll": 1.1601899875405384,
+  "max_abs_prob_diff": 0.0002713541804643116,
+  "ovr_brier": 0.5233092662954952,
+  "multinomial_brier": 0.5233093349334011,
+  "ovr_accuracy": 0.6495928629123218,
+  "multinomial_accuracy": 0.6495928629123218,
+  "note": "OvR fits 15 independent binary models; their sigmoid outputs do not sum to 1 and must be renormalised"
+ },
+ "one_vs_rest_vs_multinomial_fold0_H2": {
+  "C": 10.0,
+  "raw_sigmoid_row_sums_min": 0.7290878091585608,
+  "raw_sigmoid_row_sums_max": 1.8118672037943369,
+  "ovr_strict_nll": 1.1144649090282548,
+  "multinomial_strict_nll": 1.1142334546848374,
+  "max_abs_prob_diff": 0.22608564306552587,
+  "ovr_brier": 0.5116543466442524,
+  "multinomial_brier": 0.510529745589158,
+  "ovr_accuracy": 0.6482684848969968,
+  "multinomial_accuracy": 0.6485668337905591,
+  "note": "OvR fits 15 independent binary models; their sigmoid outputs do not sum to 1 and must be renormalised"
+ }
+}

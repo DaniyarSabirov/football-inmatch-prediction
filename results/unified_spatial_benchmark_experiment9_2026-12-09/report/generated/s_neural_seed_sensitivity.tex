@@ -1,0 +1,21 @@
+{\tiny\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{llllllll}
+\caption{Neural seed sensitivity (replicate 0 = primary).}\label{tab:seeds}\\
+\toprule
+family & replicate & strict nll H5 & strict nll H5+S-GEO & delta spatial H5 strict nll diff & delta spatial H5 strict nll ci low & delta spatial H5 strict nll ci high & delta spatial H5 n matches improved \\
+\midrule
+\endfirsthead
+\toprule
+family & replicate & strict nll H5 & strict nll H5+S-GEO & delta spatial H5 strict nll diff & delta spatial H5 strict nll ci low & delta spatial H5 strict nll ci high & delta spatial H5 n matches improved \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+MLP & 0 & 1.0522 & 0.9383 & 0.1139 & 0.1123 & 0.1156 & 304 \\
+MLP & 1 & 1.0524 & 0.9386 & 0.1138 & 0.1121 & 0.1155 & 304 \\
+MLP & 2 & 1.0525 & 0.9384 & 0.1141 & 0.1123 & 0.1160 & 304 \\
+LSTM & 0 & 1.0514 & 0.9436 & 0.1078 & 0.1062 & 0.1094 & 304 \\
+LSTM & 1 & 1.0513 & 0.9424 & 0.1089 & 0.1072 & 0.1106 & 304 \\
+LSTM & 2 & 1.0512 & 0.9427 & 0.1085 & 0.1068 & 0.1102 & 304 \\
+\end{longtable}
+}

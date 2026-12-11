@@ -98,3 +98,27 @@ CLAUDE.local.md
 
 # Experiment 7: large row-level raw-JSON reconstruction (kept locally; SHA-256 in checksums_supplementary.json)
 results/random_forest_h5_experiment7_actions15_360current_v1_2026-11-26/independent_audit/raw_reconstruction_60_matches.csv
+
+# Unified benchmark audit / experiments 8-9 (2026-12): local-only artefacts.
+# Model checkpoints and feature tables live under data/interim/ (already ignored; ~30 GB for experiment 9).
+# LaTeX build intermediates: the .tex sources and the compiled PDF are tracked.
+results/**/report/*.aux
+results/**/report/*.log
+results/**/report/*.out
+results/**/report/*.toc
+results/**/report/*.fls
+results/**/report/*.fdb_latexmk
+results/**/report/*.xdv
+results/**/report/*.synctex.gz
+results/**/report/*.bbl
+results/**/report/*.blg
+results/**/report/build.log
+# Runtime worker/queue logs (machine-specific paths); progress.json, PROGRESS.md and performance/ keep the evidence
+results/spatial_features_experiment8_2026-12-08/logs/
+results/unified_spatial_benchmark_experiment9_2026-12-09/logs/
+results/unified_spatial_benchmark_experiment9_2026-12-09/performance/*.out
+results/**/.progress.lock
+# Row-level artefacts (SHA-256 recorded in the reproducibility manifests; regenerable by the scripts)
+results/unified_benchmark_audit_2026-12-07/canonical_evaluation_manifest.parquet
+# Row-level reference feature values incl. raw event coordinates: raw-derived data is not published
+results/spatial_features_experiment8_2026-12-08/audit/reference_feature_comparison.csv

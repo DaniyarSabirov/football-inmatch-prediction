@@ -1,0 +1,11 @@
+{
+ "note": "artefacts kept locally (excluded by .gitignore); hashes allow verification",
+ "files": [
+  {
+   "path": "results/spatial_features_experiment8_2026-12-08/audit/reference_feature_comparison.csv",
+   "sha256": "f137942e95f2adaddd64f195a1f336d29b1936167e9ecd3f38962f242b97ae02",
+   "bytes": 8374588,
+   "reason_not_in_git": "row-level reference feature values including raw event coordinates; raw-derived data is not published; regenerable by scripts/spatial_experiment8 audit"
+  }
+ ]
+}

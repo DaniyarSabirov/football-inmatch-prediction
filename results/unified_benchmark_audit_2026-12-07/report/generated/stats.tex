@@ -1,0 +1,22 @@
+Uncertainty is estimated by a paired match-level (cluster) bootstrap. The 304 matches are resampled with
+replacement 1{,}000 times (seed~7). The difference of total log-likelihoods divided by the resampled number of
+rows is recomputed for both models on the same draw. Rows within a match are dependent, so resampling rows
+would understate the uncertainty. The independent audit re-implemented the bootstrap with its own random
+generator and 4{,}000 replicates for three key comparisons and reproduced the intervals to within $10^{-4}$.
+
+Key conclusions:
+\begin{itemize}
+\item History effects (H1$\to$H2, H2$\to$H5 for XGBoost, MLP and LSTM) are large, and their intervals exclude
+zero by a wide margin. All five folds agree.
+\item LSTM H5 $-$ XGBoost H5 $=-0.00038$ (95\,\% CI $-0.00069$ to $-0.00009$; LSTM better in 4 of 5 folds and
+in 56\,\% of matches). MLP H5 $-$ XGBoost H5 $=+0.00082$ (0.00052 to 0.00114). These differences are
+detectable but practically negligible: $\exp(0.0004)\approx1.0004$. They are also smaller than the effects
+that the inherited differences in tuning budget could produce, so they do not rank the families.
+\item Markov H5 is 0.0151 behind XGBoost H5, and MLR H5 0.0511 behind. Both intervals exclude zero.
+\item On H1 the differences between Markov, MLR, Naive Bayes and XGBoost are within $\pm10^{-5}$, and their
+intervals include zero: the models are numerically the same.
+\item Intervals with a $+\infty$ bound arise from replicates that draw the match with a zero true-class
+probability (RF H5); they are reported, not hidden.
+\end{itemize}
+The intervals are conditional on the fitted models. They do not include retraining variance. Seed
+replicates indicate optimisation noise of up to about 0.0005~nats for MLP and LSTM.

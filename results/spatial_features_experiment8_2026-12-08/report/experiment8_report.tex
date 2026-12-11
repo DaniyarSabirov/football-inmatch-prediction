@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,caption,float}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern}
+\captionsetup{font=small}
+\emergencystretch=3em
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+\graphicspath{{../figures/}}
+\title{Experiment 8: Do StatsBomb 360 spatial features improve next-event prediction\\beyond event history?}
+\author{Football in-match prediction project --- development-set report}
+\date{9 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On the canonical task \texttt{actions15\_360current\_v1} (690{,}147 rows from 304 development matches,
+five match-grouped outer folds, 15 next-event classes), we compare history-only models
+$P(e_{t+1}=k\mid H_w)$ with models that additionally see a 50-dimensional, strictly causal description
+$s_t$ of the current event's 360 snapshot, $P(e_{t+1}=k\mid H_w,s_t)$, within two model families
+(XGBoost and genuine multinomial logistic regression) under identical tuning. Spatial information
+reduces the strict out-of-fold log loss by $0.157$, $0.124$ and $0.114$ nats for XGBoost with history
+windows $w=1,2,5$ (10.8--13.5\,\%), and by $0.097$, $0.082$, $0.076$ nats for logistic regression;
+all six confirmatory comparisons are significant after Holm correction ($p<0.001$) and every one of
+the 304 matches improves. Spatial features complement rather than replace history, are exploited
+much better by trees than by an additive model, and are dominated by local pressure, field position and
+visible team shape; camera-coverage descriptors add nothing once geometry is known. Two independent
+audits reproduce the features and the statistics. The 83 final-test matches were not used.
+\end{abstract}
+
+\section{Question and design}
+Let $H_w=(e_{t-w+1},\dots,e_t)$ be the last $w$ canonical events and $s_t$ the spatial vector of the
+current event (Section~\ref{sec:features}). For each window $w\in\{1,2,5\}$ and family
+$f\in\{\text{XGB},\text{MLR}\}$ the quantity of interest is
+\[
+\Delta_{\mathrm{spatial}}=L\bigl(f;H_w\bigr)-L\bigl(f;H_w,s_t\bigr),\qquad
+L=-\frac1N\sum_{i=1}^N\log \hat p_{i,y_i},
+\]
+the strict out-of-fold log loss (natural log; $+\infty$ is never hidden). Both models of a pair are
+fitted on the same outer-training rows with the same tuning protocol and evaluated on the same
+690{,}147 rows (Protocol B: the current event has a usable 360 snapshot). The six history-only baselines
+are refitted under the experiment-8 protocol (\emph{matched baselines}); the stored historical
+predictions of experiments 5--7 are reproduced exactly and reported separately.
+
+\paragraph{Pre-registration.} Research questions, the 14-configuration matrix per family, the tuning
+protocol and the statistical plan were fixed in \texttt{configs/spatial\_features\_experiment8\_v1.yaml}
+before any spatial model was evaluated. Confirmatory: C1--C3 ($H_w$ vs $H_w$+S-GEO), Holm-corrected
+within family. Everything else is descriptive or labelled exploratory. Two computational amendments
+were made, both before the affected outputs existed and both documented: an early-stopping tolerance
+for XGBoost ($\delta=10^{-5}$ nats) and an exact Newton polish of the logistic-regression optimiser
+(same objective and convergence criterion).
+
+\section{Data, coordinates and causality}
+StatsBomb event coordinates and 360 freeze frames lie on a $120\times80$ grid in the acting team's
+attacking frame. About 2.6\,\% of snapshots are stored rotated by $180^\circ$; whether to rotate back is
+decided by the project's \emph{causal} orientation resolver (current and earlier records only).
+Team membership of freeze-frame points is likewise resolved causally. Offline (look-ahead) variants
+exist in the code base for visualisation and would change 0.5\,\% of rows; they are not used. All
+geometry is computed after the declared affine map $M(x,y)=(105x/120,\,68y/80)$ to a nominal
+$105\times68$\,m pitch; areas scale by a constant, so area fractions are invariant to $M$.
+Causality of every feature is tested by truncating a real match after an event and by perturbing all
+later snapshots (features of the cut event and all earlier events are bit-identical).
+
+\section{Features}\label{sec:features}
+Fifty registered features in five groups (definitions, units, missing-value policy and availability in
+\texttt{spatial\_feature\_registry.csv}); S-GEO is the union of the first four.
+\begin{description}
+\item[S-ACTOR (9)] position, distance to goal and goal line, goal opening angle
+$\theta=\operatorname{atan2}(|u\times v|,u\cdot v)$, touchline and centre-line distances, third and zone.
+\item[S-LOCAL (10)] nearest and mean-of-3-nearest teammate/opponent distances; counts within 5/10/15\,m.
+\item[S-DIRECTIONAL (7)] players ahead/behind, nearest forward teammate/opponent, opponents inside the
+closed goal triangle.
+\item[S-SHAPE (14)] centroids, length, width, RMS dispersion and convex-hull area of the visible
+teammates and opponents; actor distance to each centroid.
+\item[S-VIS (10)] visible-area fraction of the pitch, exact disc--polygon local visible fractions
+(Green's theorem decomposition), visible counts, actor-inside-polygon and missingness indicators.
+\end{description}
+All counts and shapes refer to the players \emph{visible} to the broadcast camera (median visible area:
+28\,\% of the pitch); empty sets give missing distances, never zero.
+
+\section{Models and tuning}
+\textbf{XGBoost} (\texttt{multi:softprob}, 15 outputs, native missing values): one fixed tree
+configuration (depth 6, $\eta=0.2$, min child weight 20, $\lambda=10$, column subsample 0.75); the
+number of rounds is selected by the pooled log loss of four lockstep inner boosters (nested CV) and the
+model refitted on all outer-training rows. \textbf{MLR}: one softmax over 15 classes with
+scikit-learn's objective $F=\frac1n\sum_i[\log\sum_j e^{z_{ij}}-z_{iy_i}]+\|W\|^2/(2Cn)$, $C=10$,
+spatial inputs standardised and mean-imputed with training-fold statistics plus missingness indicators,
+minimised to a float64 max-gradient $\le10^{-6}$. A tuning-sensitivity arm repeats H5 and H5+S-GEO with
+nested selection over three XGBoost candidates and $C\in\{1,10,100\}$.
+
+\section{Results}
+\input{generated/confirmatory.tex}
+\input{generated/models.tex}
+
+Table~\ref{tab:conf} answers the primary question. The gains are two orders of magnitude larger than
+their bootstrap standard errors, positive in every outer fold (fold-level $\Delta$ between 0.075 and
+0.159) and in every match. Spatial information \emph{complements} history: S-GEO alone is far worse than
+any history model (Table~\ref{tab:desc}, D4), and $\Delta_{\mathrm{spatial}}$ shrinks only from 0.157 to
+0.114 (XGB) as the window grows from 1 to 5. One event plus its snapshot (H1+S-GEO, 1.0020) is better than
+five events without it (H5, 1.0523). XGBoost exploits the spatial vector much better than the additive
+logistic model (at H5: 0.114 vs 0.076 nats), indicating interaction-driven structure.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.82\linewidth]{results_delta_spatial.png}
+\caption{$\Delta$ with 95\% match-bootstrap intervals (intervals are narrower than the markers).}
+\end{figure}
+
+\input{generated/descriptive.tex}
+
+\paragraph{Feature groups.} Every geometry group helps alone on top of $e_t$ (D1), with large overlap
+(the sum of single-group gains far exceeds the S-GEO gain). Camera-coverage features (S-VIS) help alone
+(D2) but add nothing to geometry (D3: $+0.00001$ for XGB, interval covering 0; $+0.0008$ for MLR): they act
+as a proxy for field position and congestion, not as independent information.
+
+\input{generated/permutation.tex}
+\input{generated/shap.tex}
+
+\paragraph{Interpretation.} In the full XGBoost model, permuting the history costs 2.03 nats; among the
+spatial groups S-LOCAL (0.090) and S-ACTOR (0.078) dominate, then S-SHAPE (0.045) and S-DIRECTIONAL
+(0.027); S-VIS 0.004. TreeSHAP (local accuracy $8.6\cdot10^{-6}$) and standardised MLR coefficients agree on
+the leading features: nearest-opponent distance, distance to goal and the longitudinal position of the
+actor and of the visible players. These are statements about the fitted models, not causal effects;
+correlated features share credit.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.75\linewidth]{results_per_class_change.png}
+\caption{Reduction of each target class's contribution to the mean log loss, H5 $\to$ H5+S-GEO.}
+\end{figure}
+
+\paragraph{Which next events benefit.} Pressure, Shot, Pass, Clearance and Carry gain most; 14 of 15 classes
+improve for XGBoost (50/50 unchanged) and all 15 for MLR. Shot average precision rises from 0.077 to 0.422
+(XGB, H5), macro-F1 from 0.133 to 0.232. Calibration remains good (XGBoost top-class ECE $\le0.006$); spatial
+features improve MLR-H5 calibration (ECE $0.031\to0.010$).
+
+\paragraph{Not an annotation artefact.} Simultaneous event pairs (e.g.\ duel and dribble) share one
+snapshot. Table~\ref{tab:timing} shows that the gain is present at every time gap to the next event,
+including gaps above 3\,s (+0.11 nats for XGB-H1), and for event pairs not annotated as related (+0.10);
+related, contested pairs gain about twice as much.
+\input{generated/timing.tex}
+
+\section{Robustness}
+\subsection*{Tuning sensitivity}
+\input{generated/tuning.tex}
+\subsection*{Exploratory analyses}
+\input{generated/exploratory.tex}
+\subsection*{Optimisation and reproduction checks}
+Nine logistic-regression folds fitted with the original L-BFGS phase stopped at max-gradient
+$1$--$6\cdot10^{-6}$ (criterion $10^{-6}$). They are kept and flagged as registered; an exact Newton polish
+to $\le6\cdot10^{-8}$ changes their validation log loss by at most $4.5\cdot10^{-6}$ and the confirmatory
+$\Delta$ by at most $2\cdot10^{-6}$. The matched baselines reproduce the stored historical MLR predictions within
+$2\cdot10^{-5}$ nats; matched XGBoost baselines are $1$--$4\cdot10^{-4}$ nats above experiment 5's fully tuned
+models, the price of reduced tuning.
+
+\section{Independent audits}
+\emph{Audit 1} re-implements the features without any production import (raw JSON, Qhull hulls,
+\texttt{matplotlib.path} containment, grid quadrature for areas, law-of-cosines angles): 94{,}000 values on
+2{,}000 rows from 40 matches agree to 99.998\,\%; the only differences are two goal angles at
+$2\cdot10^{-8}$\,rad (arccos precision near 0, the reason production uses atan2). An independent geometric
+check confirms every orientation decision of the 40 matches. \emph{Audit 2} re-assembles all predictions
+from the checkpoint files, re-computes the metrics ($|\Delta|\le2.2\cdot10^{-16}$) and runs an independent
+match bootstrap (interval endpoints within 6.3\,\% of the interval width; all 48 zero-exclusion decisions and
+the Holm adjustment reproduced).
+
+\section{Limitations}
+(i) Visible-subset geometry from a broadcast camera; (ii) the annotated event location is the reference
+point; (iii) nominal metres; (iv) causal orientation/identity rules are validated heuristics; (v) reduced
+hyperparameter tuning (absolute losses slightly pessimistic; within-family comparisons matched);
+(vi) the match bootstrap ignores competition structure and tuning uncertainty; (vii) development
+cross-validation only --- the final test set is reserved; (viii) associations, not causal effects.
+See \texttt{limitations.md}.
+
+\section{Conclusion}
+Spatial information available at the moment of the current event substantially and robustly improves
+probabilistic next-event prediction beyond event history. A practical next step is to make spatial
+features part of the canonical model input (with XGBoost or a non-linear sequence model) and, after
+approval, to estimate the final configuration once on the held-out final-test matches.
+
+\section*{References}
+\small
+Simpson et al.\ (2022) Seq2Event, KDD; Mendes-Neves et al.\ (2024) arXiv:2402.06820; Decroos et al.\ (2019)
+VAEP, KDD; Fern\'andez \& Bornn (2018) MIT SSAC; Chen \& Guestrin (2016) XGBoost, KDD; Lundberg et al.\ (2020)
+Nat.\ Mach.\ Intell.\ 2:56--67; Fisher, Rudin \& Dominici (2019) JMLR 20(177); Gneiting \& Raftery (2007)
+JASA 102:359--378; Kull et al.\ (2019) NeurIPS 32; Field \& Welsh (2007) JRSS-B 69:369--390; Holm (1979) Scand.\
+J.\ Stat.\ 6:65--70; Byrd et al.\ (1995) SIAM J.\ Sci.\ Comput.\ 16:1190--1208. Verification status of each
+entry: \texttt{references.md}.
+\end{document}

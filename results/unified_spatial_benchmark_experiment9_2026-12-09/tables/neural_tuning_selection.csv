@@ -1,0 +1,5 @@
+family,configuration,selected_candidate_by_stopping_loss,primary_candidate,selected_equals_primary
+LSTM,H5,0,1,False
+LSTM,H5+S-GEO,0,1,False
+MLP,H5,1,1,True
+MLP,H5+S-GEO,1,1,True

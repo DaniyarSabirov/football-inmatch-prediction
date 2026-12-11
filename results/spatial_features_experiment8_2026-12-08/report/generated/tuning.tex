@@ -1,0 +1,15 @@
+\begin{table}[htbp]\centering\small
+\caption{Tuning sensitivity: strict OOF log loss under the primary protocol and with nested selection over 3 XGBoost candidates / $C\in\{1,10,100\}$.}\label{tab:tuning}
+\begin{tabular}{llrr}
+\toprule
+Family & Configuration & Primary protocol & Tuning-sensitivity arm \\
+\midrule
+XGB & H5 & 1.0523 & 1.0517 \\
+XGB & H5+S-GEO & 0.9387 & 0.9387 \\
+MLR & H5 & 1.1030 & 1.1030 \\
+MLR & H5+S-GEO & 1.0270 & 1.0270 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Within the tuning-sensitivity arm: XGB H5 $\to$ H5+S-GEO $\Delta=+0.1130$ [+0.1113, +0.1146]; MLR H5 $\to$ H5+S-GEO $\Delta=+0.0760$ [+0.0747, +0.0772].

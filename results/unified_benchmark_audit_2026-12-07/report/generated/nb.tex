@@ -1,0 +1,7 @@
+Categorical Naive Bayes (one categorical feature per window position, Lidstone smoothing, $\alpha$ nested)
+reproduces scikit-learn's \code{CategoricalNB}. On H1 it is a first-order chain in Bayes form (log loss
+1.158502, the same as Markov H1). With longer windows the conditional-independence assumption is violated, and
+the model becomes over-confident: mean top-label confidence exceeds accuracy by 0.085 (H2) and 0.103 (H5), and
+the log loss rises to 1.190 (H2) and 1.281 (H5). Its macro-F1 is the highest among the H5 models (0.154), because
+its extreme posteriors more often make a rare class the argmax. This shows that macro-F1 can reward
+mis-calibration.

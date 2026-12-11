@@ -1,0 +1,16 @@
+\begin{table}[htbp]\centering\small
+\caption{Exploratory leave-one-group-out of H5+S-GEO+S-VIS ($\Delta<0$: removing the group hurts).}\label{tab:logo}
+\begin{tabular}{llrr}
+\toprule
+Family & Group removed & LL without group & $\Delta$ vs full \\
+\midrule
+XGB & S-ACTOR & 0.9429 & -0.0042 \\
+XGB & S-LOCAL & 0.9467 & -0.0081 \\
+XGB & S-DIRECTIONAL & 0.9423 & -0.0036 \\
+XGB & S-SHAPE & 0.9410 & -0.0023 \\
+XGB & S-VIS & 0.9387 & -0.0000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Goalkeeper sensitivity (exploratory, XGB): H1+S-LOCAL with opponent goalkeepers excluded vs included, $\Delta=-0.00119$ [-0.00134, -0.00104].

@@ -1,0 +1,55 @@
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lrrrrr}
+\caption{Leave-one-group-out from H5+S-GEO+S-VIS (table 17, exploratory): cost = $L$(without group) $-$ $L$(full).}\label{tab:logo}\\
+\toprule
+variant & removed group & $L$(full) & $L$(without) & cost & 95\% CI \\
+\midrule
+\endfirsthead
+\toprule
+variant & removed group & $L$(full) & $L$(without) & cost & 95\% CI \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+MLP & S-ACTOR & 0.9376 & 0.9413 & +0.0037 & [0.0031, 0.0043] \\
+MLP & S-LOCAL & 0.9376 & 0.9446 & +0.0070 & [0.0063, 0.0076] \\
+MLP & S-DIRECTIONAL & 0.9376 & 0.9392 & +0.0016 & [0.0010, 0.0022] \\
+MLP & S-SHAPE & 0.9376 & 0.9419 & +0.0043 & [0.0037, 0.0049] \\
+MLP & S-VIS & 0.9376 & 0.9377 & +0.0001 & [-0.0005, 0.0006] \\
+LSTM & S-ACTOR & 0.9417 & 0.9463 & +0.0046 & [0.0041, 0.0052] \\
+LSTM & S-LOCAL & 0.9417 & 0.9495 & +0.0078 & [0.0072, 0.0083] \\
+LSTM & S-DIRECTIONAL & 0.9417 & 0.9441 & +0.0024 & [0.0019, 0.0030] \\
+LSTM & S-SHAPE & 0.9417 & 0.9465 & +0.0048 & [0.0042, 0.0054] \\
+LSTM & S-VIS & 0.9417 & 0.9427 & +0.0010 & [0.0005, 0.0016] \\
+RF-orig & S-ACTOR & $+\infty$ & $+\infty$ & -- & [--, --] \\
+RF-orig & S-LOCAL & $+\infty$ & $+\infty$ & -- & [--, --] \\
+RF-orig & S-DIRECTIONAL & $+\infty$ & $+\infty$ & -- & [--, --] \\
+RF-orig & S-SHAPE & $+\infty$ & $+\infty$ & -- & [--, --] \\
+RF-orig & S-VIS & $+\infty$ & $+\infty$ & -- & [--, --] \\
+RF-mix & S-ACTOR & 0.9748 & 0.9831 & +0.0083 & [0.0080, 0.0087] \\
+RF-mix & S-LOCAL & 0.9748 & 0.9843 & +0.0096 & [0.0092, 0.0099] \\
+RF-mix & S-DIRECTIONAL & 0.9748 & 0.9720 & -0.0027 & [-0.0030, -0.0024] \\
+RF-mix & S-SHAPE & 0.9748 & 0.9732 & -0.0015 & [-0.0018, -0.0012] \\
+RF-mix & S-VIS & 0.9748 & 0.9756 & +0.0008 & [0.0006, 0.0010] \\
+HNB-hist & S-ACTOR & 4.3136 & 3.3323 & -0.9813 & [-1.0040, -0.9590] \\
+HNB-hist & S-LOCAL & 4.3136 & 3.4338 & -0.8798 & [-0.9017, -0.8603] \\
+HNB-hist & S-DIRECTIONAL & 4.3136 & 3.9078 & -0.4057 & [-0.4132, -0.3987] \\
+HNB-hist & S-SHAPE & 4.3136 & 3.1214 & -1.1921 & [-1.2307, -1.1544] \\
+HNB-hist & S-VIS & 4.3136 & 4.1303 & -0.1832 & [-0.1908, -0.1753] \\
+HNB-hist-T & S-ACTOR & 1.8976 & 1.7905 & -0.1071 & [-0.1108, -0.1034] \\
+HNB-hist-T & S-LOCAL & 1.8976 & 1.8267 & -0.0709 & [-0.0756, -0.0670] \\
+HNB-hist-T & S-DIRECTIONAL & 1.8976 & 1.8776 & -0.0201 & [-0.0213, -0.0190] \\
+HNB-hist-T & S-SHAPE & 1.8976 & 1.7577 & -0.1399 & [-0.1460, -0.1335] \\
+HNB-hist-T & S-VIS & 1.8976 & 1.8791 & -0.0185 & [-0.0195, -0.0175] \\
+HNB-gauss & S-ACTOR & $+\infty$ & $+\infty$ & -- & [--, --] \\
+HNB-gauss & S-LOCAL & $+\infty$ & $+\infty$ & -- & [--, --] \\
+HNB-gauss & S-DIRECTIONAL & $+\infty$ & $+\infty$ & -- & [--, --] \\
+HNB-gauss & S-SHAPE & $+\infty$ & $+\infty$ & -- & [--, --] \\
+HNB-gauss & S-VIS & $+\infty$ & 4.2032 & $-\infty$ & [--, --] \\
+HNB-gauss-T & S-ACTOR & 1.9919 & 1.9287 & -0.0632 & [-0.0677, -0.0591] \\
+HNB-gauss-T & S-LOCAL & 1.9919 & 1.8905 & -0.1015 & [-0.1068, -0.0962] \\
+HNB-gauss-T & S-DIRECTIONAL & 1.9919 & 1.9696 & -0.0223 & [-0.0236, -0.0208] \\
+HNB-gauss-T & S-SHAPE & 1.9919 & 1.9112 & -0.0808 & [-0.0871, -0.0736] \\
+HNB-gauss-T & S-VIS & 1.9919 & 1.9119 & -0.0801 & [-0.0860, -0.0751] \\
+\end{longtable}
+}

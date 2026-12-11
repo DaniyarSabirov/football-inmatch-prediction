@@ -1,0 +1,8 @@
+,0
+overlap_rows,568908.0
+orientation_equal_to_production_causal,1.0
+rows_where_offline_orientation_differs_from_causal,34.0
+rows_where_offline_resolution_used_later_records,41.0
+teammate_count_plus_actor_equals_production_causal (flag rows),0.9999718232472299
+opponent_count_equals_production_causal,0.999940236382684
+rows_where_offline_identity_counts_differ_from_causal,2796.0

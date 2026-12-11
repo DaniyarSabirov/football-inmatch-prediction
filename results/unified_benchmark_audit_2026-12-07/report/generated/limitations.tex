@@ -1,0 +1,21 @@
+\begin{enumerate}
+\item \textbf{Development data only.} The results are out-of-fold estimates on 304 matches. Choosing a family
+from them is itself a selection step; the final test set must confirm a choice registered in advance.
+\item \textbf{Inherited protocol differences.} Tuning budgets differ between families: 20 random candidates
+for XGBoost, 8 for MLP/LSTM/RF, and one-dimensional grids for the count models. MLP and LSTM train on 90\,\%
+of the outer-training matches. They are documented, not equalised.
+\item \textbf{RF selection rule.} Strict inner selection excludes deep forests. The corrective re-selection is
+a diagnostic designed after the primary results were known, refitted for one seed replicate only.
+\item \textbf{Post-hoc diagnostics.} RF remedies, RF re-selection and the MLR C sweep were added after the
+primary results were seen. They are labelled and never replace a primary row.
+\item \textbf{Bootstrap scope.} The intervals are conditional on the fitted models; seeds cover optimisation
+noise only.
+\item \textbf{Features.} Event types only. Spatial, temporal, score and 360 information is deliberately
+excluded, so the conclusions about H1/H2/H5 do not transfer to richer feature sets.
+\item \textbf{Grid edges.} 3 of 5 XGBoost H5 folds and all inner-tuned RF smoothing parameters lie on a grid
+edge. The latter is structural (Section~\ref{sec:rf}).
+\item \textbf{Simple Markov back-off} (minimum context count 20, no interpolation); stronger smoothing could
+narrow the H5 gap.
+\item \textbf{References} marked as not re-verified in \code{references.bib} should be checked before
+citation in the thesis.
+\end{enumerate}

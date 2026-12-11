@@ -1,0 +1,705 @@
+variant,family,feature_configuration,feature_category,window,spatial,discrete,temporal,applicable,reason_not_applicable,variant_status,matrix
+FREQ,Empirical Frequency,none,no input,0,,,,True,,canonical,continuous
+FREQ,Empirical Frequency,H1,history only,1,,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H2,history only,2,,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H5,history only,5,,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,S-ACTOR,spatial only,0,S-ACTOR,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,S-LOCAL,spatial only,0,S-LOCAL,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,S-DIRECTIONAL,spatial only,0,S-DIRECTIONAL,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,S-SHAPE,spatial only,0,S-SHAPE,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,S-VIS,spatial only,0,S-VIS,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,S-GEO,spatial only,0,S-GEO,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,S-GEO+S-VIS,spatial only,0,S-GEO+S-VIS,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H1+S-ACTOR,history + single group,1,S-ACTOR,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H1+S-LOCAL,history + single group,1,S-LOCAL,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H1+S-DIRECTIONAL,history + single group,1,S-DIRECTIONAL,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H1+S-SHAPE,history + single group,1,S-SHAPE,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H1+S-VIS,history + single group,1,S-VIS,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H2+S-ACTOR,history + single group,2,S-ACTOR,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H2+S-LOCAL,history + single group,2,S-LOCAL,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H2+S-DIRECTIONAL,history + single group,2,S-DIRECTIONAL,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H2+S-SHAPE,history + single group,2,S-SHAPE,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H2+S-VIS,history + single group,2,S-VIS,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H5+S-ACTOR,history + single group,5,S-ACTOR,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H5+S-LOCAL,history + single group,5,S-LOCAL,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H5+S-DIRECTIONAL,history + single group,5,S-DIRECTIONAL,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H5+S-SHAPE,history + single group,5,S-SHAPE,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H5+S-VIS,history + single group,5,S-VIS,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H1+S-GEO,history + complete spatial,1,S-GEO,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H1+S-GEO+S-VIS,history + complete spatial,1,S-GEO+S-VIS,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H2+S-GEO,history + complete spatial,2,S-GEO,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H2+S-GEO+S-VIS,history + complete spatial,2,S-GEO+S-VIS,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H5+S-GEO,history + complete spatial,5,S-GEO,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,H5+S-GEO+S-VIS,history + complete spatial,5,S-GEO+S-VIS,,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,continuous
+FREQ,Empirical Frequency,S-DISC-ZONE,discrete spatial only,0,,S-DISC-ZONE,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,S-DISC
+FREQ,Empirical Frequency,H1+S-DISC-ZONE,history + discrete spatial,1,,S-DISC-ZONE,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,S-DISC
+FREQ,Empirical Frequency,H2+S-DISC-ZONE,history + discrete spatial,2,,S-DISC-ZONE,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,S-DISC
+FREQ,Empirical Frequency,H5+S-DISC-ZONE,history + discrete spatial,5,,S-DISC-ZONE,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,S-DISC
+FREQ,Empirical Frequency,S-DISC-PRESS,discrete spatial only,0,,S-DISC-PRESS,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,S-DISC
+FREQ,Empirical Frequency,H1+S-DISC-PRESS,history + discrete spatial,1,,S-DISC-PRESS,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,S-DISC
+FREQ,Empirical Frequency,H2+S-DISC-PRESS,history + discrete spatial,2,,S-DISC-PRESS,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,S-DISC
+FREQ,Empirical Frequency,H5+S-DISC-PRESS,history + discrete spatial,5,,S-DISC-PRESS,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,S-DISC
+FREQ,Empirical Frequency,S-DISC-ZP,discrete spatial only,0,,S-DISC-ZP,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,S-DISC
+FREQ,Empirical Frequency,H1+S-DISC-ZP,history + discrete spatial,1,,S-DISC-ZP,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,S-DISC
+FREQ,Empirical Frequency,H2+S-DISC-ZP,history + discrete spatial,2,,S-DISC-ZP,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,S-DISC
+FREQ,Empirical Frequency,H5+S-DISC-ZP,history + discrete spatial,5,,S-DISC-ZP,,False,unconditional frequency uses no inputs by definition (a spatial version would not be unconditional),canonical,S-DISC
+MARKOV,Markov Chain,none,no input,0,,,,False,empty input (only the unconditional frequency has no input),canonical,continuous
+MARKOV,Markov Chain,H1,history only,1,,,,True,,canonical,continuous
+MARKOV,Markov Chain,H2,history only,2,,,,True,,canonical,continuous
+MARKOV,Markov Chain,H5,history only,5,,,,True,,canonical,continuous
+MARKOV,Markov Chain,S-ACTOR,spatial only,0,S-ACTOR,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,S-LOCAL,spatial only,0,S-LOCAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,S-DIRECTIONAL,spatial only,0,S-DIRECTIONAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,S-SHAPE,spatial only,0,S-SHAPE,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,S-VIS,spatial only,0,S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,S-GEO,spatial only,0,S-GEO,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,S-GEO+S-VIS,spatial only,0,S-GEO+S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,H1+S-ACTOR,history + single group,1,S-ACTOR,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,H1+S-LOCAL,history + single group,1,S-LOCAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,H1+S-DIRECTIONAL,history + single group,1,S-DIRECTIONAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,H1+S-SHAPE,history + single group,1,S-SHAPE,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,H1+S-VIS,history + single group,1,S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,H2+S-ACTOR,history + single group,2,S-ACTOR,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,H2+S-LOCAL,history + single group,2,S-LOCAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,H2+S-DIRECTIONAL,history + single group,2,S-DIRECTIONAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,H2+S-SHAPE,history + single group,2,S-SHAPE,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,H2+S-VIS,history + single group,2,S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,H5+S-ACTOR,history + single group,5,S-ACTOR,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,H5+S-LOCAL,history + single group,5,S-LOCAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,H5+S-DIRECTIONAL,history + single group,5,S-DIRECTIONAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,H5+S-SHAPE,history + single group,5,S-SHAPE,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,H5+S-VIS,history + single group,5,S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,H1+S-GEO,history + complete spatial,1,S-GEO,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,H1+S-GEO+S-VIS,history + complete spatial,1,S-GEO+S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,H2+S-GEO,history + complete spatial,2,S-GEO,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,H2+S-GEO+S-VIS,history + complete spatial,2,S-GEO+S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,H5+S-GEO,history + complete spatial,5,S-GEO,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,H5+S-GEO+S-VIS,history + complete spatial,5,S-GEO+S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: SMARKOV with S-DISC),canonical,continuous
+MARKOV,Markov Chain,S-DISC-ZONE,discrete spatial only,0,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MARKOV,Markov Chain,H1+S-DISC-ZONE,history + discrete spatial,1,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MARKOV,Markov Chain,H2+S-DISC-ZONE,history + discrete spatial,2,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MARKOV,Markov Chain,H5+S-DISC-ZONE,history + discrete spatial,5,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MARKOV,Markov Chain,S-DISC-PRESS,discrete spatial only,0,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MARKOV,Markov Chain,H1+S-DISC-PRESS,history + discrete spatial,1,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MARKOV,Markov Chain,H2+S-DISC-PRESS,history + discrete spatial,2,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MARKOV,Markov Chain,H5+S-DISC-PRESS,history + discrete spatial,5,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MARKOV,Markov Chain,S-DISC-ZP,discrete spatial only,0,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MARKOV,Markov Chain,H1+S-DISC-ZP,history + discrete spatial,1,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MARKOV,Markov Chain,H2+S-DISC-ZP,history + discrete spatial,2,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MARKOV,Markov Chain,H5+S-DISC-ZP,history + discrete spatial,5,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+SMARKOV,Markov Chain,none,no input,0,,,,False,empty input (only the unconditional frequency has no input),adapted,continuous
+SMARKOV,Markov Chain,H1,history only,1,,,,False,SMARKOV without q(s_t) is the original Markov chain (cell = MARKOV),adapted,continuous
+SMARKOV,Markov Chain,H2,history only,2,,,,False,SMARKOV without q(s_t) is the original Markov chain (cell = MARKOV),adapted,continuous
+SMARKOV,Markov Chain,H5,history only,5,,,,False,SMARKOV without q(s_t) is the original Markov chain (cell = MARKOV),adapted,continuous
+SMARKOV,Markov Chain,S-ACTOR,spatial only,0,S-ACTOR,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,S-LOCAL,spatial only,0,S-LOCAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,S-DIRECTIONAL,spatial only,0,S-DIRECTIONAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,S-SHAPE,spatial only,0,S-SHAPE,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,S-VIS,spatial only,0,S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,S-GEO,spatial only,0,S-GEO,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,S-GEO+S-VIS,spatial only,0,S-GEO+S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,H1+S-ACTOR,history + single group,1,S-ACTOR,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,H1+S-LOCAL,history + single group,1,S-LOCAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,H1+S-DIRECTIONAL,history + single group,1,S-DIRECTIONAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,H1+S-SHAPE,history + single group,1,S-SHAPE,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,H1+S-VIS,history + single group,1,S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,H2+S-ACTOR,history + single group,2,S-ACTOR,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,H2+S-LOCAL,history + single group,2,S-LOCAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,H2+S-DIRECTIONAL,history + single group,2,S-DIRECTIONAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,H2+S-SHAPE,history + single group,2,S-SHAPE,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,H2+S-VIS,history + single group,2,S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,H5+S-ACTOR,history + single group,5,S-ACTOR,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,H5+S-LOCAL,history + single group,5,S-LOCAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,H5+S-DIRECTIONAL,history + single group,5,S-DIRECTIONAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,H5+S-SHAPE,history + single group,5,S-SHAPE,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,H5+S-VIS,history + single group,5,S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,H1+S-GEO,history + complete spatial,1,S-GEO,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,H1+S-GEO+S-VIS,history + complete spatial,1,S-GEO+S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,H2+S-GEO,history + complete spatial,2,S-GEO,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,H2+S-GEO+S-VIS,history + complete spatial,2,S-GEO+S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,H5+S-GEO,history + complete spatial,5,S-GEO,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,H5+S-GEO+S-VIS,history + complete spatial,5,S-GEO+S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: S-DISC configurations),adapted,continuous
+SMARKOV,Markov Chain,S-DISC-ZONE,discrete spatial only,0,,S-DISC-ZONE,,True,,adapted,S-DISC
+SMARKOV,Markov Chain,H1+S-DISC-ZONE,history + discrete spatial,1,,S-DISC-ZONE,,True,,adapted,S-DISC
+SMARKOV,Markov Chain,H2+S-DISC-ZONE,history + discrete spatial,2,,S-DISC-ZONE,,True,,adapted,S-DISC
+SMARKOV,Markov Chain,H5+S-DISC-ZONE,history + discrete spatial,5,,S-DISC-ZONE,,True,,adapted,S-DISC
+SMARKOV,Markov Chain,S-DISC-PRESS,discrete spatial only,0,,S-DISC-PRESS,,True,,adapted,S-DISC
+SMARKOV,Markov Chain,H1+S-DISC-PRESS,history + discrete spatial,1,,S-DISC-PRESS,,True,,adapted,S-DISC
+SMARKOV,Markov Chain,H2+S-DISC-PRESS,history + discrete spatial,2,,S-DISC-PRESS,,True,,adapted,S-DISC
+SMARKOV,Markov Chain,H5+S-DISC-PRESS,history + discrete spatial,5,,S-DISC-PRESS,,True,,adapted,S-DISC
+SMARKOV,Markov Chain,S-DISC-ZP,discrete spatial only,0,,S-DISC-ZP,,True,,adapted,S-DISC
+SMARKOV,Markov Chain,H1+S-DISC-ZP,history + discrete spatial,1,,S-DISC-ZP,,True,,adapted,S-DISC
+SMARKOV,Markov Chain,H2+S-DISC-ZP,history + discrete spatial,2,,S-DISC-ZP,,True,,adapted,S-DISC
+SMARKOV,Markov Chain,H5+S-DISC-ZP,history + discrete spatial,5,,S-DISC-ZP,,True,,adapted,S-DISC
+MLR,Multinomial Logistic Regression,none,no input,0,,,,False,empty input (only the unconditional frequency has no input),canonical,continuous
+MLR,Multinomial Logistic Regression,H1,history only,1,,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H2,history only,2,,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H5,history only,5,,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,S-ACTOR,spatial only,0,S-ACTOR,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,S-LOCAL,spatial only,0,S-LOCAL,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,S-DIRECTIONAL,spatial only,0,S-DIRECTIONAL,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,S-SHAPE,spatial only,0,S-SHAPE,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,S-VIS,spatial only,0,S-VIS,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,S-GEO,spatial only,0,S-GEO,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,S-GEO+S-VIS,spatial only,0,S-GEO+S-VIS,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H1+S-ACTOR,history + single group,1,S-ACTOR,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H1+S-LOCAL,history + single group,1,S-LOCAL,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H1+S-DIRECTIONAL,history + single group,1,S-DIRECTIONAL,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H1+S-SHAPE,history + single group,1,S-SHAPE,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H1+S-VIS,history + single group,1,S-VIS,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H2+S-ACTOR,history + single group,2,S-ACTOR,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H2+S-LOCAL,history + single group,2,S-LOCAL,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H2+S-DIRECTIONAL,history + single group,2,S-DIRECTIONAL,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H2+S-SHAPE,history + single group,2,S-SHAPE,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H2+S-VIS,history + single group,2,S-VIS,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H5+S-ACTOR,history + single group,5,S-ACTOR,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H5+S-LOCAL,history + single group,5,S-LOCAL,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H5+S-DIRECTIONAL,history + single group,5,S-DIRECTIONAL,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H5+S-SHAPE,history + single group,5,S-SHAPE,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H5+S-VIS,history + single group,5,S-VIS,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H1+S-GEO,history + complete spatial,1,S-GEO,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H1+S-GEO+S-VIS,history + complete spatial,1,S-GEO+S-VIS,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H2+S-GEO,history + complete spatial,2,S-GEO,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H2+S-GEO+S-VIS,history + complete spatial,2,S-GEO+S-VIS,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H5+S-GEO,history + complete spatial,5,S-GEO,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,H5+S-GEO+S-VIS,history + complete spatial,5,S-GEO+S-VIS,,,True,,canonical,continuous
+MLR,Multinomial Logistic Regression,S-DISC-ZONE,discrete spatial only,0,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLR,Multinomial Logistic Regression,H1+S-DISC-ZONE,history + discrete spatial,1,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLR,Multinomial Logistic Regression,H2+S-DISC-ZONE,history + discrete spatial,2,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLR,Multinomial Logistic Regression,H5+S-DISC-ZONE,history + discrete spatial,5,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLR,Multinomial Logistic Regression,S-DISC-PRESS,discrete spatial only,0,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLR,Multinomial Logistic Regression,H1+S-DISC-PRESS,history + discrete spatial,1,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLR,Multinomial Logistic Regression,H2+S-DISC-PRESS,history + discrete spatial,2,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLR,Multinomial Logistic Regression,H5+S-DISC-PRESS,history + discrete spatial,5,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLR,Multinomial Logistic Regression,S-DISC-ZP,discrete spatial only,0,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLR,Multinomial Logistic Regression,H1+S-DISC-ZP,history + discrete spatial,1,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLR,Multinomial Logistic Regression,H2+S-DISC-ZP,history + discrete spatial,2,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLR,Multinomial Logistic Regression,H5+S-DISC-ZP,history + discrete spatial,5,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+XGB,XGBoost,none,no input,0,,,,False,empty input (only the unconditional frequency has no input),canonical,continuous
+XGB,XGBoost,H1,history only,1,,,,True,,canonical,continuous
+XGB,XGBoost,H2,history only,2,,,,True,,canonical,continuous
+XGB,XGBoost,H5,history only,5,,,,True,,canonical,continuous
+XGB,XGBoost,S-ACTOR,spatial only,0,S-ACTOR,,,True,,canonical,continuous
+XGB,XGBoost,S-LOCAL,spatial only,0,S-LOCAL,,,True,,canonical,continuous
+XGB,XGBoost,S-DIRECTIONAL,spatial only,0,S-DIRECTIONAL,,,True,,canonical,continuous
+XGB,XGBoost,S-SHAPE,spatial only,0,S-SHAPE,,,True,,canonical,continuous
+XGB,XGBoost,S-VIS,spatial only,0,S-VIS,,,True,,canonical,continuous
+XGB,XGBoost,S-GEO,spatial only,0,S-GEO,,,True,,canonical,continuous
+XGB,XGBoost,S-GEO+S-VIS,spatial only,0,S-GEO+S-VIS,,,True,,canonical,continuous
+XGB,XGBoost,H1+S-ACTOR,history + single group,1,S-ACTOR,,,True,,canonical,continuous
+XGB,XGBoost,H1+S-LOCAL,history + single group,1,S-LOCAL,,,True,,canonical,continuous
+XGB,XGBoost,H1+S-DIRECTIONAL,history + single group,1,S-DIRECTIONAL,,,True,,canonical,continuous
+XGB,XGBoost,H1+S-SHAPE,history + single group,1,S-SHAPE,,,True,,canonical,continuous
+XGB,XGBoost,H1+S-VIS,history + single group,1,S-VIS,,,True,,canonical,continuous
+XGB,XGBoost,H2+S-ACTOR,history + single group,2,S-ACTOR,,,True,,canonical,continuous
+XGB,XGBoost,H2+S-LOCAL,history + single group,2,S-LOCAL,,,True,,canonical,continuous
+XGB,XGBoost,H2+S-DIRECTIONAL,history + single group,2,S-DIRECTIONAL,,,True,,canonical,continuous
+XGB,XGBoost,H2+S-SHAPE,history + single group,2,S-SHAPE,,,True,,canonical,continuous
+XGB,XGBoost,H2+S-VIS,history + single group,2,S-VIS,,,True,,canonical,continuous
+XGB,XGBoost,H5+S-ACTOR,history + single group,5,S-ACTOR,,,True,,canonical,continuous
+XGB,XGBoost,H5+S-LOCAL,history + single group,5,S-LOCAL,,,True,,canonical,continuous
+XGB,XGBoost,H5+S-DIRECTIONAL,history + single group,5,S-DIRECTIONAL,,,True,,canonical,continuous
+XGB,XGBoost,H5+S-SHAPE,history + single group,5,S-SHAPE,,,True,,canonical,continuous
+XGB,XGBoost,H5+S-VIS,history + single group,5,S-VIS,,,True,,canonical,continuous
+XGB,XGBoost,H1+S-GEO,history + complete spatial,1,S-GEO,,,True,,canonical,continuous
+XGB,XGBoost,H1+S-GEO+S-VIS,history + complete spatial,1,S-GEO+S-VIS,,,True,,canonical,continuous
+XGB,XGBoost,H2+S-GEO,history + complete spatial,2,S-GEO,,,True,,canonical,continuous
+XGB,XGBoost,H2+S-GEO+S-VIS,history + complete spatial,2,S-GEO+S-VIS,,,True,,canonical,continuous
+XGB,XGBoost,H5+S-GEO,history + complete spatial,5,S-GEO,,,True,,canonical,continuous
+XGB,XGBoost,H5+S-GEO+S-VIS,history + complete spatial,5,S-GEO+S-VIS,,,True,,canonical,continuous
+XGB,XGBoost,S-DISC-ZONE,discrete spatial only,0,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+XGB,XGBoost,H1+S-DISC-ZONE,history + discrete spatial,1,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+XGB,XGBoost,H2+S-DISC-ZONE,history + discrete spatial,2,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+XGB,XGBoost,H5+S-DISC-ZONE,history + discrete spatial,5,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+XGB,XGBoost,S-DISC-PRESS,discrete spatial only,0,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+XGB,XGBoost,H1+S-DISC-PRESS,history + discrete spatial,1,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+XGB,XGBoost,H2+S-DISC-PRESS,history + discrete spatial,2,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+XGB,XGBoost,H5+S-DISC-PRESS,history + discrete spatial,5,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+XGB,XGBoost,S-DISC-ZP,discrete spatial only,0,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+XGB,XGBoost,H1+S-DISC-ZP,history + discrete spatial,1,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+XGB,XGBoost,H2+S-DISC-ZP,history + discrete spatial,2,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+XGB,XGBoost,H5+S-DISC-ZP,history + discrete spatial,5,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLP,Multilayer Perceptron,none,no input,0,,,,False,empty input (only the unconditional frequency has no input),canonical,continuous
+MLP,Multilayer Perceptron,H1,history only,1,,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H2,history only,2,,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H5,history only,5,,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,S-ACTOR,spatial only,0,S-ACTOR,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,S-LOCAL,spatial only,0,S-LOCAL,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,S-DIRECTIONAL,spatial only,0,S-DIRECTIONAL,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,S-SHAPE,spatial only,0,S-SHAPE,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,S-VIS,spatial only,0,S-VIS,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,S-GEO,spatial only,0,S-GEO,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,S-GEO+S-VIS,spatial only,0,S-GEO+S-VIS,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H1+S-ACTOR,history + single group,1,S-ACTOR,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H1+S-LOCAL,history + single group,1,S-LOCAL,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H1+S-DIRECTIONAL,history + single group,1,S-DIRECTIONAL,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H1+S-SHAPE,history + single group,1,S-SHAPE,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H1+S-VIS,history + single group,1,S-VIS,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H2+S-ACTOR,history + single group,2,S-ACTOR,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H2+S-LOCAL,history + single group,2,S-LOCAL,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H2+S-DIRECTIONAL,history + single group,2,S-DIRECTIONAL,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H2+S-SHAPE,history + single group,2,S-SHAPE,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H2+S-VIS,history + single group,2,S-VIS,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H5+S-ACTOR,history + single group,5,S-ACTOR,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H5+S-LOCAL,history + single group,5,S-LOCAL,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H5+S-DIRECTIONAL,history + single group,5,S-DIRECTIONAL,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H5+S-SHAPE,history + single group,5,S-SHAPE,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H5+S-VIS,history + single group,5,S-VIS,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H1+S-GEO,history + complete spatial,1,S-GEO,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H1+S-GEO+S-VIS,history + complete spatial,1,S-GEO+S-VIS,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H2+S-GEO,history + complete spatial,2,S-GEO,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H2+S-GEO+S-VIS,history + complete spatial,2,S-GEO+S-VIS,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H5+S-GEO,history + complete spatial,5,S-GEO,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,H5+S-GEO+S-VIS,history + complete spatial,5,S-GEO+S-VIS,,,True,,canonical,continuous
+MLP,Multilayer Perceptron,S-DISC-ZONE,discrete spatial only,0,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLP,Multilayer Perceptron,H1+S-DISC-ZONE,history + discrete spatial,1,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLP,Multilayer Perceptron,H2+S-DISC-ZONE,history + discrete spatial,2,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLP,Multilayer Perceptron,H5+S-DISC-ZONE,history + discrete spatial,5,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLP,Multilayer Perceptron,S-DISC-PRESS,discrete spatial only,0,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLP,Multilayer Perceptron,H1+S-DISC-PRESS,history + discrete spatial,1,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLP,Multilayer Perceptron,H2+S-DISC-PRESS,history + discrete spatial,2,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLP,Multilayer Perceptron,H5+S-DISC-PRESS,history + discrete spatial,5,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLP,Multilayer Perceptron,S-DISC-ZP,discrete spatial only,0,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLP,Multilayer Perceptron,H1+S-DISC-ZP,history + discrete spatial,1,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLP,Multilayer Perceptron,H2+S-DISC-ZP,history + discrete spatial,2,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+MLP,Multilayer Perceptron,H5+S-DISC-ZP,history + discrete spatial,5,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+LSTM,Long Short-Term Memory,none,no input,0,,,,False,empty input (only the unconditional frequency has no input),canonical,continuous
+LSTM,Long Short-Term Memory,H1,history only,1,,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,H2,history only,2,,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,H5,history only,5,,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,S-ACTOR,spatial only,0,S-ACTOR,,,False,no event sequence in a spatial-only configuration (comparator: FusionHead),canonical,continuous
+LSTM,Long Short-Term Memory,S-LOCAL,spatial only,0,S-LOCAL,,,False,no event sequence in a spatial-only configuration (comparator: FusionHead),canonical,continuous
+LSTM,Long Short-Term Memory,S-DIRECTIONAL,spatial only,0,S-DIRECTIONAL,,,False,no event sequence in a spatial-only configuration (comparator: FusionHead),canonical,continuous
+LSTM,Long Short-Term Memory,S-SHAPE,spatial only,0,S-SHAPE,,,False,no event sequence in a spatial-only configuration (comparator: FusionHead),canonical,continuous
+LSTM,Long Short-Term Memory,S-VIS,spatial only,0,S-VIS,,,False,no event sequence in a spatial-only configuration (comparator: FusionHead),canonical,continuous
+LSTM,Long Short-Term Memory,S-GEO,spatial only,0,S-GEO,,,False,no event sequence in a spatial-only configuration (comparator: FusionHead),canonical,continuous
+LSTM,Long Short-Term Memory,S-GEO+S-VIS,spatial only,0,S-GEO+S-VIS,,,False,no event sequence in a spatial-only configuration (comparator: FusionHead),canonical,continuous
+LSTM,Long Short-Term Memory,H1+S-ACTOR,history + single group,1,S-ACTOR,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,H1+S-LOCAL,history + single group,1,S-LOCAL,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,H1+S-DIRECTIONAL,history + single group,1,S-DIRECTIONAL,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,H1+S-SHAPE,history + single group,1,S-SHAPE,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,H1+S-VIS,history + single group,1,S-VIS,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,H2+S-ACTOR,history + single group,2,S-ACTOR,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,H2+S-LOCAL,history + single group,2,S-LOCAL,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,H2+S-DIRECTIONAL,history + single group,2,S-DIRECTIONAL,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,H2+S-SHAPE,history + single group,2,S-SHAPE,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,H2+S-VIS,history + single group,2,S-VIS,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,H5+S-ACTOR,history + single group,5,S-ACTOR,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,H5+S-LOCAL,history + single group,5,S-LOCAL,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,H5+S-DIRECTIONAL,history + single group,5,S-DIRECTIONAL,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,H5+S-SHAPE,history + single group,5,S-SHAPE,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,H5+S-VIS,history + single group,5,S-VIS,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,H1+S-GEO,history + complete spatial,1,S-GEO,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,H1+S-GEO+S-VIS,history + complete spatial,1,S-GEO+S-VIS,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,H2+S-GEO,history + complete spatial,2,S-GEO,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,H2+S-GEO+S-VIS,history + complete spatial,2,S-GEO+S-VIS,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,H5+S-GEO,history + complete spatial,5,S-GEO,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,H5+S-GEO+S-VIS,history + complete spatial,5,S-GEO+S-VIS,,,True,,canonical,continuous
+LSTM,Long Short-Term Memory,S-DISC-ZONE,discrete spatial only,0,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+LSTM,Long Short-Term Memory,H1+S-DISC-ZONE,history + discrete spatial,1,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+LSTM,Long Short-Term Memory,H2+S-DISC-ZONE,history + discrete spatial,2,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+LSTM,Long Short-Term Memory,H5+S-DISC-ZONE,history + discrete spatial,5,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+LSTM,Long Short-Term Memory,S-DISC-PRESS,discrete spatial only,0,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+LSTM,Long Short-Term Memory,H1+S-DISC-PRESS,history + discrete spatial,1,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+LSTM,Long Short-Term Memory,H2+S-DISC-PRESS,history + discrete spatial,2,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+LSTM,Long Short-Term Memory,H5+S-DISC-PRESS,history + discrete spatial,5,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+LSTM,Long Short-Term Memory,S-DISC-ZP,discrete spatial only,0,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+LSTM,Long Short-Term Memory,H1+S-DISC-ZP,history + discrete spatial,1,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+LSTM,Long Short-Term Memory,H2+S-DISC-ZP,history + discrete spatial,2,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+LSTM,Long Short-Term Memory,H5+S-DISC-ZP,history + discrete spatial,5,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+FusionHead,Long Short-Term Memory,none,no input,0,,,,False,empty input (only the unconditional frequency has no input),adapted,continuous
+FusionHead,Long Short-Term Memory,H1,history only,1,,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,H2,history only,2,,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,H5,history only,5,,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,S-ACTOR,spatial only,0,S-ACTOR,,,True,,adapted,continuous
+FusionHead,Long Short-Term Memory,S-LOCAL,spatial only,0,S-LOCAL,,,True,,adapted,continuous
+FusionHead,Long Short-Term Memory,S-DIRECTIONAL,spatial only,0,S-DIRECTIONAL,,,True,,adapted,continuous
+FusionHead,Long Short-Term Memory,S-SHAPE,spatial only,0,S-SHAPE,,,True,,adapted,continuous
+FusionHead,Long Short-Term Memory,S-VIS,spatial only,0,S-VIS,,,True,,adapted,continuous
+FusionHead,Long Short-Term Memory,S-GEO,spatial only,0,S-GEO,,,True,,adapted,continuous
+FusionHead,Long Short-Term Memory,S-GEO+S-VIS,spatial only,0,S-GEO+S-VIS,,,True,,adapted,continuous
+FusionHead,Long Short-Term Memory,H1+S-ACTOR,history + single group,1,S-ACTOR,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,H1+S-LOCAL,history + single group,1,S-LOCAL,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,H1+S-DIRECTIONAL,history + single group,1,S-DIRECTIONAL,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,H1+S-SHAPE,history + single group,1,S-SHAPE,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,H1+S-VIS,history + single group,1,S-VIS,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,H2+S-ACTOR,history + single group,2,S-ACTOR,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,H2+S-LOCAL,history + single group,2,S-LOCAL,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,H2+S-DIRECTIONAL,history + single group,2,S-DIRECTIONAL,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,H2+S-SHAPE,history + single group,2,S-SHAPE,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,H2+S-VIS,history + single group,2,S-VIS,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,H5+S-ACTOR,history + single group,5,S-ACTOR,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,H5+S-LOCAL,history + single group,5,S-LOCAL,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,H5+S-DIRECTIONAL,history + single group,5,S-DIRECTIONAL,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,H5+S-SHAPE,history + single group,5,S-SHAPE,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,H5+S-VIS,history + single group,5,S-VIS,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,H1+S-GEO,history + complete spatial,1,S-GEO,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,H1+S-GEO+S-VIS,history + complete spatial,1,S-GEO+S-VIS,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,H2+S-GEO,history + complete spatial,2,S-GEO,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,H2+S-GEO+S-VIS,history + complete spatial,2,S-GEO+S-VIS,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,H5+S-GEO,history + complete spatial,5,S-GEO,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,H5+S-GEO+S-VIS,history + complete spatial,5,S-GEO+S-VIS,,,False,variant has no history input (spatial-only comparator),adapted,continuous
+FusionHead,Long Short-Term Memory,S-DISC-ZONE,discrete spatial only,0,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+FusionHead,Long Short-Term Memory,H1+S-DISC-ZONE,history + discrete spatial,1,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+FusionHead,Long Short-Term Memory,H2+S-DISC-ZONE,history + discrete spatial,2,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+FusionHead,Long Short-Term Memory,H5+S-DISC-ZONE,history + discrete spatial,5,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+FusionHead,Long Short-Term Memory,S-DISC-PRESS,discrete spatial only,0,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+FusionHead,Long Short-Term Memory,H1+S-DISC-PRESS,history + discrete spatial,1,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+FusionHead,Long Short-Term Memory,H2+S-DISC-PRESS,history + discrete spatial,2,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+FusionHead,Long Short-Term Memory,H5+S-DISC-PRESS,history + discrete spatial,5,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+FusionHead,Long Short-Term Memory,S-DISC-ZP,discrete spatial only,0,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+FusionHead,Long Short-Term Memory,H1+S-DISC-ZP,history + discrete spatial,1,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+FusionHead,Long Short-Term Memory,H2+S-DISC-ZP,history + discrete spatial,2,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+FusionHead,Long Short-Term Memory,H5+S-DISC-ZP,history + discrete spatial,5,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+RF-orig,Random Forest,none,no input,0,,,,False,empty input (only the unconditional frequency has no input),canonical,continuous
+RF-orig,Random Forest,H1,history only,1,,,,True,,canonical,continuous
+RF-orig,Random Forest,H2,history only,2,,,,True,,canonical,continuous
+RF-orig,Random Forest,H5,history only,5,,,,True,,canonical,continuous
+RF-orig,Random Forest,S-ACTOR,spatial only,0,S-ACTOR,,,True,,canonical,continuous
+RF-orig,Random Forest,S-LOCAL,spatial only,0,S-LOCAL,,,True,,canonical,continuous
+RF-orig,Random Forest,S-DIRECTIONAL,spatial only,0,S-DIRECTIONAL,,,True,,canonical,continuous
+RF-orig,Random Forest,S-SHAPE,spatial only,0,S-SHAPE,,,True,,canonical,continuous
+RF-orig,Random Forest,S-VIS,spatial only,0,S-VIS,,,True,,canonical,continuous
+RF-orig,Random Forest,S-GEO,spatial only,0,S-GEO,,,True,,canonical,continuous
+RF-orig,Random Forest,S-GEO+S-VIS,spatial only,0,S-GEO+S-VIS,,,True,,canonical,continuous
+RF-orig,Random Forest,H1+S-ACTOR,history + single group,1,S-ACTOR,,,True,,canonical,continuous
+RF-orig,Random Forest,H1+S-LOCAL,history + single group,1,S-LOCAL,,,True,,canonical,continuous
+RF-orig,Random Forest,H1+S-DIRECTIONAL,history + single group,1,S-DIRECTIONAL,,,True,,canonical,continuous
+RF-orig,Random Forest,H1+S-SHAPE,history + single group,1,S-SHAPE,,,True,,canonical,continuous
+RF-orig,Random Forest,H1+S-VIS,history + single group,1,S-VIS,,,True,,canonical,continuous
+RF-orig,Random Forest,H2+S-ACTOR,history + single group,2,S-ACTOR,,,True,,canonical,continuous
+RF-orig,Random Forest,H2+S-LOCAL,history + single group,2,S-LOCAL,,,True,,canonical,continuous
+RF-orig,Random Forest,H2+S-DIRECTIONAL,history + single group,2,S-DIRECTIONAL,,,True,,canonical,continuous
+RF-orig,Random Forest,H2+S-SHAPE,history + single group,2,S-SHAPE,,,True,,canonical,continuous
+RF-orig,Random Forest,H2+S-VIS,history + single group,2,S-VIS,,,True,,canonical,continuous
+RF-orig,Random Forest,H5+S-ACTOR,history + single group,5,S-ACTOR,,,True,,canonical,continuous
+RF-orig,Random Forest,H5+S-LOCAL,history + single group,5,S-LOCAL,,,True,,canonical,continuous
+RF-orig,Random Forest,H5+S-DIRECTIONAL,history + single group,5,S-DIRECTIONAL,,,True,,canonical,continuous
+RF-orig,Random Forest,H5+S-SHAPE,history + single group,5,S-SHAPE,,,True,,canonical,continuous
+RF-orig,Random Forest,H5+S-VIS,history + single group,5,S-VIS,,,True,,canonical,continuous
+RF-orig,Random Forest,H1+S-GEO,history + complete spatial,1,S-GEO,,,True,,canonical,continuous
+RF-orig,Random Forest,H1+S-GEO+S-VIS,history + complete spatial,1,S-GEO+S-VIS,,,True,,canonical,continuous
+RF-orig,Random Forest,H2+S-GEO,history + complete spatial,2,S-GEO,,,True,,canonical,continuous
+RF-orig,Random Forest,H2+S-GEO+S-VIS,history + complete spatial,2,S-GEO+S-VIS,,,True,,canonical,continuous
+RF-orig,Random Forest,H5+S-GEO,history + complete spatial,5,S-GEO,,,True,,canonical,continuous
+RF-orig,Random Forest,H5+S-GEO+S-VIS,history + complete spatial,5,S-GEO+S-VIS,,,True,,canonical,continuous
+RF-orig,Random Forest,S-DISC-ZONE,discrete spatial only,0,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-orig,Random Forest,H1+S-DISC-ZONE,history + discrete spatial,1,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-orig,Random Forest,H2+S-DISC-ZONE,history + discrete spatial,2,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-orig,Random Forest,H5+S-DISC-ZONE,history + discrete spatial,5,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-orig,Random Forest,S-DISC-PRESS,discrete spatial only,0,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-orig,Random Forest,H1+S-DISC-PRESS,history + discrete spatial,1,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-orig,Random Forest,H2+S-DISC-PRESS,history + discrete spatial,2,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-orig,Random Forest,H5+S-DISC-PRESS,history + discrete spatial,5,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-orig,Random Forest,S-DISC-ZP,discrete spatial only,0,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-orig,Random Forest,H1+S-DISC-ZP,history + discrete spatial,1,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-orig,Random Forest,H2+S-DISC-ZP,history + discrete spatial,2,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-orig,Random Forest,H5+S-DISC-ZP,history + discrete spatial,5,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-mix,Random Forest,none,no input,0,,,,False,empty input (only the unconditional frequency has no input),canonical,continuous
+RF-mix,Random Forest,H1,history only,1,,,,True,,canonical,continuous
+RF-mix,Random Forest,H2,history only,2,,,,True,,canonical,continuous
+RF-mix,Random Forest,H5,history only,5,,,,True,,canonical,continuous
+RF-mix,Random Forest,S-ACTOR,spatial only,0,S-ACTOR,,,True,,canonical,continuous
+RF-mix,Random Forest,S-LOCAL,spatial only,0,S-LOCAL,,,True,,canonical,continuous
+RF-mix,Random Forest,S-DIRECTIONAL,spatial only,0,S-DIRECTIONAL,,,True,,canonical,continuous
+RF-mix,Random Forest,S-SHAPE,spatial only,0,S-SHAPE,,,True,,canonical,continuous
+RF-mix,Random Forest,S-VIS,spatial only,0,S-VIS,,,True,,canonical,continuous
+RF-mix,Random Forest,S-GEO,spatial only,0,S-GEO,,,True,,canonical,continuous
+RF-mix,Random Forest,S-GEO+S-VIS,spatial only,0,S-GEO+S-VIS,,,True,,canonical,continuous
+RF-mix,Random Forest,H1+S-ACTOR,history + single group,1,S-ACTOR,,,True,,canonical,continuous
+RF-mix,Random Forest,H1+S-LOCAL,history + single group,1,S-LOCAL,,,True,,canonical,continuous
+RF-mix,Random Forest,H1+S-DIRECTIONAL,history + single group,1,S-DIRECTIONAL,,,True,,canonical,continuous
+RF-mix,Random Forest,H1+S-SHAPE,history + single group,1,S-SHAPE,,,True,,canonical,continuous
+RF-mix,Random Forest,H1+S-VIS,history + single group,1,S-VIS,,,True,,canonical,continuous
+RF-mix,Random Forest,H2+S-ACTOR,history + single group,2,S-ACTOR,,,True,,canonical,continuous
+RF-mix,Random Forest,H2+S-LOCAL,history + single group,2,S-LOCAL,,,True,,canonical,continuous
+RF-mix,Random Forest,H2+S-DIRECTIONAL,history + single group,2,S-DIRECTIONAL,,,True,,canonical,continuous
+RF-mix,Random Forest,H2+S-SHAPE,history + single group,2,S-SHAPE,,,True,,canonical,continuous
+RF-mix,Random Forest,H2+S-VIS,history + single group,2,S-VIS,,,True,,canonical,continuous
+RF-mix,Random Forest,H5+S-ACTOR,history + single group,5,S-ACTOR,,,True,,canonical,continuous
+RF-mix,Random Forest,H5+S-LOCAL,history + single group,5,S-LOCAL,,,True,,canonical,continuous
+RF-mix,Random Forest,H5+S-DIRECTIONAL,history + single group,5,S-DIRECTIONAL,,,True,,canonical,continuous
+RF-mix,Random Forest,H5+S-SHAPE,history + single group,5,S-SHAPE,,,True,,canonical,continuous
+RF-mix,Random Forest,H5+S-VIS,history + single group,5,S-VIS,,,True,,canonical,continuous
+RF-mix,Random Forest,H1+S-GEO,history + complete spatial,1,S-GEO,,,True,,canonical,continuous
+RF-mix,Random Forest,H1+S-GEO+S-VIS,history + complete spatial,1,S-GEO+S-VIS,,,True,,canonical,continuous
+RF-mix,Random Forest,H2+S-GEO,history + complete spatial,2,S-GEO,,,True,,canonical,continuous
+RF-mix,Random Forest,H2+S-GEO+S-VIS,history + complete spatial,2,S-GEO+S-VIS,,,True,,canonical,continuous
+RF-mix,Random Forest,H5+S-GEO,history + complete spatial,5,S-GEO,,,True,,canonical,continuous
+RF-mix,Random Forest,H5+S-GEO+S-VIS,history + complete spatial,5,S-GEO+S-VIS,,,True,,canonical,continuous
+RF-mix,Random Forest,S-DISC-ZONE,discrete spatial only,0,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-mix,Random Forest,H1+S-DISC-ZONE,history + discrete spatial,1,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-mix,Random Forest,H2+S-DISC-ZONE,history + discrete spatial,2,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-mix,Random Forest,H5+S-DISC-ZONE,history + discrete spatial,5,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-mix,Random Forest,S-DISC-PRESS,discrete spatial only,0,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-mix,Random Forest,H1+S-DISC-PRESS,history + discrete spatial,1,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-mix,Random Forest,H2+S-DISC-PRESS,history + discrete spatial,2,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-mix,Random Forest,H5+S-DISC-PRESS,history + discrete spatial,5,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-mix,Random Forest,S-DISC-ZP,discrete spatial only,0,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-mix,Random Forest,H1+S-DISC-ZP,history + discrete spatial,1,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-mix,Random Forest,H2+S-DISC-ZP,history + discrete spatial,2,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+RF-mix,Random Forest,H5+S-DISC-ZP,history + discrete spatial,5,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+NB,Naive Bayes,none,no input,0,,,,False,empty input (only the unconditional frequency has no input),canonical,continuous
+NB,Naive Bayes,H1,history only,1,,,,True,,canonical,continuous
+NB,Naive Bayes,H2,history only,2,,,,True,,canonical,continuous
+NB,Naive Bayes,H5,history only,5,,,,True,,canonical,continuous
+NB,Naive Bayes,S-ACTOR,spatial only,0,S-ACTOR,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,S-LOCAL,spatial only,0,S-LOCAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,S-DIRECTIONAL,spatial only,0,S-DIRECTIONAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,S-SHAPE,spatial only,0,S-SHAPE,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,S-VIS,spatial only,0,S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,S-GEO,spatial only,0,S-GEO,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,S-GEO+S-VIS,spatial only,0,S-GEO+S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,H1+S-ACTOR,history + single group,1,S-ACTOR,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,H1+S-LOCAL,history + single group,1,S-LOCAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,H1+S-DIRECTIONAL,history + single group,1,S-DIRECTIONAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,H1+S-SHAPE,history + single group,1,S-SHAPE,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,H1+S-VIS,history + single group,1,S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,H2+S-ACTOR,history + single group,2,S-ACTOR,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,H2+S-LOCAL,history + single group,2,S-LOCAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,H2+S-DIRECTIONAL,history + single group,2,S-DIRECTIONAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,H2+S-SHAPE,history + single group,2,S-SHAPE,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,H2+S-VIS,history + single group,2,S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,H5+S-ACTOR,history + single group,5,S-ACTOR,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,H5+S-LOCAL,history + single group,5,S-LOCAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,H5+S-DIRECTIONAL,history + single group,5,S-DIRECTIONAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,H5+S-SHAPE,history + single group,5,S-SHAPE,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,H5+S-VIS,history + single group,5,S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,H1+S-GEO,history + complete spatial,1,S-GEO,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,H1+S-GEO+S-VIS,history + complete spatial,1,S-GEO+S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,H2+S-GEO,history + complete spatial,2,S-GEO,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,H2+S-GEO+S-VIS,history + complete spatial,2,S-GEO+S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,H5+S-GEO,history + complete spatial,5,S-GEO,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,H5+S-GEO+S-VIS,history + complete spatial,5,S-GEO+S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HNB-hist / HNB-gauss),canonical,continuous
+NB,Naive Bayes,S-DISC-ZONE,discrete spatial only,0,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+NB,Naive Bayes,H1+S-DISC-ZONE,history + discrete spatial,1,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+NB,Naive Bayes,H2+S-DISC-ZONE,history + discrete spatial,2,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+NB,Naive Bayes,H5+S-DISC-ZONE,history + discrete spatial,5,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+NB,Naive Bayes,S-DISC-PRESS,discrete spatial only,0,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+NB,Naive Bayes,H1+S-DISC-PRESS,history + discrete spatial,1,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+NB,Naive Bayes,H2+S-DISC-PRESS,history + discrete spatial,2,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+NB,Naive Bayes,H5+S-DISC-PRESS,history + discrete spatial,5,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+NB,Naive Bayes,S-DISC-ZP,discrete spatial only,0,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+NB,Naive Bayes,H1+S-DISC-ZP,history + discrete spatial,1,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+NB,Naive Bayes,H2+S-DISC-ZP,history + discrete spatial,2,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+NB,Naive Bayes,H5+S-DISC-ZP,history + discrete spatial,5,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,canonical,S-DISC
+HNB-hist,Naive Bayes,none,no input,0,,,,False,empty input (only the unconditional frequency has no input),adapted,continuous
+HNB-hist,Naive Bayes,H1,history only,1,,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H2,history only,2,,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H5,history only,5,,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,S-ACTOR,spatial only,0,S-ACTOR,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,S-LOCAL,spatial only,0,S-LOCAL,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,S-DIRECTIONAL,spatial only,0,S-DIRECTIONAL,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,S-SHAPE,spatial only,0,S-SHAPE,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,S-VIS,spatial only,0,S-VIS,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,S-GEO,spatial only,0,S-GEO,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,S-GEO+S-VIS,spatial only,0,S-GEO+S-VIS,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H1+S-ACTOR,history + single group,1,S-ACTOR,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H1+S-LOCAL,history + single group,1,S-LOCAL,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H1+S-DIRECTIONAL,history + single group,1,S-DIRECTIONAL,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H1+S-SHAPE,history + single group,1,S-SHAPE,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H1+S-VIS,history + single group,1,S-VIS,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H2+S-ACTOR,history + single group,2,S-ACTOR,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H2+S-LOCAL,history + single group,2,S-LOCAL,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H2+S-DIRECTIONAL,history + single group,2,S-DIRECTIONAL,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H2+S-SHAPE,history + single group,2,S-SHAPE,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H2+S-VIS,history + single group,2,S-VIS,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H5+S-ACTOR,history + single group,5,S-ACTOR,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H5+S-LOCAL,history + single group,5,S-LOCAL,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H5+S-DIRECTIONAL,history + single group,5,S-DIRECTIONAL,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H5+S-SHAPE,history + single group,5,S-SHAPE,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H5+S-VIS,history + single group,5,S-VIS,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H1+S-GEO,history + complete spatial,1,S-GEO,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H1+S-GEO+S-VIS,history + complete spatial,1,S-GEO+S-VIS,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H2+S-GEO,history + complete spatial,2,S-GEO,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H2+S-GEO+S-VIS,history + complete spatial,2,S-GEO+S-VIS,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H5+S-GEO,history + complete spatial,5,S-GEO,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,H5+S-GEO+S-VIS,history + complete spatial,5,S-GEO+S-VIS,,,True,,adapted,continuous
+HNB-hist,Naive Bayes,S-DISC-ZONE,discrete spatial only,0,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist,Naive Bayes,H1+S-DISC-ZONE,history + discrete spatial,1,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist,Naive Bayes,H2+S-DISC-ZONE,history + discrete spatial,2,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist,Naive Bayes,H5+S-DISC-ZONE,history + discrete spatial,5,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist,Naive Bayes,S-DISC-PRESS,discrete spatial only,0,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist,Naive Bayes,H1+S-DISC-PRESS,history + discrete spatial,1,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist,Naive Bayes,H2+S-DISC-PRESS,history + discrete spatial,2,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist,Naive Bayes,H5+S-DISC-PRESS,history + discrete spatial,5,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist,Naive Bayes,S-DISC-ZP,discrete spatial only,0,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist,Naive Bayes,H1+S-DISC-ZP,history + discrete spatial,1,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist,Naive Bayes,H2+S-DISC-ZP,history + discrete spatial,2,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist,Naive Bayes,H5+S-DISC-ZP,history + discrete spatial,5,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss,Naive Bayes,none,no input,0,,,,False,empty input (only the unconditional frequency has no input),adapted,continuous
+HNB-gauss,Naive Bayes,H1,history only,1,,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H2,history only,2,,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H5,history only,5,,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,S-ACTOR,spatial only,0,S-ACTOR,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,S-LOCAL,spatial only,0,S-LOCAL,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,S-DIRECTIONAL,spatial only,0,S-DIRECTIONAL,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,S-SHAPE,spatial only,0,S-SHAPE,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,S-VIS,spatial only,0,S-VIS,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,S-GEO,spatial only,0,S-GEO,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,S-GEO+S-VIS,spatial only,0,S-GEO+S-VIS,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H1+S-ACTOR,history + single group,1,S-ACTOR,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H1+S-LOCAL,history + single group,1,S-LOCAL,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H1+S-DIRECTIONAL,history + single group,1,S-DIRECTIONAL,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H1+S-SHAPE,history + single group,1,S-SHAPE,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H1+S-VIS,history + single group,1,S-VIS,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H2+S-ACTOR,history + single group,2,S-ACTOR,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H2+S-LOCAL,history + single group,2,S-LOCAL,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H2+S-DIRECTIONAL,history + single group,2,S-DIRECTIONAL,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H2+S-SHAPE,history + single group,2,S-SHAPE,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H2+S-VIS,history + single group,2,S-VIS,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H5+S-ACTOR,history + single group,5,S-ACTOR,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H5+S-LOCAL,history + single group,5,S-LOCAL,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H5+S-DIRECTIONAL,history + single group,5,S-DIRECTIONAL,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H5+S-SHAPE,history + single group,5,S-SHAPE,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H5+S-VIS,history + single group,5,S-VIS,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H1+S-GEO,history + complete spatial,1,S-GEO,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H1+S-GEO+S-VIS,history + complete spatial,1,S-GEO+S-VIS,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H2+S-GEO,history + complete spatial,2,S-GEO,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H2+S-GEO+S-VIS,history + complete spatial,2,S-GEO+S-VIS,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H5+S-GEO,history + complete spatial,5,S-GEO,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,H5+S-GEO+S-VIS,history + complete spatial,5,S-GEO+S-VIS,,,True,,adapted,continuous
+HNB-gauss,Naive Bayes,S-DISC-ZONE,discrete spatial only,0,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss,Naive Bayes,H1+S-DISC-ZONE,history + discrete spatial,1,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss,Naive Bayes,H2+S-DISC-ZONE,history + discrete spatial,2,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss,Naive Bayes,H5+S-DISC-ZONE,history + discrete spatial,5,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss,Naive Bayes,S-DISC-PRESS,discrete spatial only,0,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss,Naive Bayes,H1+S-DISC-PRESS,history + discrete spatial,1,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss,Naive Bayes,H2+S-DISC-PRESS,history + discrete spatial,2,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss,Naive Bayes,H5+S-DISC-PRESS,history + discrete spatial,5,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss,Naive Bayes,S-DISC-ZP,discrete spatial only,0,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss,Naive Bayes,H1+S-DISC-ZP,history + discrete spatial,1,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss,Naive Bayes,H2+S-DISC-ZP,history + discrete spatial,2,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss,Naive Bayes,H5+S-DISC-ZP,history + discrete spatial,5,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist-T,Naive Bayes,none,no input,0,,,,False,empty input (only the unconditional frequency has no input),adapted,continuous
+HNB-hist-T,Naive Bayes,H1,history only,1,,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H2,history only,2,,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H5,history only,5,,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,S-ACTOR,spatial only,0,S-ACTOR,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,S-LOCAL,spatial only,0,S-LOCAL,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,S-DIRECTIONAL,spatial only,0,S-DIRECTIONAL,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,S-SHAPE,spatial only,0,S-SHAPE,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,S-VIS,spatial only,0,S-VIS,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,S-GEO,spatial only,0,S-GEO,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,S-GEO+S-VIS,spatial only,0,S-GEO+S-VIS,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H1+S-ACTOR,history + single group,1,S-ACTOR,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H1+S-LOCAL,history + single group,1,S-LOCAL,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H1+S-DIRECTIONAL,history + single group,1,S-DIRECTIONAL,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H1+S-SHAPE,history + single group,1,S-SHAPE,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H1+S-VIS,history + single group,1,S-VIS,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H2+S-ACTOR,history + single group,2,S-ACTOR,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H2+S-LOCAL,history + single group,2,S-LOCAL,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H2+S-DIRECTIONAL,history + single group,2,S-DIRECTIONAL,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H2+S-SHAPE,history + single group,2,S-SHAPE,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H2+S-VIS,history + single group,2,S-VIS,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H5+S-ACTOR,history + single group,5,S-ACTOR,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H5+S-LOCAL,history + single group,5,S-LOCAL,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H5+S-DIRECTIONAL,history + single group,5,S-DIRECTIONAL,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H5+S-SHAPE,history + single group,5,S-SHAPE,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H5+S-VIS,history + single group,5,S-VIS,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H1+S-GEO,history + complete spatial,1,S-GEO,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H1+S-GEO+S-VIS,history + complete spatial,1,S-GEO+S-VIS,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H2+S-GEO,history + complete spatial,2,S-GEO,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H2+S-GEO+S-VIS,history + complete spatial,2,S-GEO+S-VIS,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H5+S-GEO,history + complete spatial,5,S-GEO,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,H5+S-GEO+S-VIS,history + complete spatial,5,S-GEO+S-VIS,,,True,,adapted,continuous
+HNB-hist-T,Naive Bayes,S-DISC-ZONE,discrete spatial only,0,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist-T,Naive Bayes,H1+S-DISC-ZONE,history + discrete spatial,1,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist-T,Naive Bayes,H2+S-DISC-ZONE,history + discrete spatial,2,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist-T,Naive Bayes,H5+S-DISC-ZONE,history + discrete spatial,5,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist-T,Naive Bayes,S-DISC-PRESS,discrete spatial only,0,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist-T,Naive Bayes,H1+S-DISC-PRESS,history + discrete spatial,1,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist-T,Naive Bayes,H2+S-DISC-PRESS,history + discrete spatial,2,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist-T,Naive Bayes,H5+S-DISC-PRESS,history + discrete spatial,5,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist-T,Naive Bayes,S-DISC-ZP,discrete spatial only,0,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist-T,Naive Bayes,H1+S-DISC-ZP,history + discrete spatial,1,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist-T,Naive Bayes,H2+S-DISC-ZP,history + discrete spatial,2,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-hist-T,Naive Bayes,H5+S-DISC-ZP,history + discrete spatial,5,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss-T,Naive Bayes,none,no input,0,,,,False,empty input (only the unconditional frequency has no input),adapted,continuous
+HNB-gauss-T,Naive Bayes,H1,history only,1,,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H2,history only,2,,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H5,history only,5,,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,S-ACTOR,spatial only,0,S-ACTOR,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,S-LOCAL,spatial only,0,S-LOCAL,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,S-DIRECTIONAL,spatial only,0,S-DIRECTIONAL,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,S-SHAPE,spatial only,0,S-SHAPE,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,S-VIS,spatial only,0,S-VIS,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,S-GEO,spatial only,0,S-GEO,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,S-GEO+S-VIS,spatial only,0,S-GEO+S-VIS,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H1+S-ACTOR,history + single group,1,S-ACTOR,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H1+S-LOCAL,history + single group,1,S-LOCAL,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H1+S-DIRECTIONAL,history + single group,1,S-DIRECTIONAL,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H1+S-SHAPE,history + single group,1,S-SHAPE,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H1+S-VIS,history + single group,1,S-VIS,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H2+S-ACTOR,history + single group,2,S-ACTOR,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H2+S-LOCAL,history + single group,2,S-LOCAL,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H2+S-DIRECTIONAL,history + single group,2,S-DIRECTIONAL,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H2+S-SHAPE,history + single group,2,S-SHAPE,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H2+S-VIS,history + single group,2,S-VIS,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H5+S-ACTOR,history + single group,5,S-ACTOR,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H5+S-LOCAL,history + single group,5,S-LOCAL,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H5+S-DIRECTIONAL,history + single group,5,S-DIRECTIONAL,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H5+S-SHAPE,history + single group,5,S-SHAPE,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H5+S-VIS,history + single group,5,S-VIS,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H1+S-GEO,history + complete spatial,1,S-GEO,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H1+S-GEO+S-VIS,history + complete spatial,1,S-GEO+S-VIS,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H2+S-GEO,history + complete spatial,2,S-GEO,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H2+S-GEO+S-VIS,history + complete spatial,2,S-GEO+S-VIS,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H5+S-GEO,history + complete spatial,5,S-GEO,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,H5+S-GEO+S-VIS,history + complete spatial,5,S-GEO+S-VIS,,,True,,adapted,continuous
+HNB-gauss-T,Naive Bayes,S-DISC-ZONE,discrete spatial only,0,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss-T,Naive Bayes,H1+S-DISC-ZONE,history + discrete spatial,1,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss-T,Naive Bayes,H2+S-DISC-ZONE,history + discrete spatial,2,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss-T,Naive Bayes,H5+S-DISC-ZONE,history + discrete spatial,5,,S-DISC-ZONE,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss-T,Naive Bayes,S-DISC-PRESS,discrete spatial only,0,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss-T,Naive Bayes,H1+S-DISC-PRESS,history + discrete spatial,1,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss-T,Naive Bayes,H2+S-DISC-PRESS,history + discrete spatial,2,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss-T,Naive Bayes,H5+S-DISC-PRESS,history + discrete spatial,5,,S-DISC-PRESS,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss-T,Naive Bayes,S-DISC-ZP,discrete spatial only,0,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss-T,Naive Bayes,H1+S-DISC-ZP,history + discrete spatial,1,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss-T,Naive Bayes,H2+S-DISC-ZP,history + discrete spatial,2,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HNB-gauss-T,Naive Bayes,H5+S-DISC-ZP,history + discrete spatial,5,,S-DISC-ZP,,False,discrete S-DISC representations are registered only for the count-based adapted families,adapted,S-DISC
+HMM,Hidden Markov Model,none,no input,0,,,,False,empty input (only the unconditional frequency has no input),exploratory_adapted,continuous
+HMM,Hidden Markov Model,H1,history only,1,,,,True,,exploratory_adapted,continuous
+HMM,Hidden Markov Model,H2,history only,2,,,,True,,exploratory_adapted,continuous
+HMM,Hidden Markov Model,H5,history only,5,,,,True,,exploratory_adapted,continuous
+HMM,Hidden Markov Model,S-ACTOR,spatial only,0,S-ACTOR,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,S-LOCAL,spatial only,0,S-LOCAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,S-DIRECTIONAL,spatial only,0,S-DIRECTIONAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,S-SHAPE,spatial only,0,S-SHAPE,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,S-VIS,spatial only,0,S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,S-GEO,spatial only,0,S-GEO,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,S-GEO+S-VIS,spatial only,0,S-GEO+S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,H1+S-ACTOR,history + single group,1,S-ACTOR,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,H1+S-LOCAL,history + single group,1,S-LOCAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,H1+S-DIRECTIONAL,history + single group,1,S-DIRECTIONAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,H1+S-SHAPE,history + single group,1,S-SHAPE,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,H1+S-VIS,history + single group,1,S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,H2+S-ACTOR,history + single group,2,S-ACTOR,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,H2+S-LOCAL,history + single group,2,S-LOCAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,H2+S-DIRECTIONAL,history + single group,2,S-DIRECTIONAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,H2+S-SHAPE,history + single group,2,S-SHAPE,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,H2+S-VIS,history + single group,2,S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,H5+S-ACTOR,history + single group,5,S-ACTOR,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,H5+S-LOCAL,history + single group,5,S-LOCAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,H5+S-DIRECTIONAL,history + single group,5,S-DIRECTIONAL,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,H5+S-SHAPE,history + single group,5,S-SHAPE,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,H5+S-VIS,history + single group,5,S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,H1+S-GEO,history + complete spatial,1,S-GEO,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,H1+S-GEO+S-VIS,history + complete spatial,1,S-GEO+S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,H2+S-GEO,history + complete spatial,2,S-GEO,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,H2+S-GEO+S-VIS,history + complete spatial,2,S-GEO+S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,H5+S-GEO,history + complete spatial,5,S-GEO,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,H5+S-GEO+S-VIS,history + complete spatial,5,S-GEO+S-VIS,,,False,count model over discrete states; continuous s_t has no exact discrete equivalent (adapted model: HMM + S-DISC-ZONE),exploratory_adapted,continuous
+HMM,Hidden Markov Model,S-DISC-ZONE,discrete spatial only,0,,S-DISC-ZONE,,False,the model needs an event sequence (no history in this configuration),exploratory_adapted,S-DISC
+HMM,Hidden Markov Model,H1+S-DISC-ZONE,history + discrete spatial,1,,S-DISC-ZONE,,True,,exploratory_adapted,S-DISC
+HMM,Hidden Markov Model,H2+S-DISC-ZONE,history + discrete spatial,2,,S-DISC-ZONE,,True,,exploratory_adapted,S-DISC
+HMM,Hidden Markov Model,H5+S-DISC-ZONE,history + discrete spatial,5,,S-DISC-ZONE,,True,,exploratory_adapted,S-DISC
+HMM,Hidden Markov Model,S-DISC-PRESS,discrete spatial only,0,,S-DISC-PRESS,,False,the HMM zone emission is registered for S-DISC-ZONE only,exploratory_adapted,S-DISC
+HMM,Hidden Markov Model,H1+S-DISC-PRESS,history + discrete spatial,1,,S-DISC-PRESS,,False,the HMM zone emission is registered for S-DISC-ZONE only,exploratory_adapted,S-DISC
+HMM,Hidden Markov Model,H2+S-DISC-PRESS,history + discrete spatial,2,,S-DISC-PRESS,,False,the HMM zone emission is registered for S-DISC-ZONE only,exploratory_adapted,S-DISC
+HMM,Hidden Markov Model,H5+S-DISC-PRESS,history + discrete spatial,5,,S-DISC-PRESS,,False,the HMM zone emission is registered for S-DISC-ZONE only,exploratory_adapted,S-DISC
+HMM,Hidden Markov Model,S-DISC-ZP,discrete spatial only,0,,S-DISC-ZP,,False,the HMM zone emission is registered for S-DISC-ZONE only,exploratory_adapted,S-DISC
+HMM,Hidden Markov Model,H1+S-DISC-ZP,history + discrete spatial,1,,S-DISC-ZP,,False,the HMM zone emission is registered for S-DISC-ZONE only,exploratory_adapted,S-DISC
+HMM,Hidden Markov Model,H2+S-DISC-ZP,history + discrete spatial,2,,S-DISC-ZP,,False,the HMM zone emission is registered for S-DISC-ZONE only,exploratory_adapted,S-DISC
+HMM,Hidden Markov Model,H5+S-DISC-ZP,history + discrete spatial,5,,S-DISC-ZP,,False,the HMM zone emission is registered for S-DISC-ZONE only,exploratory_adapted,S-DISC

@@ -1,0 +1,1 @@
+.venv/bin/python -m pytest -q -p no:cacheprovider >  2>&1  360.17s user 28.25s system 99% cpu 6:31.39 total
