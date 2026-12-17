@@ -1,0 +1,79 @@
+{
+ "tolerances": {
+  "pass_exact_max_abs_prob": 1e-09,
+  "numerical_abs_nll": 1e-05,
+  "numerical_max_abs_prob": 0.001,
+  "numerical_requires_identical_selection": true
+ },
+ "results": [
+  {
+   "family": "XGB",
+   "configuration": "H5+S-GEO",
+   "fold": 0,
+   "same_rows": true,
+   "n_rows": 137423,
+   "strict_nll_new": 0.9392892242307344,
+   "strict_nll_stored": 0.9392892242307344,
+   "abs_nll_diff": 0.0,
+   "max_abs_prob_diff": 0.0,
+   "argmax_agreement": 1.0,
+   "selection_new": "{\"n_estimators\": 168, \"selected_candidate\": 0}",
+   "selection_stored": "{\"n_estimators\": 168, \"selected_candidate\": 0}",
+   "seconds_new": 767.0439751669765,
+   "seconds_stored": 734.8893304999947,
+   "verdict": "PASS-EXACT"
+  },
+  {
+   "family": "MLR",
+   "configuration": "H5",
+   "fold": 0,
+   "same_rows": true,
+   "n_rows": 137423,
+   "strict_nll_new": 1.1044985900027633,
+   "strict_nll_stored": 1.1044985900027633,
+   "abs_nll_diff": 0.0,
+   "max_abs_prob_diff": 0.0,
+   "argmax_agreement": 1.0,
+   "selection_new": "{\"C\": 10.0, \"converged\": true}",
+   "selection_stored": "{\"C\": 10.0, \"converged\": true}",
+   "seconds_new": 845.1481146659935,
+   "seconds_stored": 748.0848964579927,
+   "verdict": "PASS-EXACT"
+  },
+  {
+   "family": "MLP",
+   "configuration": "H5+S-GEO",
+   "fold": 0,
+   "same_rows": true,
+   "n_rows": 137423,
+   "strict_nll_new": 0.9395904062770107,
+   "strict_nll_stored": 0.9395904062770107,
+   "abs_nll_diff": 0.0,
+   "max_abs_prob_diff": 0.0,
+   "argmax_agreement": 1.0,
+   "selection_new": "{\"best_epoch\": 23, \"seed\": 2515947595}",
+   "selection_stored": "{\"best_epoch\": 23, \"seed\": 2515947595}",
+   "seconds_new": 71.57140454201726,
+   "seconds_stored": 153.78563470800873,
+   "verdict": "PASS-EXACT"
+  },
+  {
+   "family": "LSTM",
+   "configuration": "H5+S-GEO",
+   "fold": 0,
+   "same_rows": true,
+   "n_rows": 137423,
+   "strict_nll_new": 0.9458913276914988,
+   "strict_nll_stored": 0.9458913276914988,
+   "abs_nll_diff": 0.0,
+   "max_abs_prob_diff": 0.0,
+   "argmax_agreement": 1.0,
+   "selection_new": "{\"best_epoch\": 15, \"seed\": 2319985454}",
+   "selection_stored": "{\"best_epoch\": 15, \"seed\": 2319985454}",
+   "seconds_new": 261.7647239160142,
+   "seconds_stored": 643.9904889169848,
+   "verdict": "PASS-EXACT"
+  }
+ ],
+ "all_pass": true
+}

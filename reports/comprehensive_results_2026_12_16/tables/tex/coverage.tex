@@ -1,0 +1,31 @@
+\begin{table}[H]\centering\scriptsize
+\caption{Model $\times$ feature coverage (group A, canonical population): number of distinct evaluated configurations per block. --: not evaluated or not applicable; the reason for every cell is given in \texttt{model\_feature\_coverage\_matrix.csv}.}\label{tab:coverage}
+\begin{tabular}{@{}lcccccccccc@{}}\toprule
+Variant & no input & H only & S only & +S-GEO & +S groups & +S-VIS & LOGO & +S-DISC & +T & +S+T \\\midrule
+FREQ & 1 & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+FusionHead & -- & -- & 7 & -- & -- & -- & -- & -- & -- & -- \\
+HMM & -- & 3 & -- & -- & -- & -- & -- & 3 & -- & -- \\
+HNB-gauss & -- & 3 & 7 & 3 & 12 & 6 & 5 & -- & -- & -- \\
+HNB-gauss-T & -- & 3 & 7 & 3 & 12 & 6 & 5 & -- & -- & -- \\
+HNB-hist & -- & 3 & 7 & 3 & 12 & 6 & 5 & -- & -- & -- \\
+HNB-hist-T & -- & 3 & 7 & 3 & 12 & 6 & 5 & -- & -- & -- \\
+LSTM-6C & -- & 3 & -- & -- & -- & -- & -- & -- & -- & -- \\
+LSTM-fusion & -- & 3 & -- & 3 & 12 & 6 & 5 & -- & 6 & 3 \\
+MARKOV & -- & 3 & -- & -- & -- & -- & -- & -- & -- & -- \\
+MARKOV-noSTART & -- & 1 & -- & -- & -- & -- & -- & -- & -- & -- \\
+MLP & -- & 3 & 7 & 3 & 12 & 6 & 5 & -- & 6 & 3 \\
+MLR & -- & 3 & 7 & 3 & 12 & 6 & -- & -- & 6 & 3 \\
+NB & -- & 3 & -- & -- & -- & -- & -- & -- & -- & -- \\
+RF-leafDir (inner-CV) & -- & 3 & -- & -- & -- & -- & -- & -- & -- & -- \\
+RF-leafLap (inner-CV) & -- & 3 & -- & -- & -- & -- & -- & -- & -- & -- \\
+RF-mix & -- & 3 & 7 & 3 & 12 & 6 & 5 & -- & -- & -- \\
+RF-mix (inner-CV lambda) & -- & 1 & -- & 1 & -- & -- & -- & -- & -- & -- \\
+RF-mixP (inner-CV) & -- & 3 & -- & -- & -- & -- & -- & -- & -- & -- \\
+RF-mixU (inner-CV) & -- & 3 & -- & -- & -- & -- & -- & -- & -- & -- \\
+RF-orig & -- & 3 & 7 & 3 & 12 & 6 & 5 & -- & -- & -- \\
+RF-reselect (mix 1e-6) & -- & 3 & -- & -- & -- & -- & -- & -- & -- & -- \\
+SMARKOV & -- & -- & -- & -- & -- & -- & -- & 12 & -- & -- \\
+T-MARKOV & -- & -- & -- & -- & -- & -- & -- & -- & 3 & -- \\
+XGB & -- & 3 & 7 & 3 & 12 & 6 & 5 & -- & 8 & 5 \\
+\bottomrule\end{tabular}
+\end{table}

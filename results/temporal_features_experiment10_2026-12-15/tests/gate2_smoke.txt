@@ -1,0 +1,40 @@
+[2026-12-15 19:45:08] start family=XGB arm=smoke configs=['H5+S+T', 'H1+T'] folds=[0] pid=88912 runtime={'family': 'XGB', 'torch_loaded': False, 'xgboost_loaded': True} VECLIB=4 E9_TORCH_THREADS=None
+[2026-12-15 19:45:12] === smoke|XGB|H5+S+T|fold0: window 5, spatial ('S-GEO',), temporal ['t_period_2', 't_period_3', 't_period_4', 't_tau_s', 't_in_stoppage', 't_stoppage_elapsed_s', 't_gap_lag1_log', 't_gap_lag1_zero', 't_gap_lag2_log', 't_gap_lag2_zero', 't_gap_lag3_log', 't_gap_lag3_zero', 't_gap_lag4_log', 't_gap_lag4_zero'] (free disk 17.3 GiB)
+[2026-12-15 19:45:18]   cand 0 -> rounds 39/89 pooled inner LL 1.141450 (5s)
+[2026-12-15 19:45:19] done smoke|XGB|H5+S+T|fold0 in 7s (peak RSS 1547 MiB)
+[2026-12-15 19:45:19] === smoke|XGB|H1+T|fold0: window 1, spatial (), temporal ['t_period_2', 't_period_3', 't_period_4', 't_tau_s', 't_in_stoppage', 't_stoppage_elapsed_s'] (free disk 17.3 GiB)
+[2026-12-15 19:45:22]   cand 0 -> rounds 43/92 pooled inner LL 1.255784 (3s)
+[2026-12-15 19:45:23] done smoke|XGB|H1+T|fold0 in 4s (peak RSS 1547 MiB)
+[2026-12-15 19:45:23] worker finished
+XGB exit 0
+[2026-12-15 19:45:24] start family=MLR arm=smoke configs=['H5+S+T', 'H1+T'] folds=[0] pid=88921 runtime={'family': 'MLR', 'torch_loaded': False, 'xgboost_loaded': False} VECLIB=4 E9_TORCH_THREADS=None
+[2026-12-15 19:45:28] === smoke|MLR|H5+S+T|fold0: window 5, spatial ('S-GEO',), temporal ['t_period_2', 't_period_3', 't_period_4', 't_tau_s', 't_in_stoppage', 't_stoppage_elapsed_s', 't_gap_lag1_log', 't_gap_lag1_zero', 't_gap_lag2_log', 't_gap_lag2_zero', 't_gap_lag3_log', 't_gap_lag3_zero', 't_gap_lag4_log', 't_gap_lag4_zero'] (free disk 17.3 GiB)
+[2026-12-15 19:45:31]   refit C=10.0: iters 916+931 grad 2.3e-07 conv True (2s)
+[2026-12-15 19:45:31] done smoke|MLR|H5+S+T|fold0 in 3s (peak RSS 1465 MiB)
+[2026-12-15 19:45:31] === smoke|MLR|H1+T|fold0: window 1, spatial (), temporal ['t_period_2', 't_period_3', 't_period_4', 't_tau_s', 't_in_stoppage', 't_stoppage_elapsed_s'] (free disk 17.3 GiB)
+[2026-12-15 19:45:31]   refit C=10.0: iters 280+102 grad 2.0e-07 conv True (0s)
+[2026-12-15 19:45:31] done smoke|MLR|H1+T|fold0 in 0s (peak RSS 1465 MiB)
+[2026-12-15 19:45:31] worker finished
+MLR exit 0
+[2026-12-15 19:45:33] start family=MLP arm=smoke configs=['H5+S+T', 'H1+T'] folds=[0] pid=88931 runtime={'family': 'MLP', 'torch_loaded': False, 'xgboost_loaded': False} VECLIB=4 E9_TORCH_THREADS=2
+[2026-12-15 19:45:37] === smoke|MLP|H5+S+T|fold0: window 5, spatial ('S-GEO',), temporal ['t_period_2', 't_period_3', 't_period_4', 't_tau_s', 't_in_stoppage', 't_stoppage_elapsed_s', 't_gap_lag1_log', 't_gap_lag1_zero', 't_gap_lag2_log', 't_gap_lag2_zero', 't_gap_lag3_log', 't_gap_lag3_zero', 't_gap_lag4_log', 't_gap_lag4_zero'] (free disk 17.3 GiB)
+[2026-12-15 19:45:40]     epoch 1: train 2.64473 stop 2.53160 best@1 (0.1s)
+[2026-12-15 19:45:40]     epoch 2: train 2.42695 stop 2.23759 best@2 (0.0s)
+[2026-12-15 19:45:41] done smoke|MLP|H5+S+T|fold0 in 4s (peak RSS 1457 MiB)
+[2026-12-15 19:45:41] === smoke|MLP|H1+T|fold0: window 1, spatial (), temporal ['t_period_2', 't_period_3', 't_period_4', 't_tau_s', 't_in_stoppage', 't_stoppage_elapsed_s'] (free disk 16.3 GiB)
+[2026-12-15 19:45:41]     epoch 1: train 2.64628 stop 2.56835 best@1 (0.0s)
+[2026-12-15 19:45:41]     epoch 2: train 2.46887 stop 2.39175 best@2 (0.0s)
+[2026-12-15 19:45:41] done smoke|MLP|H1+T|fold0 in 0s (peak RSS 1457 MiB)
+[2026-12-15 19:45:41] worker finished
+MLP exit 0
+[2026-12-15 19:45:43] start family=LSTM arm=smoke configs=['H5+S+T', 'H1+T'] folds=[0] pid=88949 runtime={'family': 'LSTM', 'torch_loaded': False, 'xgboost_loaded': False} VECLIB=4 E9_TORCH_THREADS=2
+[2026-12-15 19:45:47] === smoke|LSTM|H5+S+T|fold0: window 5, spatial ('S-GEO',), temporal ['t_period_2', 't_period_3', 't_period_4', 't_tau_s', 't_in_stoppage', 't_stoppage_elapsed_s', 't_gap_lag1_log', 't_gap_lag1_zero', 't_gap_lag2_log', 't_gap_lag2_zero', 't_gap_lag3_log', 't_gap_lag3_zero', 't_gap_lag4_log', 't_gap_lag4_zero'] (free disk 16.3 GiB)
+[2026-12-15 19:45:49]     epoch 1: train 2.62910 stop 2.52238 best@1 (0.1s)
+[2026-12-15 19:45:49]     epoch 2: train 2.42913 stop 2.29371 best@2 (0.1s)
+[2026-12-15 19:45:51] done smoke|LSTM|H5+S+T|fold0 in 4s (peak RSS 1936 MiB)
+[2026-12-15 19:45:51] === smoke|LSTM|H1+T|fold0: window 1, spatial (), temporal ['t_period_2', 't_period_3', 't_period_4', 't_tau_s', 't_in_stoppage', 't_stoppage_elapsed_s'] (free disk 16.3 GiB)
+[2026-12-15 19:45:51]     epoch 1: train 2.66264 stop 2.64310 best@1 (0.0s)
+[2026-12-15 19:45:51]     epoch 2: train 2.60894 stop 2.59328 best@2 (0.0s)
+[2026-12-15 19:45:52] done smoke|LSTM|H1+T|fold0 in 0s (peak RSS 1936 MiB)
+[2026-12-15 19:45:52] worker finished
+LSTM exit 0

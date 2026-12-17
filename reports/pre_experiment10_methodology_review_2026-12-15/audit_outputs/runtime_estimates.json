@@ -1,0 +1,131 @@
+{
+ "mean_median_by_variant_source": {
+  "FusionHead|exp9": {
+   "mean": 75.91,
+   "median": 77.3
+  },
+  "HMM|exp9": {
+   "mean": 118.92,
+   "median": 92.88
+  },
+  "HNB-gauss|exp9": {
+   "mean": 77.68,
+   "median": 36.27
+  },
+  "HNB-gauss-T|exp9": {
+   "mean": 77.75,
+   "median": 36.32
+  },
+  "HNB-hist|exp9": {
+   "mean": 77.55,
+   "median": 36.15
+  },
+  "HNB-hist-T|exp9": {
+   "mean": 77.62,
+   "median": 36.22
+  },
+  "LSTM|exp9": {
+   "mean": 549.6,
+   "median": 529.33
+  },
+  "MLP|exp9": {
+   "mean": 145.46,
+   "median": 127.38
+  },
+  "MLR|exp8": {
+   "mean": 765.19,
+   "median": 277.88
+  },
+  "MLR|exp9": {
+   "mean": 540.29,
+   "median": 177.64
+  },
+  "RF-mix|exp9": {
+   "mean": 252.54,
+   "median": 146.82
+  },
+  "RF-orig|exp9": {
+   "mean": 252.47,
+   "median": 146.76
+  },
+  "SMARKOV|exp9": {
+   "mean": 12.95,
+   "median": 7.57
+  },
+  "XGB|exp8": {
+   "mean": 485.79,
+   "median": 406.66
+  },
+  "XGB|exp9": {
+   "mean": 366.68,
+   "median": 329.1
+  }
+ },
+ "chatgpt_formula_check": {
+  "value_s": 31572.9,
+  "hours": 8.77025
+ },
+ "base_medians_s": {
+  "MLR|H1": 217.3,
+  "MLR|H2": 103.9,
+  "MLR|H5": 763.7,
+  "MLR|H1+S-GEO": 1926.4,
+  "MLR|H2+S-GEO": 605.1,
+  "MLR|H5+S-GEO": 3174.3,
+  "XGB|H1": 359.9,
+  "XGB|H2": 823.4,
+  "XGB|H5": 485.1,
+  "XGB|H1+S-GEO": 430.9,
+  "XGB|H2+S-GEO": 846.7,
+  "XGB|H5+S-GEO": 654.2,
+  "MLP|H1": 37.6,
+  "MLP|H2": 63.1,
+  "MLP|H5": 94.8,
+  "MLP|H1+S-GEO": 130.8,
+  "MLP|H2+S-GEO": 179.5,
+  "MLP|H5+S-GEO": 153.8,
+  "LSTM|H1": 239.4,
+  "LSTM|H2": 513.3,
+  "LSTM|H5": 664.8,
+  "LSTM|H1+S-GEO": 621.6,
+  "LSTM|H2+S-GEO": 435.8,
+  "LSTM|H5+S-GEO": 687.4
+ },
+ "plans": {
+  "pilot": {
+   "fold_tasks": 16,
+   "sequential_hours_at_base_median": 2.82
+  },
+  "main_core": {
+   "fold_tasks": 120,
+   "sequential_hours_at_base_median": 19.74
+  },
+  "main_xgb_group_ablation": {
+   "fold_tasks": 10,
+   "sequential_hours_at_base_median": 1.82
+  },
+  "main_designC_probe": {
+   "fold_tasks": 10,
+   "sequential_hours_at_base_median": 1.64
+  },
+  "main_neural_seeds": {
+   "fold_tasks": 40,
+   "sequential_hours_at_base_median": 4.45
+  }
+ },
+ "main_total_sequential_hours_at_base_median": 27.65,
+ "scenarios_sequential_hours": {
+  "best": {
+   "pilot": 2.8,
+   "main": 27.6
+  },
+  "expected": {
+   "pilot": 3.4,
+   "main": 33.2
+  },
+  "conservative": {
+   "pilot": 4.2,
+   "main": 41.5
+  }
+ }
+}

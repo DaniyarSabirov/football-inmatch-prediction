@@ -1,0 +1,558 @@
+{
+ "inputs": {
+  "raw_rows": 1241255,
+  "raw_matches": 334,
+  "obs_rows": 864108,
+  "obs_matches": 334
+ },
+ "raw_timestamp": {
+  "missing_timestamp": 0,
+  "missing_t_seconds": 0,
+  "format_examples": [
+   "00:00:00.000",
+   "00:00:00.000",
+   "00:00:00.000"
+  ],
+  "fraction_digits_distribution": {
+   "3": 1241255
+  },
+  "fraction_ms_nonzero_share": 0.9970159234001071,
+  "periods": {
+   "1": 619925,
+   "2": 596801,
+   "3": 12367,
+   "4": 11807,
+   "5": 355
+  },
+  "min_minute_by_period": {
+   "1": 0,
+   "2": 45,
+   "3": 90,
+   "4": 105,
+   "5": 120
+  },
+  "min_t_seconds_by_period": {
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0,
+   "5": 0.0
+  }
+ },
+ "raw_consecutive_gaps": {
+  "pairs": 1240528,
+  "negative": 30,
+  "zero": 390155,
+  "zero_share": 0.3145072098332323,
+  "min_negative": -3215.592,
+  "quantiles": {
+   "q0": -3215.592,
+   "q0.01": 0.0,
+   "q0.05": 0.0,
+   "q0.1": 0.0,
+   "q0.25": 0.0,
+   "q0.5": 0.7210000000000036,
+   "q0.75": 1.5160000000000764,
+   "q0.9": 2.6689999999999827,
+   "q0.95": 4.124000000000024,
+   "q0.99": 25.5810000000001,
+   "q0.999": 71.78782500000007,
+   "q1": 3217.6459999999997,
+   "n": 1240528,
+   "mean": 1.6306031060967587,
+   "sd": 19.394888136607214
+  }
+ },
+ "raw_negative_gap_examples": [
+  {
+   "match_id": 3764661,
+   "period": 1,
+   "index_a": 1888,
+   "type_a": "Pass",
+   "ts_a": "00:46:55.485",
+   "index_b": 1889,
+   "type_b": "Ball Receipt*",
+   "ts_b": "00:00:01.614"
+  },
+  {
+   "match_id": 3773457,
+   "period": 1,
+   "index_a": 2181,
+   "type_a": "Pass",
+   "ts_a": "00:45:01.171",
+   "index_b": 2182,
+   "type_b": "Ball Receipt*",
+   "ts_b": "00:00:00.264"
+  },
+  {
+   "match_id": 3773474,
+   "period": 1,
+   "index_a": 2115,
+   "type_a": "Pass",
+   "ts_a": "00:46:56.825",
+   "index_b": 2116,
+   "type_b": "Ball Receipt*",
+   "ts_b": "00:00:01.089"
+  },
+  {
+   "match_id": 3773497,
+   "period": 1,
+   "index_a": 2211,
+   "type_a": "Pass",
+   "ts_a": "00:47:09.474",
+   "index_b": 2212,
+   "type_b": "Ball Receipt*",
+   "ts_b": "00:00:00.253"
+  },
+  {
+   "match_id": 3773571,
+   "period": 1,
+   "index_a": 2064,
+   "type_a": "Pass",
+   "ts_a": "00:45:54.804",
+   "index_b": 2065,
+   "type_b": "Ball Receipt*",
+   "ts_b": "00:00:00.726"
+  },
+  {
+   "match_id": 3773597,
+   "period": 1,
+   "index_a": 1847,
+   "type_a": "Pass",
+   "ts_a": "00:45:59.151",
+   "index_b": 1848,
+   "type_b": "Ball Receipt*",
+   "ts_b": "00:00:00.507"
+  },
+  {
+   "match_id": 3773597,
+   "period": 2,
+   "index_a": 4051,
+   "type_a": "Ball Receipt*",
+   "ts_a": "00:49:21.328",
+   "index_b": 4052,
+   "type_b": "Half End",
+   "ts_b": "00:49:20.758"
+  },
+  {
+   "match_id": 3773625,
+   "period": 1,
+   "index_a": 1973,
+   "type_a": "Pass",
+   "ts_a": "00:45:54.613",
+   "index_b": 1974,
+   "type_b": "Ball Receipt*",
+   "ts_b": "00:00:00.410"
+  }
+ ],
+ "raw_negative_gap_type_pairs_top": {
+  "Pass -> Ball Receipt*": 28,
+  "Ball Receipt* -> Half End": 2
+ },
+ "raw_zero_gap_type_pairs_top": {
+  "Ball Receipt* -> Carry": 241793,
+  "Ball Receipt* -> Pass": 36068,
+  "Ball Recovery -> Carry": 27391,
+  "Dispossessed -> Duel": 7941,
+  "Foul Committed -> Foul Won": 7708,
+  "Ball Receipt* -> Ball Recovery": 7224,
+  "Ball Receipt* -> Interception": 7069,
+  "Dribbled Past -> Dribble": 6061,
+  "Dribble -> Carry": 5517,
+  "Ball Receipt* -> Duel": 5360,
+  "Ball Receipt* -> Block": 4763,
+  "Duel -> Pass": 4495
+ },
+ "period_last_event_seconds": {
+  "1": {
+   "q0": 2693.336,
+   "q0.01": 2701.58774,
+   "q0.05": 2704.49475,
+   "q0.1": 2740.3062,
+   "q0.25": 2767.46825,
+   "q0.5": 2836.0339999999997,
+   "q0.75": 2941.12075,
+   "q0.9": 3058.9531,
+   "q0.95": 3124.97845,
+   "q0.99": 3277.3030800000015,
+   "q0.999": 3497.865104999996,
+   "q1": 3543.591,
+   "n": 334,
+   "mean": 2871.386395209581,
+   "sd": 131.6287683140041
+  },
+  "2": {
+   "q0": 2702.908,
+   "q0.01": 2758.97062,
+   "q0.05": 2823.63655,
+   "q0.1": 2879.7881,
+   "q0.25": 2942.3140000000003,
+   "q0.5": 3002.1980000000003,
+   "q0.75": 3086.198,
+   "q0.9": 3243.6614,
+   "q0.95": 3336.435,
+   "q0.99": 3485.22802,
+   "q0.999": 3547.2122079999995,
+   "q1": 3555.745,
+   "n": 334,
+   "mean": 3031.2078083832334,
+   "sd": 150.61521258074075
+  },
+  "3": {
+   "q0": 900.805,
+   "q0.01": 901.28107,
+   "q0.05": 903.1295,
+   "q0.1": 904.3948,
+   "q0.25": 948.3902499999999,
+   "q0.5": 968.2945,
+   "q0.75": 1026.1547500000001,
+   "q0.9": 1082.6872,
+   "q0.95": 1110.7329,
+   "q0.99": 1196.21833,
+   "q0.999": 1216.3708329999997,
+   "q1": 1218.61,
+   "n": 22,
+   "mean": 988.277681818182,
+   "sd": 76.04557696622487
+  },
+  "4": {
+   "q0": 904.882,
+   "q0.01": 907.66072,
+   "q0.05": 918.1564000000001,
+   "q0.1": 922.9762,
+   "q0.25": 964.18225,
+   "q0.5": 1023.5070000000001,
+   "q0.75": 1086.8085,
+   "q0.9": 1147.222,
+   "q0.95": 1165.9171999999999,
+   "q0.99": 1210.09784,
+   "q0.999": 1220.435384,
+   "q1": 1221.584,
+   "n": 22,
+   "mean": 1030.3363636363636,
+   "sd": 87.69061829810606
+  },
+  "5": {
+   "q0": 255.049,
+   "q0.01": 257.17756,
+   "q0.05": 265.6918,
+   "q0.1": 291.6082,
+   "q0.25": 348.8705,
+   "q0.5": 438.734,
+   "q0.75": 489.134,
+   "q0.9": 581.6114,
+   "q0.95": 773.8731999999994,
+   "q0.99": 1074.2090399999995,
+   "q0.999": 1141.7846040000002,
+   "q1": 1149.293,
+   "n": 15,
+   "mean": 462.29733333333337,
+   "sd": 206.53970280236408
+  }
+ },
+ "periods_exceeding_nominal_length_share": {
+  "1": 0.9910179640718563,
+  "2": 1.0,
+  "3": 1.0,
+  "4": 1.0,
+  "5": 0.0
+ },
+ "tier_values": {
+  "tier_b": 782377,
+  "tier_a": 81731
+ },
+ "canonical": {
+  "tier_b_rows": 782377,
+  "eligible": 690147,
+  "missing_tau": 0
+ },
+ "canonical_gap_prev_eligible": {
+  "undefined_first_in_period": 568,
+  "negative": 0,
+  "zero": 41385,
+  "zero_share_of_defined": 0.060014878643346155,
+  "gt30": 4784,
+  "gt60": 1229,
+  "gt120": 230,
+  "quantiles": {
+   "q0": 0.0,
+   "q0.01": 0.0,
+   "q0.05": 0.0,
+   "q0.1": 0.08599999999999852,
+   "q0.25": 0.5469999999997981,
+   "q0.5": 1.1059999999999945,
+   "q0.75": 1.7609999999999673,
+   "q0.9": 2.8600000000001273,
+   "q0.95": 4.030999999999954,
+   "q0.99": 22.42131999999993,
+   "q0.999": 78.32594400000112,
+   "q1": 349.63200000000006,
+   "n": 689579,
+   "mean": 1.8594292604618181,
+   "sd": 5.6892102410745
+  }
+ },
+ "history_availability_eligible": {
+  "lags_available_ge_1": 0.9991769869317696,
+  "lags_available_ge_2": 0.9982989131301012,
+  "lags_available_ge_4": 0.9965572551934588
+ },
+ "period_elapsed_eligible": {
+  "lt5s": 2303,
+  "lt10s": 4401,
+  "lt30s": 11412,
+  "quantiles": {
+   "q0": 0.04,
+   "q0.01": 16.43946,
+   "q0.05": 109.7526,
+   "q0.1": 239.7786,
+   "q0.25": 647.7085,
+   "q0.5": 1379.575,
+   "q0.75": 2149.0235000000002,
+   "q0.9": 2618.2168,
+   "q0.95": 2782.3915999999995,
+   "q0.99": 3017.7794800000006,
+   "q0.999": 3306.396380000024,
+   "q1": 3553.884,
+   "n": 690147,
+   "mean": 1408.4540478941444,
+   "sd": 866.8674351030504
+  }
+ },
+ "window_duration_h5_eligible": {
+  "q0": 0.03999999999996362,
+  "q0.01": 1.1979999999998654,
+  "q0.05": 1.9009999999999536,
+  "q0.1": 2.4080000000000155,
+  "q0.25": 3.5370000000000346,
+  "q0.5": 5.240000000000009,
+  "q0.75": 7.760999999999967,
+  "q0.9": 16.176000000000045,
+  "q0.95": 30.4969999999999,
+  "q0.99": 68.44810000000025,
+  "q0.999": 154.54390999999967,
+  "q1": 507.90399999999994,
+  "n": 687771,
+  "mean": 8.716244924546107,
+  "sd": 13.700584363719862,
+  "undefined": 2376
+ },
+ "log1p_gap_share_of_variance_explained_by_class_pair": 0.454261508168629,
+ "eligible_rows_whose_next_raw_record_has_ts_le_current": {
+  "count": 54403,
+  "share": 0.07882813371644012,
+  "next_type_top": {
+   "Carry": 29984,
+   "Duel": 10468,
+   "Foul Won": 6057,
+   "Pass": 3730,
+   "Clearance": 2159,
+   "Shot": 711,
+   "50/50": 546,
+   "Block": 334
+  }
+ },
+ "raw_vs_canonical_prev_gap_eligible": {
+  "raw_gap_quantiles": {
+   "q0": 0.0,
+   "q0.01": 0.0,
+   "q0.05": 0.0,
+   "q0.1": 0.0,
+   "q0.25": 0.0,
+   "q0.5": 0.16300000000001091,
+   "q0.75": 1.2129999999999654,
+   "q0.9": 2.4764000000000355,
+   "q0.95": 3.7539999999999054,
+   "q0.99": 19.880080000000078,
+   "q0.999": 60.86557600000217,
+   "q1": 264.9290000000001,
+   "n": 690147,
+   "mean": 1.2356371917866775,
+   "sd": 4.65967197732634
+  },
+  "rows_both_defined": 689579,
+  "share_canonical_gap_gt_raw_gap": 0.4065379021112882
+ },
+ "count_prev_canonical_obs_in_last_W_s": {
+  "5": {
+   "q0": 0.0,
+   "q0.01": 0.0,
+   "q0.05": 1.0,
+   "q0.1": 1.0,
+   "q0.25": 2.0,
+   "q0.5": 3.0,
+   "q0.75": 5.0,
+   "q0.9": 6.0,
+   "q0.95": 7.0,
+   "q0.99": 9.0,
+   "q0.999": 12.0,
+   "q1": 18.0,
+   "n": 690147,
+   "mean": 3.592134719125056,
+   "sd": 2.027729439024122
+  },
+  "10": {
+   "q0": 0.0,
+   "q0.01": 0.0,
+   "q0.05": 1.0,
+   "q0.1": 3.0,
+   "q0.25": 4.0,
+   "q0.5": 6.0,
+   "q0.75": 9.0,
+   "q0.9": 11.0,
+   "q0.95": 12.0,
+   "q0.99": 15.0,
+   "q0.999": 19.0,
+   "q1": 25.0,
+   "n": 690147,
+   "mean": 6.632928926735898,
+   "sd": 3.2327888749683047
+  },
+  "30": {
+   "q0": 0.0,
+   "q0.01": 1.0,
+   "q0.05": 3.0,
+   "q0.1": 6.0,
+   "q0.25": 11.0,
+   "q0.5": 17.0,
+   "q0.75": 22.0,
+   "q0.9": 26.0,
+   "q0.95": 29.0,
+   "q0.99": 33.0,
+   "q0.999": 40.0,
+   "q1": 49.0,
+   "n": 690147,
+   "mean": 16.46949707815871,
+   "sd": 7.674824068024935
+  }
+ },
+ "count_note": "Counts strictly-earlier canonical observations (index order) whose timestamp lies in [tau_t - W, tau_t]; running max makes it robust to rare negative raw gaps.",
+ "large_gap_examples_gt120s": [
+  {
+   "match_id": 3773377,
+   "period": 1,
+   "prev_index": 1331,
+   "prev_symbol": "Foul Committed",
+   "index": 1334,
+   "symbol": "Pass",
+   "gap_s": 121.112,
+   "raw_types_between": {
+    "Foul Won": 1,
+    "Injury Stoppage": 1
+   }
+  },
+  {
+   "match_id": 3773377,
+   "period": 1,
+   "prev_index": 1870,
+   "prev_symbol": "Foul Committed",
+   "index": 1872,
+   "symbol": "Shot",
+   "gap_s": 202.33,
+   "raw_types_between": {
+    "Foul Won": 1
+   }
+  },
+  {
+   "match_id": 3773387,
+   "period": 2,
+   "prev_index": 2619,
+   "prev_symbol": "Shot",
+   "index": 2621,
+   "symbol": "Pass",
+   "gap_s": 143.683,
+   "raw_types_between": {
+    "Goal Keeper": 1
+   }
+  },
+  {
+   "match_id": 3773428,
+   "period": 2,
+   "prev_index": 2802,
+   "prev_symbol": "Foul Committed",
+   "index": 2806,
+   "symbol": "Shot",
+   "gap_s": 137.077,
+   "raw_types_between": {
+    "Injury Stoppage": 2,
+    "Foul Won": 1
+   }
+  },
+  {
+   "match_id": 3773474,
+   "period": 2,
+   "prev_index": 2947,
+   "prev_symbol": "Foul Committed",
+   "index": 2953,
+   "symbol": "Shot",
+   "gap_s": 144.881,
+   "raw_types_between": {
+    "Substitution": 3,
+    "Foul Won": 1,
+    "Tactical Shift": 1
+   }
+  },
+  {
+   "match_id": 3773474,
+   "period": 2,
+   "prev_index": 3481,
+   "prev_symbol": "Foul Committed",
+   "index": 3486,
+   "symbol": "Pass",
+   "gap_s": 148.72,
+   "raw_types_between": {
+    "Injury Stoppage": 2,
+    "Foul Won": 1,
+    "Bad Behaviour": 1
+   }
+  },
+  {
+   "match_id": 3773477,
+   "period": 1,
+   "prev_index": 955,
+   "prev_symbol": "Shot",
+   "index": 957,
+   "symbol": "Pass",
+   "gap_s": 127.472,
+   "raw_types_between": {
+    "Goal Keeper": 1
+   }
+  },
+  {
+   "match_id": 3773477,
+   "period": 2,
+   "prev_index": 2446,
+   "prev_symbol": "Foul Committed",
+   "index": 2447,
+   "symbol": "Shot",
+   "gap_s": 231.982,
+   "raw_types_between": {}
+  },
+  {
+   "match_id": 3773477,
+   "period": 2,
+   "prev_index": 3480,
+   "prev_symbol": "Pressure",
+   "index": 3484,
+   "symbol": "Pass",
+   "gap_s": 149.212,
+   "raw_types_between": {
+    "Substitution": 2,
+    "Ball Receipt*": 1
+   }
+  },
+  {
+   "match_id": 3773587,
+   "period": 1,
+   "prev_index": 1488,
+   "prev_symbol": "Foul Committed",
+   "index": 1491,
+   "symbol": "Shot",
+   "gap_s": 144.811,
+   "raw_types_between": {
+    "Foul Won": 1,
+    "Bad Behaviour": 1
+   }
+  }
+ ]
+}

@@ -122,3 +122,20 @@ results/**/.progress.lock
 results/unified_benchmark_audit_2026-12-07/canonical_evaluation_manifest.parquet
 # Row-level reference feature values incl. raw event coordinates: raw-derived data is not published
 results/spatial_features_experiment8_2026-12-08/audit/reference_feature_comparison.csv
+
+# Experiment 10 and results documentation (2026-12): local-only artefacts.
+# Runtime worker/queue logs, pid and lock files (machine-specific); progress.json, resources/ and audit/ keep the evidence
+results/temporal_features_experiment10_2026-12-15/logs/
+# LaTeX build intermediates of the documentation reports (the .tex sources and compiled PDFs are tracked)
+reports/**/*.aux
+reports/**/*.log
+reports/**/*.out
+reports/**/*.toc
+reports/**/*.fls
+reports/**/*.fdb_latexmk
+reports/**/*.synctex.gz
+# Local review archives and their extracted copies (regenerable; contain copies of tracked files)
+thesis_*_review_*.zip
+thesis_*_review_*/
+thesis_comprehensive_results_*.zip
+thesis_comprehensive_results_*/

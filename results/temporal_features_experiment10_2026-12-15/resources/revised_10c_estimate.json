@@ -1,0 +1,56 @@
+{
+ "by_family": [
+  {
+   "family": "LSTM",
+   "fold_tasks": 50,
+   "low_s": 27683,
+   "high_s": 39988,
+   "low_h": 7.7,
+   "high_h": 11.1
+  },
+  {
+   "family": "MLP",
+   "fold_tasks": 50,
+   "low_s": 5432,
+   "high_s": 7845,
+   "low_h": 1.5,
+   "high_h": 2.2
+  },
+  {
+   "family": "MLR",
+   "fold_tasks": 25,
+   "low_s": 43879,
+   "high_s": 74086,
+   "low_h": 12.2,
+   "high_h": 20.6
+  },
+  {
+   "family": "T-MARKOV",
+   "fold_tasks": 15,
+   "low_s": 195,
+   "high_s": 975,
+   "low_h": 0.1,
+   "high_h": 0.3
+  },
+  {
+   "family": "XGB",
+   "fold_tasks": 40,
+   "low_s": 24812,
+   "high_s": 29541,
+   "low_h": 6.9,
+   "high_h": 8.2
+  }
+ ],
+ "fold_tasks": 180,
+ "compute_hours_low": 28.3,
+ "compute_hours_high": 42.3,
+ "wall_clock_hours_2_workers_low": 16.1,
+ "wall_clock_hours_2_workers_high": 21.5,
+ "disk_gb_estimate": 3.18,
+ "pilot_ratios": {
+  "xgb_H5+T/H5": 0.832,
+  "xgb_H5+S+T/H5+S-GEO": 0.997,
+  "mlr_H5+T/H5": 1.384
+ },
+ "assumptions": "2 workers, one family per process; single-machine contention as in the pilot; MLR S cells bounded by the 3,000-iteration L-BFGS cap"
+}

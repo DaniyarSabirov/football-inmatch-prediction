@@ -1,0 +1,124 @@
+# Experiment 10: incremental predictive value of physical-time (temporal) features.
+# REGISTRATION temporal_features_experiment10_v1, frozen 2026-12-15 BEFORE any model was trained on a temporal
+# feature (approved decisions: reports/pre_experiment10_methodology_review_2026-12-15/decision_log.md, completed
+# version in results/temporal_features_experiment10_2026-12-15/decision_log_completed.md).
+# New file; no existing configuration is edited. Notation: docs/mathematical_notation_standard.md.
+experiment_name: temporal_features_experiment10_v1
+frozen: "2026-12-15"
+task_config: configs/actions15_360current_v1.yaml        # canonical task, unchanged (no new task_version)
+task_version: actions15_360current_v1
+feature_set_version: temporal_v1
+evaluation_rows: results/unified_benchmark_audit_2026-12-07/canonical_evaluation_manifest.parquet   # 690,147 rows
+folds: "experiment 2 scenarioD15, 5 match-grouped folds (unchanged)"
+output_dir: results/temporal_features_experiment10_2026-12-15
+artefact_dir: data/interim/temporal_experiment10
+final_test: never loaded (no final-test evaluation in experiment 10; decision D-E14)
+
+# ------------------------------------------------------------------------------------------ features
+features:
+  module: src/temporal_experiment10/features.py
+  information_cutoff: "records with StatsBomb index <= index(e_t) of the same match period; start-time fields only"
+  population: canonical observations of the same sequence (the predecessors that define H_w)   # D-E5
+  time_unit: seconds, period-relative (StatsBomb `timestamp`)
+  tau0_seconds: 1.0                                            # ell = log(1 + Delta tau / tau0); D-E6
+  nominal_period_seconds: {1: 2700, 2: 2700, 3: 900, 4: 900}   # never the actual period length
+  groups:
+    T-CLOCK: [t_period_2, t_period_3, t_period_4, t_tau_s, t_in_stoppage, t_stoppage_elapsed_s]
+    T-GAP: "t_gap_lag{i}_log, t_gap_lag{i}_zero for i = 1..w-1 (design B)"
+    T-TEMPO: [t_nprev_5s, t_nprev_10s, t_nprev_30s, t_exposure_5s, t_exposure_10s, t_exposure_30s]   # exploratory only
+  excluded: [match_minute, period_progress, mean_gap, T-POSS (possession ids forbidden), duration,
+             time_to_next_event, actual period length, any record with index > index(e_t)]
+  missing_gap: "NaN in t_gap_lag{i}_log (exactly where H_w holds <START> at that lag); t_gap_lag{i}_zero = 0"
+  dimensions: {T_1: 6, T_2: 8, T_5: 14, "T^(5)": 14, T-TEMPO: 6}
+
+# ------------------------------------------------------------------------------------------ designs and configurations
+# S = S-GEO (40 columns of the experiment-8 registry; D-E2). +T = aligned T_w (design B; D-E3).
+configurations:
+  H1+T:      {window: 1, spatial: [],      temporal: [T-CLOCK, T-GAP], design: B}
+  H2+T:      {window: 2, spatial: [],      temporal: [T-CLOCK, T-GAP], design: B}
+  H5+T:      {window: 5, spatial: [],      temporal: [T-CLOCK, T-GAP], design: B}
+  H1+S+T:    {window: 1, spatial: [S-GEO], temporal: [T-CLOCK, T-GAP], design: B}
+  H2+S+T:    {window: 2, spatial: [S-GEO], temporal: [T-CLOCK, T-GAP], design: B}
+  H5+S+T:    {window: 5, spatial: [S-GEO], temporal: [T-CLOCK, T-GAP], design: B}
+  H5+S+T-CLOCK: {window: 5, spatial: [S-GEO], temporal: [T-CLOCK], design: B}        # E3, XGB only
+  H5+S+T-GAP:   {window: 5, spatial: [S-GEO], temporal: [T-GAP], design: B}          # E3, XGB only
+  H1+T^(5):  {window: 1, spatial: [], temporal: [T-CLOCK, T-GAP], design: C5}        # design C probe, XGB only
+  H2+T^(5):  {window: 2, spatial: [], temporal: [T-CLOCK, T-GAP], design: C5}        # design C probe, XGB only
+baselines:   # stored out-of-fold predictions, reused only after the reproduction gates pass (D-E9)
+  MLR: {source: experiment 8 primary, configurations: [H1, H2, H5, H1+S-GEO, H2+S-GEO, H5+S-GEO]}
+  XGB: {source: experiment 8 primary, configurations: [H1, H2, H5, H1+S-GEO, H2+S-GEO, H5+S-GEO]}
+  MLP: {source: experiment 9 primary + seed_sensitivity (replicates 1, 2 for H5, H5+S-GEO)}
+  LSTM: {source: experiment 9 primary + seed_sensitivity (replicates 1, 2 for H5, H5+S-GEO)}
+
+# ------------------------------------------------------------------------------------------ families (fixed hyperparameters; D-E8)
+families:
+  XGB:  {procedure: "experiment 8 run_xgb_fold, imported unchanged", config: configs/spatial_features_experiment8_v1.yaml,
+         candidate: theta_A, rounds: nested leave-one-inner-fold-out CV (4 lockstep inner boosters), nthread: 6,
+         inputs: "[one-hot H_w ; raw S-GEO ; temporal columns] float32, NaN native missing"}
+  MLR:  {procedure: "experiment 8 run_mlr_fold, imported unchanged", C: 10, solver: "LBFGSMLR, float64 phase L-BFGS-B
+         (the solver of the stored experiment-8 baselines H1/H2/H5/H5+S-GEO)",
+         inputs: "[one-hot H_w ; SpatialPreprocessor(S-GEO + temporal columns)] (train-partition mean/sd, missing indicators)"}
+  MLP:  {procedure: "experiment 9 fold_neural, imported unchanged", candidate: F, temporal_inputs: "concatenated with phi(s_t)"}
+  LSTM: {procedure: "experiment 9 fold_neural, imported unchanged", candidate: F,
+         temporal_inputs: "late fusion: concatenated with phi(s_t) after the LSTM encoder (u_t = [h_t ; phi(s_t) ; phi(t_t)])",
+         amendment_before_training: "per-step gap inputs (review proposal) replaced by late fusion; reason: identical
+         encoder as the baseline, identical information (lag-indexed in-window gaps), no new architecture"}
+  T-MARKOV: {procedure: "experiment 9 SpatialMarkov, unchanged; alpha by nested inner CV", exploratory: true,
+             states: {H1: "q = t_in_stoppage (2 levels; clock only - no gap enters an H1 model)",
+                      H2: "q = bin(Delta tau_{t,1}) in {0}, (0,1], (1,3], (3,10], >10 s (5 levels)",
+                      H5: "q = bin(Delta tau_{t,1}) (5 levels)"}}
+  neural_seeds: "seed derived from the BASE configuration name (e.g. H5+S-GEO), so H5+S+T and H5+S-GEO share the
+                 seed integer of each replicate r in {0, 1, 2} (matched seeds; input width differs, so initial
+                 weights of the first layer cannot be identical)"
+  preprocessing_scope: "every learned transformation is fitted on the rows that train the model being evaluated:
+                        outer-training rows for the outer fit; inner-training rows for every inner fit (XGB inner
+                        boosters use no learned preprocessing; MLR has no inner CV at fixed C; neural early stopping
+                        uses the experiment-9 convention: preprocessor fitted on the outer-training rows, which
+                        include the stopping matches - inherited, applied identically to baseline and +T)"
+
+# ------------------------------------------------------------------------------------------ stages
+stages:
+  10A: [feature build, feature cards, mandatory tests (pre-training), registration frozen]
+  10B-gate-1: input and compatibility verification (keys, labels, class order, folds, config hashes, metric code)
+  10B-gate-2: smoke fits (each family, small subset; not results)
+  10B-gate-3: baseline reproduction, fold 0, one representative configuration per family (through the experiment-10 worker)
+  10B-pilot: "XGB|H5+T, XGB|H5+S+T, MLR|H5+T; outer folds 0-4"
+  10C: remaining registered cells - REQUIRES SEPARATE APPROVAL
+reproduction_gates:
+  cells: {XGB: H5+S-GEO, MLR: H5, MLP: H5+S-GEO, LSTM: H5+S-GEO}     # fold 0
+  pass_exact: "max |p_new - p_stored| <= 1e-9"
+  pass_numerical: "same selected hyperparameters (XGB rounds; neural best epoch; MLR C and converged) AND
+                   |fold strict log loss difference| <= 1e-5 nats AND max |p_new - p_stored| <= 1e-3"
+  fail: "stored baselines of that family are not reused; all 5 baseline folds are retrained in the experiment-10
+         environment before any comparison of that family"
+
+# ------------------------------------------------------------------------------------------ evaluation and inference
+evaluation:
+  evaluator: src/unified_benchmark/evaluation.py (unchanged)
+  primary_metric: strict mean log loss (nats per row)
+  secondary: [clipped log loss, Brier, accuracy, macro-F1, weighted-F1, per-class precision/recall/AP, Shot AP, ECE]
+  delta_sign: "Delta = L(baseline) - L(baseline + T); positive = temporal features help"
+  confirmatory_family: "C1(m): Delta_T(m, H5); C2(m): Delta_T|S(m, H5); m in {MLR, XGB, MLP, LSTM}; 8 tests, Holm"
+  bootstrap: {unit: match, matches: 304, replicates: 1000, seed: 7, paired: true, interval: percentile}
+  p_value: "p = min(1, 2 * min((1 + #{d_b <= 0}) / (B + 1), (1 + #{d_b >= 0}) / (B + 1))), d_b = replicate Delta"
+  holm: "step-down over the 8 confirmatory p-values, applied only when all 8 exist (after 10C); the pilot reports
+         raw p and the Bonferroni bound min(1, 8 p) >= Holm-adjusted p"
+  equivalence_margin_nats: 0.002          # D-E11; descriptive sensitivity at 0.001, 0.005, 0.010
+  decision_rules:
+    improvement: "Holm-adjusted p < 0.05 and Delta > 0"
+    practically_relevant_improvement: "improvement and 95% CI lower bound > delta"
+    equivalence: "90% CI inside (-delta, +delta)"
+    inconclusive: "neither improvement (or deterioration) nor equivalence established"
+    note: "failure to establish an improvement is NOT evidence of equivalence"
+  infinite_log_loss: "report n_true_class_zero; strict Delta undefined -> clipped Delta reported and flagged"
+  weighting: {primary: row-weighted, secondary: match-weighted (mean of per-match means)}
+  inference_scope: "conditional on the 5 fitted outer-fold models; training-set variability and the dependence
+                    from overlapping CV training sets are not represented"
+
+# ------------------------------------------------------------------------------------------ resources (D-O1, D-O2)
+resources:
+  max_workers: 2
+  threads: {XGB: 6, MLR: "VECLIB_MAXIMUM_THREADS=4", torch: "as recorded in the reproduced checkpoint"}
+  min_free_disk_gib: 8                    # abort before a fold task if free space is below this threshold
+  store: [proba.npy (float64), row_id.npy, meta.json]
+  model_states: none                      # except nothing; reproduction checks compare probabilities only

@@ -1,0 +1,54 @@
+{
+ "checks": {
+  "manifest_rows_690147_and_304_matches": true,
+  "manifest_equals_stored_unified_manifest": true,
+  "class_order_equals_task_manifest": true,
+  "evaluator_class_order": true,
+  "targets_in_0_14": true,
+  "fold_sizes": {
+   "0": 137423,
+   "1": 137825,
+   "2": 139052,
+   "3": 137690,
+   "4": 138157
+  },
+  "no_final_test_in_manifest": true,
+  "baselines_reproduce_published_strict_nll_1e-12": true,
+  "baselines_hyperparameters_as_registered": true,
+  "baseline_config_hashes_match_current_configs": true,
+  "baselines_without_zero_probabilities": true
+ },
+ "config_sha256": {
+  "experiment8": "a356251f491fac9ce7a30a5616881ae570e25f6b751f32c07613cd306cd1886b",
+  "experiment9": "15424c2b4612a4e3ce8d60cd754e780a49610b7b679428a13f77291b9b8810ba",
+  "evaluator": "4a9a2d1504193c1d1e03434eead1b84f0c52b1049f956d02a74de3bad957d065",
+  "registration": "925d1f6099f3b1b37ba0d62e1cc815520fa2e5820193e18363f118c5f18636d4"
+ },
+ "mlr_nonconverged_baselines": [
+  {
+   "configuration": "H1",
+   "mlr_converged_folds": 5.0
+  },
+  {
+   "configuration": "H2",
+   "mlr_converged_folds": 5.0
+  },
+  {
+   "configuration": "H5",
+   "mlr_converged_folds": 5.0
+  },
+  {
+   "configuration": "H1+S-GEO",
+   "mlr_converged_folds": 1.0
+  },
+  {
+   "configuration": "H2+S-GEO",
+   "mlr_converged_folds": 5.0
+  },
+  {
+   "configuration": "H5+S-GEO",
+   "mlr_converged_folds": 0.0
+  }
+ ],
+ "passed": true
+}
