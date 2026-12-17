@@ -1,0 +1,22 @@
+id,check,status,evidence
+A1,registration hash = frozen copy,PASS,925d1f6099f3b1b3
+A2,temporal table content hash verified,PASS,992d565f02d2c074
+A3,"imported experiment 8/9 code, evaluator and canonical config unchanged vs git HEAD",PASS,9 files identical
+A4,no tracked file modified (git diff empty),PASS,empty
+B1,"all registered fold tasks present, verified, exact folds, valid probabilities, hashes",PASS,195 / 195 fold tasks
+B2,true-class probability never exactly 0 (strict log loss finite),PASS,0 zeros
+C1,"evaluation rows = 690,147 canonical rows; 304 matches; 5 folds",PASS,"690,147 rows, 304 matches"
+C2,no final-test match id in the evaluation rows (ids compared only; no final-test data loaded),PASS,"83 final-test ids, overlap 0"
+D1,XGB: registered candidate theta_A in every fold,PASS,50 folds; rounds 75-192
+D2,"MLR: C = 10, L-BFGS, no inner refits",PASS,30 folds
+D3,"neural: registered experiment-9 candidate F; torch threads as the stored baselines (MLP 1, LSTM 2)",PASS,100 folds; best epochs 4-48
+D4,"T-MARKOV: experiment-9 alpha grid, min count 20, alpha by inner CV",PASS,"15 folds; alpha [0.1, 0.3]"
+E1,temporal columns per configuration exactly as registered; no forbidden field,PASS,"dimensions {'H1+T': 6, 'H2+T': 8, 'H5+T': 14, 'H1+S+T': 6, 'H2+S+T': 8, 'H5+S+T': 14, 'H5+S+T-CLOCK': 6, 'H5+S+T-GAP': 8, 'H1+T^(5)': 14, 'H2+T^(5)': 14}"
+E2,H1+T has no gap column (aligned design B),PASS,T_1 = T-CLOCK only
+F1,neural +T seeds equal the stored baseline seed of the same replicate (matched),PASS,100 matched pairs checked
+G1,"MLR +T convergence (documented; non-convergence = 3,000-iteration cap)",PASS,H1+S+T: 1/5; H1+T: 5/5; H2+S+T: 0/5; H2+T: 5/5; H5+S+T: 0/5; H5+T: 5/5
+H1,strict NLL recomputed independently from raw checkpoints,PASS,max |diff| 0.00e+00
+H2,Holm step-down recomputed independently,PASS,"[0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016]"
+H3,p-value formula: minimum attainable 2/(B+1),PASS,min p 0.00200
+H4,registered decision rules applied consistently,PASS,"C1(MLR): practically relevant improvement, C2(MLR): practically relevant improvement, C1(XGB): practically relevant improvement, C2(XGB): practically relevant improvement, C1(MLP): practically relevant improvement, C2(MLP): practically relevant improvement, C1(LSTM): practically relevant improvement, C2(LSTM): practically relevant improvement"
+I1,determinism re-runs bit-identical,PASS,T-MARKOV|H5+T|fold1: bit-identical; MLP|H5+T|fold0: bit-identical

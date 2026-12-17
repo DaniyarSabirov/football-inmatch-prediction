@@ -1,0 +1,766 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx,booktabs,array,longtable,xcolor,microtype,enumitem,caption,float,adjustbox}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt}
+\graphicspath{{figures/}}
+\sloppy
+\newcommand{\src}[1]{\par\vspace{1pt}{\footnotesize\textit{Source:} \texttt{#1}}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbb{1}}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Next-action prediction in football event data\\[3pt]
+Comprehensive mathematical and empirical results reference}\\[8pt]
+{\small Bachelor thesis --- state of all results as of 16 December 2026 --- version 1.1 (17 December 2026)\quad
+task \texttt{actions15\_360current\_v1}}\\[3pt]
+{\small Directory: \texttt{reports/comprehensive\_results\_2026\_12\_16/}}
+\end{center}
+
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Status of every number in this document.}
+\begin{itemize}
+\item All results are \textbf{out-of-fold estimates on development data}. Group A results (all values in the
+  main text) use the full canonical population: 304 Tier B matches, 690{,}147 rows, 5 match-grouped folds.
+  Group B results use subsets of these rows (690{,}110, 620{,}357 or 69{,}790 rows). The historical
+  Experiments 1--4 used other tasks and row sets (Section~1).
+\item \textbf{No final held-out evaluation has been carried out.} The 83 final-test matches were not loaded
+  for this report or for any experiment summarised here.
+\item The development folds were also used for model and protocol choices, so the best values below are
+  optimistic as estimates of performance on unseen matches.
+\item No experiment was run and no model was trained for this report. All numbers are read from verified
+  result files. The only new computations are read-only re-analyses of stored predictions and per-match
+  losses.
+\end{itemize}}}
+
+\medskip\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\small\raggedright
+\textbf{Version 1.1 (17 December 2026).} Corrections after a final independent audit
+(\texttt{final\_audit\_response\_2026-12-17.md}). \textbf{No numerical result changed.}
+\begin{itemize}
+\item The master-table flag \texttt{has\_spatial} was wrong for the 18 records named
+  \texttt{H$w$+S+T}, \texttt{H5+S+T-CLOCK} and \texttt{H5+S+T-GAP}; it is fixed.
+\item Every ECE value is now labelled with its binning convention: 10 or 15 bins, left- or right-closed
+  (Section~\ref{sec:metrics}).
+\item Notation follows the standard throughout: counts $n(\cdot)$; $N$ for evaluation rows and $n_{\text{tr}}$
+  for training rows; $f_j$, $\rho$ and $\Theta$ in the HMM; $\omega$ for the RF mixture; $\tilde{\mathbf s}_t$,
+  $\tilde{\mathbf t}_t$ for preprocessed blocks; $n_{\text{boot}}$ for bootstrap resamples.
+\item The decision metrics and their zero-division convention are defined explicitly, and the HMM
+  initialisation is stated exactly as implemented.
+\item Three inaccurate statements are corrected: on populations, the temporal information cut-off and
+  post-hoc calibration.
+\item The deduplication rule is stated, and the 60 configurations are distinguished from the 440
+  variant $\times$ configuration combinations.
+\end{itemize}
+Version 1.0 is preserved unchanged in \texttt{v1.0\_original/}.}}
+
+\tableofcontents
+\newpage
+
+%=====================================================================================================
+\section{Scope, populations and how to read this document}
+This document is a \emph{results-oriented} reference, not a chronological report. It gives:
+\begin{itemize}
+\item the implemented mathematical definition of every model family (Section~\ref{sec:models});
+\item every feature block (Section~\ref{sec:features}) and which model received which block
+  (Section~\ref{sec:coverage});
+\item all results on the canonical task, organised by scientific question (Section~\ref{sec:questions});
+\item a complete master table of every model, variant and configuration (Appendix~\ref{app:master}).
+\end{itemize}
+
+\paragraph{Comparability groups.} Each result in the master table belongs to exactly one group. Numbers from
+different groups are never compared.
+\begin{description}[leftmargin=1.2em,style=nextline]
+\item[Group A --- canonical population.] Task \texttt{actions15\_360current\_v1}, all 690{,}147 rows, out-of-fold
+  over the same 5 folds. Experiments 5--10 and the unified history-only benchmark. All values in the main text
+  are group A unless stated.
+\item[Group B --- canonical row subsets.] The same task, evaluated on a subset of rows: complete-case rows, or
+  rows with a missing spatial value. These values are not comparable with group A.
+\item[Historical groups H-Exp1 to H-Exp4.] Experiments 1--4 used other tasks: \texttt{filtered8},
+  \texttt{fullstream9}, \texttt{scenarioD15}, a historical \texttt{actions15} and Protocol A. They had other
+  taxonomies, row sets or tiers. They are reported only for traceability and are labelled with their task.
+\end{description}
+
+\paragraph{Counts (from \texttt{tables/master\_summary.json}).}
+\begin{itemize}
+\item The master table has 896 rows, of which 754 are unique results \emph{under the implemented
+  deduplication rule}.
+  \begin{itemize}
+  \item Two records are duplicates iff they have the same variant, configuration, replicate and population,
+    and strict log loss equal within $10^{-9}$. When both are infinite, the clipped log loss is compared.
+  \item The representative is the record with the most reported metrics, then the earliest experiment. The
+    other 142 records are flagged \texttt{duplicate\_of}.
+  \item Other metrics of a duplicate may differ. ECE differs in 17 linked records because the evaluators bin
+    differently (Section~\ref{sec:metrics}).
+  \item A unique result is not the same as an independent model fit. Seed replicates and sensitivity
+    variants are separate results. The same RF-orig$|$H5 predictions also appear twice, because Experiment 7
+    reported no clipped value and so cannot be matched by the rule.
+  \end{itemize}
+\item Group A has 644 rows (502 unique), group B has 106 and the historical groups have 146.
+\item Group A covers 9 model families (10 labels: the LSTM's spatial-only head, FusionHead, is listed
+  separately) and 25 variants.
+  \begin{itemize}
+  \item 60 is the number of distinct \emph{feature configurations} (input sets such as \texttt{H5+S-GEO}).
+  \item 440 is the number of evaluated \emph{model-variant $\times$ feature-configuration} combinations.
+  \end{itemize}
+\item 49 unique group A results have infinite strict log loss.
+\end{itemize}
+
+\paragraph{Variants versus families.} A \emph{family} is a mathematical model class, such as the random
+forest. A \emph{variant} is a concrete estimator inside a family: for example RF-orig (unsmoothed leaf
+frequencies) or RF-mix (mixture with a prior). Variants can differ in their probability output, and hence in
+log loss, while sharing the same trees.
+
+%=====================================================================================================
+\section{Task, data and notation}\label{sec:task}
+\begin{itemize}
+\item \textbf{Events.} An event stream is ordered by StatsBomb \texttt{index}; $t$ is an event index, not
+  time. $e_t\in\{1,\dots,K\}$ is the class of the current event, $K=15$, and code ids are $c-1$.
+\item \textbf{Target.} The target is the class of the next canonical event in the same match and period:
+  $y_t:=e_{t+1}$. Targets never cross a period or a match, and period 5 is excluded.
+\item \textbf{Rows.} A row is eligible iff the \emph{current} event $e_t$ has a usable 360 freeze-frame
+  (Protocol B). The target needs no snapshot.
+\item \textbf{Classes} (code id order 0--14), with their supports among the 690{,}147 targets: Pass 277{,}340;
+  Carry 227{,}728; Ball Recovery 26{,}560; Clearance 10{,}294; Dribble 8{,}216; Shot 7{,}212; Miscontrol
+  7{,}247; Dispossessed 6{,}280; Pressure 85{,}509; Duel 6{,}851; Interception 6{,}210; Block 10{,}585; Goal
+  Keeper 3{,}149; Foul Committed 6{,}407; 50/50 559. Shot prevalence is $0.0104$.
+\item \textbf{History window.} $H_t^{(w)}=(e_{t-w+1},\dots,e_t)$, oldest first. Positions before the start
+  of the sequence hold the symbol START, giving 16 symbols. $w$ counts the current event. A chain that
+  conditions on $H_t^{(w)}$ has order $w$.
+\item \textbf{Feature blocks.} $\mathbf s_t$ is a spatial block, computed from the 360 snapshot of $e_t$, and
+  $\mathbf t_t$ is a temporal block. Physical time is $\tau_t$, in seconds relative to the period start. The
+  gap at lag $i$ is $\Delta\tau_{t,i}=\tau_{t-i+1}-\tau_{t-i}$.
+\item \textbf{Configurations.} Names such as \texttt{H5+S-GEO} list the input blocks. \textbf{+T} means the
+  aligned temporal block $T_w$, and $T^{(5)}$ always uses 4 gaps. Inside \texttt{H$w$+S+T}, S means S-GEO.
+\item \textbf{Splits.} 5 match-grouped outer folds, as in Experiment 2. Hyperparameters are chosen by nested
+  inner CV inside each outer-training set, or fixed in advance by a registered protocol.
+\end{itemize}
+
+%=====================================================================================================
+\section{Metrics and statistical inference}\label{sec:metrics}
+Let $p_{t,c}=\hat P(y_t=c\mid x_t)$, let $\hat y_t=\arg\max_c p_{t,c}$ (ties go to the smallest class id),
+let $N$ be the number of evaluated rows and let $N_c=\#\{t:y_t=c\}$. All metrics are computed on the pooled
+out-of-fold predictions (\texttt{src/unified\_benchmark/evaluation.py}; earlier experiments use
+\texttt{src/sequence\_models/evaluation\_v2.py}, with the same decision-metric conventions).
+\begin{align*}
+\LL_{\text{strict}}&=-\frac1N\sum_t\log p_{t,y_t}\quad(\text{nats per row; } {+}\infty\text{ if some }p_{t,y_t}=0),\\
+\LL_{\text{clipped}}&=-\frac1N\sum_t\log\min\bigl(\max(p_{t,y_t},\varepsilon),1-\varepsilon\bigr),\quad\varepsilon=2.2\times10^{-16}\ \text{(no renormalisation)},\\
+B&=\frac1N\sum_t\sum_{c=1}^{K}\bigl(p_{t,c}-\ind[y_t=c]\bigr)^2\in[0,2]\quad\text{(Brier score, unscaled)}.
+\end{align*}
+\begin{itemize}
+\item \textbf{Primary metric.} The strict log loss. A model with $\LL=+\infty$ assigned probability exactly 0
+  to at least one observed class. The evaluator reports the count $n_0$ of such rows, and the clipped value
+  is used only to rank such models descriptively.
+\item \textbf{Likelihood ratio.} $\exp(\Delta\LL)$ is a geometric-mean per-row likelihood ratio between two
+  models. It is not an accuracy.
+\end{itemize}
+
+\paragraph{Decision metrics.} Let $\mathrm{TP}_c=\#\{t:\hat y_t=c,\,y_t=c\}$ and let
+$\hat N_c=\#\{t:\hat y_t=c\}$ be the number of rows predicted as class $c$.
+\begin{align*}
+\text{Accuracy}&=\frac1N\sum_t\ind[\hat y_t=y_t],&
+\text{Prec}_c&=\begin{cases}\mathrm{TP}_c/\hat N_c,&\hat N_c>0\\0,&\hat N_c=0\end{cases},&
+\text{Rec}_c&=\mathrm{TP}_c/N_c,
+\end{align*}
+\begin{align*}
+F1_c&=\begin{cases}\dfrac{2\,\text{Prec}_c\text{Rec}_c}{\text{Prec}_c+\text{Rec}_c},&\text{Prec}_c+\text{Rec}_c>0\\0,&\text{otherwise}\end{cases},&
+\text{Macro-F1}&=\frac1K\sum_{c=1}^{K}F1_c,&
+\text{Weighted-F1}&=\sum_{c=1}^{K}\frac{N_c}{N}F1_c,
+\end{align*}
+\begin{itemize}
+\item \textbf{Zero division.} Any 0/0 is set to 0 (scikit-learn \texttt{zero\_division=0}). This applies to the
+  precision of a class that is never predicted. Every class has $N_c>0$ in the canonical population.
+\item \textbf{Macro-F1} averages over the fixed universe of 15 classes, so never-predicted classes contribute 0.
+\item \textbf{Average precision} of class $c$, with scores $p_{t,c}$ and one class against the rest:
+  $\mathrm{AP}_c=\sum_n(R_n-R_{n-1})P_n$.
+  \begin{itemize}
+  \item The sum runs over the distinct score thresholds in decreasing order; tied scores form one threshold.
+  \item $P_n$ and $R_n$ are the precision and recall at threshold $n$, with $R_0=0$.
+  \item This is \texttt{sklearn.metrics.average\_precision\_score}, not the trapezoidal PR area.
+  \end{itemize}
+  \textbf{Shot AP} is $\mathrm{AP}_c$ for $c=$ Shot, where the prevalence $N_{\text{Shot}}/N$ is 0.0104.
+\end{itemize}
+
+\paragraph{Calibration.} With confidence $\mathrm{conf}_t=\max_cp_{t,c}$ and equal-width bins
+$I_1,\dots,I_M$:
+\[
+\mathrm{ECE}_{\text{top}}=\frac1N\sum_{m=1}^{M}\Bigl|\sum_{t:\,\mathrm{conf}_t\in I_m}\bigl(\ind[\hat y_t=y_t]-\mathrm{conf}_t\bigr)\Bigr|.
+\]
+Three binning conventions occur in the stored results. Values from different conventions are \emph{not
+comparable}, and each master-table row records its convention (column \texttt{ece\_convention}).
+\begin{table}[H]\centering\small
+\caption{ECE conventions. Recomputation from stored predictions reproduces every stored value exactly
+(\texttt{tables/ece\_convention\_check.csv}). Example, MLR$|$H5: 0.020095 (E10) versus 0.030872 (E15).}\label{tab:ece}
+\begin{tabular}{@{}llll@{}}\toprule
+Label & Bins & Evaluator & Sources \\\midrule
+E10 & 10, $[a,b)$ & \texttt{evaluation\_v2.py:87--110} & canonical baselines, Exp 4--7 \\
+E15-floor & 15, $[a,b)$ via $\lfloor15\,\mathrm{conf}\rfloor$ & \texttt{unified\_benchmark/calibration\_summary.py} & unified history-only benchmark \\
+E15-right & 15, $(a,b]$ & \texttt{spatial\_experiment8/evaluate.py:56--83} & Experiments 8, 9, 10 \\\bottomrule
+\end{tabular}\end{table}
+
+\paragraph{Paired match bootstrap (Experiments 8--10).}
+\begin{itemize}
+\item Matches are resampled with replacement $n_{\text{boot}}=1000$ times (seed 7). Match $j$ receives multiplicity
+  $m_{b,j}$, and the same draws are used for every model.
+\item With $\Lambda^{(1)}_j$ and $\Lambda^{(2)}_j$ the summed NLL of the two compared models on match $j$, and
+  $n_j$ the number of rows of match $j$,
+  \[
+  \Delta^*_b=\frac{\sum_j m_{b,j}(\Lambda^{(1)}_j-\Lambda^{(2)}_j)}{\sum_j m_{b,j}n_j},\qquad
+  p=\min\Bigl(1,2\min\Bigl\{\tfrac{1+\#\{\Delta^*_b\le0\}}{n_{\text{boot}}+1},\tfrac{1+\#\{\Delta^*_b\ge0\}}{n_{\text{boot}}+1}\Bigr\}\Bigr).
+  \]
+\item Confidence intervals are percentile intervals.
+\item The minimum attainable $p$ is $2/1001$.
+\item Experiment 10 used Holm's correction over its 8 registered tests, with margin $\delta=0.002$ nats.
+  \emph{Practically relevant} means $p^{\text{Holm}}<0.05$ and a 95\% lower bound $>\delta$. \emph{Equivalent}
+  means the 90\% CI lies inside $(-\delta,\delta)$.
+\item The inference is conditional on the fitted models and the 304 development matches.
+\end{itemize}
+
+%=====================================================================================================
+\section{Feature registry}\label{sec:features}
+\begin{table}[H]\centering\small
+\caption{Feature blocks. Dimensions are numbers of raw columns before preprocessing.}\label{tab:features}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}l l c p{10.6cm}@{}}\toprule
+Type & Block & Dim. & Definition \\\midrule
+Sequential & $H_w$ & $15+16(w-1)$ & one-hot of $(e_{t-w+1},\dots,e_t)$; START before the sequence start ($w\in\{1,2,5\}$) \\\midrule
+Spatial & S-ACTOR & 9 & actor $x$, $y$; pitch third; pitch zone; distance to goal; goal-opening angle; distances to the touchline, the longitudinal centre line and the goal line \\
+ & S-LOCAL & 10 & nearest opponent and teammate distance; mean distance to the 3 nearest opponents and teammates; opponents and teammates within 5/10/15\,m \\
+ & S-DIRECTIONAL & 7 & teammates and opponents ahead of and behind the actor; nearest forward teammate and opponent distance; opponents in the goal corridor \\
+ & S-SHAPE & 14 & visible-team centroids ($x$, $y$), length, width, dispersion, convex-hull area; actor distance to the centroids \\
+ & \textbf{S-GEO} & \textbf{40} & S-ACTOR $\cup$ S-LOCAL $\cup$ S-DIRECTIONAL $\cup$ S-SHAPE \\
+ & S-VIS & 10 & visible-area fraction; visible teammate, opponent and unresolved counts; actor inside the visible area; local visible fraction (5/10/15\,m); orientation-unresolved and invalid-area flags \\
+ & S-DISC & 9 / 4 / 36 levels & ZONE = pitch zone; PRESS = opponents within 5\,m $\in\{0,1,\ge2,\text{missing}\}$; ZP = ZONE $\times$ PRESS (for count models) \\\midrule
+Temporal & T-CLOCK & 6 & period one-hot (3); $\tau_t$; $\ind[\tau_t>\nu_p]$; $\max(0,\tau_t-\nu_p)$, where $\nu_p$ is the nominal period length \\
+ & T-GAP (lag $i$) & 2 & $\ell_{t,i}=\log(1+\Delta\tau_{t,i}/\tau_0)$, $\tau_0=1$\,s, missing iff lag $i$ reaches START; $o_{t,i}=\ind[\Delta\tau_{t,i}=0]$ \\
+ & $T_w$ (aligned) & $6+2(w-1)$ & T-CLOCK + gaps for lags $1..w-1$, i.e.\ exactly the gaps inside $H_w$: $T_1=6$, $T_2=8$, $T_5=14$ \\
+ & $T^{(5)}$ (design C) & 14 & T-CLOCK + 4 gap lags for any $w$ (descriptive probe) \\\midrule
+Match context & G-* & -- & defined in the terminology standard, \emph{not evaluated} in any canonical experiment \\\bottomrule
+\end{tabular}\end{adjustbox}
+\src{results/spatial\_features\_experiment8\_2026-12-08/spatial\_feature\_registry.csv; src/temporal\_experiment10/features.py}
+\end{table}
+\noindent
+\textbf{Availability and missingness.}
+\begin{itemize}
+\item Spatial features use only the 360 snapshot of the current event. 69{,}790 rows (10.1\%) have at least
+  one missing S-GEO value.
+\item Temporal features are functions of $e_t$'s own timestamp $\tau_t$ and of the timestamps of the
+  canonical observations that precede $e_t$ in index order within the same match period. The records used
+  therefore have index $\le\mathrm{index}(e_t)$; T-CLOCK and $\Delta\tau_{t,1}=\tau_t-\tau_{t-1}$ use $\tau_t$
+  itself. They never use $\tau_{t+1}$, a record with a larger index, the event duration, possession ids or
+  the actual length of the period (\texttt{src/temporal\_experiment10/features.py}, lines 10--15).
+\item A missing gap (at START) and a zero gap ($\Delta\tau=0$; 6.0\% of lag-1 gaps) are different
+  quantities.
+\end{itemize}
+
+%=====================================================================================================
+\section{Model families as implemented}\label{sec:models}
+The formulas below were checked against the cited code. A full plain-text version is in
+\texttt{mathematical\_formula\_reference.md}. $\alpha$ denotes a Lidstone
+pseudo-count chosen by nested inner CV from $\{0.01,0.03,0.1,0.3,1,3,10\}$, and $n_{\min}=20$. Counts
+$n(a)$ and $n(a,c)$ are taken over the $n_{\text{tr}}$ training rows of the fold, and $n(c)$ is the training
+count of class $c$.
+
+\subsection{Frequency baseline (FREQ)}
+$p_c=(n(c)+1)/(n_{\text{tr}}+K)$. It uses no input.
+
+\subsection{Markov chains (MARKOV, SMARKOV, T-MARKOV)}
+\textbf{MARKOV}, the back-off chain of maximum order $w$ (\texttt{src/unified\_benchmark/fast\_models.py:71--115}).
+\begin{itemize}
+\item Let $a_j=(e_{t-j+1},\dots,e_t)$; START is an ordinary context symbol.
+\item The prediction uses the largest $j\in\{w,\dots,2\}$ with $n(a_j)\ge n_{\min}$:
+\[
+p(c\mid H_t^{(w)})=\frac{n(a_j,c)+\alpha}{n(a_j)+K\alpha}.
+\]
+\item Otherwise it uses the first-order table $(n(e_t,c)+\alpha)/(n(e_t)+K\alpha)$, or $(n(c)+\alpha)/(n_{\text{tr}}+K\alpha)$ if $e_t$ is unseen in training.
+\item MARKOV-noSTART is a superseded rule that never uses contexts containing START. It is kept for
+  traceability.
+\end{itemize}
+
+{\raggedright\textbf{SMARKOV / T-MARKOV}, the chain with a discrete state $\zeta_t$
+(\texttt{src/unified\_spatial\_experiment9/\allowbreak models\_count.py:220--262}).\par}
+\begin{itemize}
+\item The prediction uses the largest $j\in\{w,\dots,1\}$ with $n(a_j,\zeta_t)\ge n_{\min}$:
+\[
+p=\frac{n(a_j,\zeta_t,c)+\alpha}{n(a_j,\zeta_t)+K\alpha}.
+\]
+  Otherwise it falls back to the history-only MARKOV.
+\item In SMARKOV, $\zeta_t$ is S-DISC-ZONE, S-DISC-PRESS or S-DISC-ZP. Historical notation in Experiment 9:
+  $q(\mathbf s_t)$.
+\item In T-MARKOV, $\zeta_t$ is the stoppage indicator when $w=1$. For $w\ge2$ it is a bin of
+  $\Delta\tau_{t,1}$ in $\{0,(0,1],(1,3],(3,10],{>}10,\text{undefined}\}$.
+\end{itemize}
+
+\subsection{Naive Bayes (NB, HNB)}
+\textbf{NB} (\texttt{fast\_models.py:118--143}):
+\[
+\log p(c\mid H)=\log\pi_c+\sum_{j=1}^{w}\log\theta_j(h_j\mid c)-\log Z,\qquad
+\pi_c=n(c)/n_{\text{tr}},\quad
+\theta_j(v\mid c)=\frac{n_j(v,c)+\alpha}{n(c)+\alpha V_j},
+\]
+where $V_j=16$ for older positions and $V_j=15$ for $e_t$.
+
+\textbf{HNB} (\texttt{models\_count.py:127--197}) adds one class-conditional factor per spatial column.
+\begin{itemize}
+\item \emph{hist}: each column is cut into 10 equal-frequency bins. Counts are capped at 6, and missing values
+  form their own level. The factor is $\theta(b\mid c)=(n(b,c)+\alpha)/(n(c)+\alpha L)$.
+\item \emph{gauss}: continuous columns use $\log\mathcal N(s\mid\mu_c,\sigma_c^2)+\log(1-r_c)$ when
+  observed and $\log r_c$ when missing.
+  \begin{itemize}
+  \item The variance has a floor: $\sigma_c^2\ge10^{-3}$ times the pooled variance.
+  \item $r_c=(n_{\text{miss}}(c)+\alpha)/(n(c)+2\alpha)$, where $n_{\text{miss}}(c)$ counts training rows
+    of class $c$ with the value missing.
+  \end{itemize}
+\item \emph{-T variants}: $p=\mathrm{softmax}(z/\kappa)$, where $z$ is the joint log score and
+  $\kappa>0$ is fitted by inner CV. This is post-hoc temperature scaling.
+\end{itemize}
+
+\subsection{Hidden Markov model (HMM)}
+The HMM is fitted by Baum--Welch (\texttt{models\_count.py:266--310}). It has 8 hidden states $q_t$,
+transition matrix $A$ with $A_{kl}=P(q_{t+1}=l\mid q_t=k)$, event emission matrix $\Theta$ with
+$\Theta_{k,e}=P(e\mid q=k)$, initial distribution $\rho$, and stationary distribution $\rho^\infty$ with
+$\rho^\infty A=\rho^\infty$.
+\begin{itemize}
+\item \textbf{Initialisation, as implemented.} Let $j_0$ be the first window position holding an observed
+  event; positions holding START are skipped. The prior of the state of that first observed event is
+  $\pi^0=\rho$ if the event is the first of its sequence, and $\pi^0=\rho^\infty$ otherwise. This prior is
+  applied \emph{directly} to that state, with \emph{no transition step before it}:
+  \[
+  f_{j_0}(k)\propto\pi^0_k\,\Theta_{k,e_{j_0}},\qquad
+  f_j(l)\propto\Bigl(\sum_kf_{j-1}(k)A_{kl}\Bigr)\Theta_{l,e_j}\quad(j>j_0).
+  \]
+\item \textbf{Prediction.} $p(c\mid H)\propto\sum_l(f_wA)_l\,\Theta_{l,c}$.
+\item \textbf{Zone variant.} At the last position only, $f_w$ is also multiplied by a zone emission
+  $\Theta^{\text{zone}}_{\cdot,\text{zone}_t}$, unless the zone is missing.
+\end{itemize}
+
+\subsection{Multinomial logistic regression (MLR)}
+\[
+p(c\mid x)=\frac{\exp(b_c+\bm\beta_c^\top x)}{\sum_k\exp(b_k+\bm\beta_k^\top x)},\qquad
+F(\bm\beta,\mathbf b)=\frac1{n_{\text{tr}}}\sum_{i\in\text{train}}\bigl[\operatorname{logsumexp}(z_i)-z_{i,y_i}\bigr]+\frac{\lVert\bm\beta\rVert_F^2}{2Cn_{\text{tr}}}.
+\]
+The intercepts $b_c$ are unpenalised.
+\begin{itemize}
+\item \emph{Matched protocol} (Experiments 8--10; \texttt{src/spatial\_experiment8/models.py:222--283}):
+  \begin{itemize}
+  \item $C=10$; float32 then float64 L-BFGS-B.
+  \item A fit converges iff $\max|\nabla F|\le10^{-6}$; the float64 phase is capped at 3{,}000 iterations.
+  \item Spatial and temporal columns are preprocessed to $\tilde{\mathbf s}_t,\tilde{\mathbf t}_t$ (§\ref{sec:neural}).
+  \end{itemize}
+\item \emph{Tuned protocol} (Experiment 6A and the unified benchmark): Newton--Cholesky, with $C$ nested over
+  $\{10^{-4},\dots,10^4\}$.
+\item \emph{Convergence status.} Several S and S+T fits stopped at the cap with
+  $\max|\nabla|\le6.1\times10^{-6}$. In analogous Experiment 8 fits, Newton polishing changed the per-fold
+  validation $\LL$ by at most $4.5\times10^{-6}$. This is empirical evidence, not a bound.
+\end{itemize}
+
+\subsection{Gradient-boosted trees (XGB)}
+\[
+z_{t,c}=\sum_{r=1}^{n_{\text{round}}} f_{r,c}(x_t),\qquad p=\mathrm{softmax}(z),\qquad
+\min\ \sum_i-\log p_{i,y_i}+\sum_{r,c}\Bigl[\gamma\lvert L_{r,c}\rvert+\tfrac12\lambda\sum_{l\in L_{r,c}}\varpi_l^2\Bigr].
+\]
+\begin{itemize}
+\item Here $L_{r,c}$ is the leaf set of tree $(r,c)$ and $\varpi_l$ the leaf values. $\gamma=0$ is fixed, so
+  the leaf-count term vanishes.
+\item The objective is \texttt{multi:softprob} with the hist method. Missing values follow each split's learned
+  default direction.
+\item Matched protocol $\theta_A$: depth 6, $\eta=0.2$, minimum child weight 20, $\lambda=10$, column
+  subsample 0.75. The number of rounds is chosen by inner CV.
+\item Experiments 5/5B used a random search over 20 candidates.
+\end{itemize}
+
+\subsection{Random forest (RF)}
+\begin{itemize}
+\item Gini impurity, $n_{\text{tree}}=200$, minimum leaf size 20, $\sqrt d$ features per split.
+\item \textbf{RF-orig}: $p_c=\frac1{n_{\text{tree}}}\sum_{r=1}^{n_{\text{tree}}}\hat\pi_{r,c}(x)$, where
+  $\hat\pi_{r,c}(x)$ is the class-$c$ frequency in the leaf of tree $r$ reached by $x$. Exact zeros are
+  possible, giving $\LL=\infty$.
+\item \textbf{RF-mix}: $p=(1-\omega)p_{\text{RF}}+\omega\pi^{L}$, where $\pi^{L}_c=(n(c)+1)/(n_{\text{tr}}+K)$
+  is the Laplace prior and $\omega\in[10^{-6},0.1]$ is chosen by out-of-bag log loss.
+\item Remedy variants of the unified benchmark: uniform or prior mixture, Dirichlet or Laplace leaf
+  smoothing, and re-selection with a fixed mixture.
+\end{itemize}
+
+\subsection{Neural networks (MLP, LSTM)}\label{sec:neural}
+\textbf{Common elements} (\texttt{src/unified\_spatial\_experiment9/models\_neural.py}).
+\begin{itemize}
+\item \emph{Preprocessing} maps $\mathbf s_t\mapsto\tilde{\mathbf s}_t$ and $\mathbf t_t\mapsto\tilde{\mathbf t}_t$
+  column-wise: mean imputation, standardisation, missing indicators for partially missing columns, and
+  one-hot encoding of categorical columns. ($\varphi$ is reserved for the window one-hot $\varphi(H_t^{(w)})$.) It is fitted on all outer-training
+  rows, including the early-stopping matches. It uses no labels and never the validation fold.
+\item \emph{Optimiser}: AdamW with $\eta=10^{-3}$, $\beta=(0.9,0.999)$, $\varepsilon=10^{-8}$ and decoupled
+  decay $\lambda_{\mathrm{wd}}=10^{-4}$ on weight tensors only:
+  \[
+  \theta_k=\theta_{k-1}-\eta\bigl(\hat m_k/(\sqrt{\hat v_k}+\varepsilon)+\lambda_{\mathrm{wd}}\theta_{k-1}\bigr).
+  \]
+\item \emph{Training}: batch 512, at most 60 epochs, early stopping on 10\% of the outer-training matches
+  with patience 5; the best epoch is restored.
+\item \emph{Loss and output}: cross-entropy on logits; softmax in float64 at inference.
+\end{itemize}
+
+\textbf{MLP} (lines 57--87). The first layer is stored as an embedding table whose rows are the columns
+$W^1_{\cdot,j}$ of the one-hot part. It is therefore a linear layer on $x_t$:
+\begin{align*}
+a^1_t&=b^1+\sum_{j\in\text{active}(\varphi(H_t^{(w)}))}W^1_{\cdot,j}+W_S[\tilde{\mathbf s}_t;\tilde{\mathbf t}_t]\in\R^{128},\\
+a^2_t&=W^2\,\mathrm{Drop}(\mathrm{ReLU}(a^1_t))+b^2\in\R^{64},\qquad
+z_t=W^3\,\mathrm{Drop}(\mathrm{ReLU}(a^2_t))+b^3\in\R^{15}.
+\end{align*}
+
+\textbf{LSTM-fusion} (lines 90--108):
+\begin{align*}
+h_t&=\mathrm{LSTM}_{2\times64}\bigl(\mathrm{onehot}_{16}(e_{t-w+1}),\dots,\mathrm{onehot}_{16}(e_t)\bigr),\qquad
+u_t=[h_t;\tilde{\mathbf s}_t;\tilde{\mathbf t}_t],\\
+z_t&=W_2\,\mathrm{Drop}_{0.1}(\mathrm{ReLU}(W_1u_t+b_1))+b_2,\qquad W_1\in\R^{64\times\dim u_t},\ W_2\in\R^{15\times64}.
+\end{align*}
+\begin{itemize}
+\item The initial state is zero and there is no inter-layer dropout.
+\item \textbf{FusionHead} is the same head with no sequence branch.
+\item \textbf{LSTM-6C} (Experiment 6C and the unified benchmark) has no fusion hidden layer:
+  $z_t=W_{\text{out}}\mathrm{Drop}(h_t)+b_{\text{out}}$.
+\end{itemize}
+
+%=====================================================================================================
+\section{Model $\times$ feature coverage}\label{sec:coverage}
+\input{tables/tex/coverage.tex}
+\noindent\textbf{Why some cells are empty.}
+\begin{itemize}
+\item \textbf{By definition}: FREQ has no input. Count models (MARKOV, NB, HMM) cannot take continuous
+  $\mathbf s_t$, so they receive the discrete S-DISC states instead (SMARKOV, HMM-zone).
+\item \textbf{Not registered}: the temporal block was registered only for MLR, XGB, MLP and LSTM-fusion
+  (Experiment 10), plus T-MARKOV. RF and HNB received no +T run.
+\item The full per-cell reasons are in \texttt{model\_feature\_coverage\_matrix.csv}.
+\end{itemize}
+
+%=====================================================================================================
+\section{Unified result tables}\label{sec:unified}
+\input{tables/tex/compact_hs.tex}
+\input{tables/tex/compact_t.tex}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig02_heatmap_variant_configuration.png}
+\caption{Strict log loss by variant and configuration (Tables~\ref{tab:compact1}--\ref{tab:compact2}).
+Darker is better; $\infty$ marks exact zero probabilities; -- not evaluated.}\label{fig:heat}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig01_best_per_variant.png}
+\caption{Best finite strict log loss of every group A variant, with its configuration.}\label{fig:best}
+\end{figure}
+
+\paragraph{Tuned history-only protocols.} Experiments 5--7 tuned each family separately on $H_w$. Their values
+agree with the matched-protocol values to within 0.001 nats:
+\begin{itemize}
+\item XGB$|$H5: 1.05185 (tuned) vs 1.05227 (matched);
+\item MLP$|$H5: 1.05267 vs 1.05222;
+\item LSTM-6C$|$H5: 1.05147;
+\item MLR$|$H5: 1.10297 vs 1.10295.
+\end{itemize}
+RF-orig$|$H5 has $\LL=\infty$ in Experiment 7 (2 zero rows). Its clipped value is 1.0719.
+\src{tables/history\_only\_tuned\_protocol.csv}
+
+%=====================================================================================================
+\section{Results by scientific question}\label{sec:questions}
+
+\subsection*{Q1. How much does the event history explain, and how long should the window be?}
+\begin{itemize}
+\item FREQ gives $\LL=1.5962$. Conditioning on the current event ($w=1$) reduces this to $1.1585$ for every
+  well-specified family: MARKOV, NB and MLR coincide at $w=1$. This is the largest single gain in the study,
+  0.438 nats, or a likelihood ratio of $e^{0.438}=1.55$.
+\item Extending to $w=2$ gains a further 0.09 nats for MARKOV, XGB, MLP and LSTM ($\approx1.068$). Going from
+  $w=2$ to $w=5$ gains 0.0009 for MARKOV and 0.015--0.017 for XGB, MLP and LSTM.
+\item Families that can model interactions use the longer history best: LSTM, MLP and XGB reach
+  $1.0514$--$1.0523$ at $w=5$.
+\item MLR is additive in the one-hot positions and trails at $w\ge2$ ($1.1030$ at $w=5$).
+\item NB \emph{deteriorates} with $w$ ($1.1585\to1.2810$). This is consistent with its conditional
+  independence assumption over correlated window positions.
+\item The HMM with 8 states is worse than MARKOV at every $w$ (by 0.043--0.079 nats; 95\% CIs exclude 0).
+\end{itemize}
+\begin{figure}[H]\centering\includegraphics[width=0.62\textwidth]{fig03_history_window.png}
+\caption{Strict $\LL$ against the window $w$, sequential information only.}\end{figure}
+
+\subsection*{Q2. Which model family is best with history only?}
+\begin{itemize}
+\item At $w=5$ the three flexible families are within 0.0009 nats of each other: LSTM-fusion 1.05139, MLP
+  1.05222, XGB 1.05227 (matched protocol).
+\item MARKOV$|$H5 is 0.015 nats worse (1.06692), and RF-mix and RF-orig are at 1.0682.
+\item The relevant contrast is MARKOV$|$H2 versus the flexible $w=5$ models: about $0.016$ nats. The flexible
+  models do not gain over a well-smoothed second-order chain at $w=2$ (XGB$|$H2 1.0677 vs MARKOV$|$H2
+  1.0678).
+\item This is consistent with the history signal being mostly second-order, with a small longer-range
+  component that only interaction models exploit.
+\end{itemize}
+
+\subsection*{Q3. Does spatial information from the 360 snapshot help?}
+\begin{table}[H]\centering\small
+\caption{Spatial increment $\Delta\LL_S=\LL(H_w)-\LL(H_w{+}\text{S-GEO})$ (nats), with paired match-bootstrap
+95\% CIs. Positive = S helps.}\label{tab:dS}
+\begin{tabular}{@{}lccc@{}}\toprule
+Variant & $w=1$ & $w=2$ & $w=5$ \\\midrule
+MLR & 0.0966 [0.0950, 0.0982] & 0.0818 [0.0803, 0.0831] & 0.0759 [0.0746, 0.0772] \\
+XGB & 0.1567 [0.1544, 0.1591] & 0.1238 [0.1220, 0.1257] & 0.1136 [0.1119, 0.1153] \\
+MLP & 0.1590 [0.1567, 0.1615] & 0.1255 [0.1235, 0.1274] & 0.1139 [0.1123, 0.1156] \\
+LSTM-fusion & 0.1501 [0.1479, 0.1525] & 0.1195 [0.1177, 0.1213] & 0.1078 [0.1062, 0.1094] \\
+RF-mix & 0.1457 [0.1434, 0.1480] & 0.1227 [0.1211, 0.1245] & 0.0930 [0.0915, 0.0944] \\
+HNB-hist & $-2.834$ & $-2.844$ & $-2.849$ \\\bottomrule
+\end{tabular}
+\src{results/unified\_spatial\_benchmark\_experiment9\_2026-12-09/tables/statistical\_tests.csv}
+\end{table}
+\begin{itemize}
+\item For every discriminative family, S-GEO lowers $\LL$ by 0.076--0.159 nats, a likelihood ratio of
+  1.08--1.17.
+\item The increment shrinks with $w$: part of the spatial information is redundant with longer history.
+\item The ranking of families is preserved: tree and neural models gain about 0.11 at $w=5$, MLR 0.076.
+\item S-GEO \emph{without} history (XGB 1.379, MLP 1.377) is far worse than $H_1$ alone (1.1585). The current
+  event type therefore carries more information than the snapshot.
+\item \textbf{Count models with discretised space.} SMARKOV gains 0.016--0.073 nats over MARKOV; ZP is the
+  best state. An HMM with zone emission is \emph{worse} than the plain HMM (by 0.11--0.17).
+\item \textbf{HNB.} HNB fails with spatial input by 2.8 nats. This is consistent with the
+  independence assumption being badly violated across 40 correlated geometric columns. Temperature scaling
+  (HNB-hist-T) reduces the damage to 0.63 nats but does not remove it.
+\end{itemize}
+\begin{figure}[H]\centering\includegraphics[width=0.66\textwidth]{fig04_spatial_improvement.png}
+\caption{$\Delta\LL_S$ with 95\% CIs (HNB-hist omitted; see Table~\ref{tab:dS}).}\end{figure}
+
+\subsection*{Q4. Which spatial groups carry the information?}
+\begin{figure}[H]\centering\includegraphics[width=0.78\textwidth]{fig07_spatial_feature_groups.png}
+\caption{$\LL(H_5)-\LL(H_5{+}G)$ for single spatial groups $G$ and their unions (Experiment 9).}\end{figure}
+\begin{itemize}
+\item At $w=5$, each geometric group alone captures 40--78\% of the S-GEO gain. For XGB:
+  S-SHAPE 0.082, S-DIRECTIONAL 0.072, S-LOCAL 0.069, S-ACTOR 0.058; S-GEO 0.114.
+\item S-VIS alone gains 0.018--0.043. Added to S-GEO, it changes $\LL$ by at most 0.002: XGB $+0.00001$,
+  MLP $+0.0007$, LSTM $+0.0019$, MLR $+0.0008$.
+\item The groups overlap strongly, and S-GEO is a near-sufficient summary among the registered blocks.
+\end{itemize}
+
+\subsection*{Q5. Does physical-time (temporal) information help? (Experiment 10, confirmatory)}
+\begin{table}[H]\centering\small
+\caption{Registered confirmatory comparisons. C1: $H_5\to H_5{+}T$; C2: $H_5{+}$S-GEO $\to H_5{+}$S$+$T.
+$p^{\text{Holm}}=0.016$ for all 8 tests, a ceiling set by $n_{\text{boot}}$. Last column: post-hoc Bonferroni simultaneous
+lower bound (not registered).}\label{tab:conf}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+Comparison & Baseline $\LL$ & +T $\LL$ & $\Delta$ & 95\% CI & matches improved & Bonf.\ lower \\\midrule
+C1(MLR) & 1.10295 & 1.09700 & 0.0060 & [0.0056, 0.0063] & 97.4\% & 0.0055 \\
+C2(MLR) & 1.02701 & 1.02397 & 0.0030 & [0.0028, 0.0033] & 89.8\% & 0.0027 \\
+C1(XGB) & 1.05227 & 1.03386 & 0.0184 & [0.0177, 0.0192] & 100\% & 0.0174 \\
+C2(XGB) & 0.93867 & 0.93056 & 0.0081 & [0.0076, 0.0086] & 96.4\% & 0.0075 \\
+C1(MLP) & 1.05222 & 1.03408 & 0.0181 & [0.0174, 0.0189] & 100\% & 0.0171 \\
+C2(MLP) & 0.93830 & 0.93194 & 0.0064 & [0.0058, 0.0070] & 89.8\% & 0.0056 \\
+C1(LSTM) & 1.05139 & 1.03703 & 0.0144 & [0.0138, 0.0149] & 99.7\% & 0.0136 \\
+C2(LSTM) & 0.94358 & 0.93886 & 0.0047 & [0.0043, 0.0052] & 84.2\% & 0.0041 \\\bottomrule
+\end{tabular}
+\src{results/temporal\_features\_experiment10\_2026-12-15/final/confirmatory\_comparisons.csv; tables/a6\_inference\_reproduction.csv}
+\end{table}
+\begin{itemize}
+\item All 8 comparisons are \emph{practically relevant improvements} under the registered rule. All 40 fold
+  deltas are positive, and all 12 neural seed-replicate comparisons (MLP and LSTM $\times$ C1, C2
+  $\times$ 3 seeds) are positive.
+\item The improvements are small: likelihood ratios of 1.003--1.019.
+\item The gaps, not the clock, carry the gain (XGB, $w=5$, with S):
+  \begin{itemize}
+  \item T-GAP$|$S gives 0.0074;
+  \item T-CLOCK$|$S gives $-0.0002$, equivalent to 0;
+  \item T-CLOCK added after T-GAP gives 0.0007.
+  \end{itemize}
+\item \textbf{Window.} At $w=1$ the aligned block has no gap, and $\Delta_T\approx0$. With S, the effect is
+  even slightly negative for MLP and LSTM ($-0.0011$, $-0.0009$). At $w=2$, $\Delta_T$ is 0.005--0.019.
+\item \textbf{Design C.} XGB$|$H2+T$^{(5)}$ (1.0399) beats XGB$|$H5 (1.0523). Gaps therefore carry
+  information about events outside the window.
+\item \textbf{Post hoc.} T-MARKOV$|$H2+T (1.0580) beats MARKOV$|$H5 (1.0669) by 0.0089 (95\% CI
+  [0.0080, 0.0099]).
+\item \textbf{Interpretation.} StatsBomb timestamps are annotation products.
+  \begin{itemize}
+  \item The pair $(e_{t-1},e_t)$ explains 45.4\% of the variance of $\log(1+\Delta\tau_{t,1})$.
+  \item Some pairs always have zero gaps; Ball Recovery$\to$Carry does in 100\% of 22{,}455 rows.
+  \end{itemize}
+  The temporal gain is therefore \emph{consistent with} annotation conventions as well as with physical
+  dynamics. No experiment isolated the two.
+\end{itemize}
+\begin{figure}[H]\centering\includegraphics[width=0.72\textwidth]{fig05_temporal_confirmatory.png}
+\caption{Confirmatory temporal increments: point estimate, 90\% (thick) and 95\% (thin) CIs, post-hoc
+Bonferroni lower bound (|). Grey band: $\pm\delta$.}\end{figure}
+
+\subsection*{Q6. Are sequential, spatial and temporal information complementary?}
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{fig06_sequential_spatial_temporal.png}
+\caption{$H$, $H{+}T$, $H{+}S$ and $H{+}S{+}T$ for each window and family.}\end{figure}
+\begin{itemize}
+\item \textbf{Information types by size.} Sequential $\gg$ spatial $\gg$ temporal. At $w=5$:
+  \begin{itemize}
+  \item $H_1$ over FREQ: 0.44;
+  \item $\Delta_S$: 0.076--0.114;
+  \item $\Delta_T$: 0.006--0.018.
+  \end{itemize}
+\item \textbf{Overlap.} With S present, the temporal increment shrinks to 33--51\% of its stand-alone size,
+  so part of what timing encodes is visible in the snapshot. The spatial increment is almost unchanged by T.
+\item \textbf{Best model overall.} XGB$|$H5+S+T has $\LL=0.93056$ (accuracy 0.6835, macro-F1 0.236, Shot AP
+  0.423). The two nearest are:
+  \begin{itemize}
+  \item MLP$|$H5+S+T (0.93194; three seeds 0.93132--0.93194). Post-hoc paired difference: $+0.0008$ to
+    $+0.0014$, 95\% CIs excluding 0, 90\% CIs inside $\pm\delta$. XGB is lower in every seed, but the two are
+    practically equivalent.
+  \item LSTM-fusion (0.93886), which is 0.0083 worse than XGB (post hoc).
+  \end{itemize}
+\item Relative to FREQ, the best model's per-row likelihood ratio is $e^{1.5962-0.9306}=1.95$.
+\end{itemize}
+
+\subsection*{Q7. Are the predicted probabilities valid and calibrated?}
+\begin{itemize}
+\item \textbf{Exact zeros.} 49 unique group A results have $\LL=\infty$: RF-orig (33), HNB-gauss (12) and
+  HNB-gauss-T (4). The cause is unsmoothed leaf frequencies, or Gaussian likelihood underflow. The affected
+  row counts range from 1 to 1{,}078; see $n_0$ in Appendix~\ref{app:master}.
+\item \textbf{Remedies.} Prior mixing (RF-mix, $\omega$ by OOB) removes every zero. Where
+  RF-orig is finite, RF-mix differs by $-0.022$ to $+0.009$ nats (median $+3\times10^{-6}$; 9 configurations). All softmax-based models (MLR, XGB, neural networks) report $n_0=0$.
+\item \textbf{Calibration} (ECE$_{\text{top}}$, convention E15-right of Experiments 8--10 unless stated;
+  Table~\ref{tab:ece}).
+  \begin{itemize}
+  \item XGB, MLP and LSTM-fusion: 0.0002--0.0065 over the 26 history-based primary configurations of each.
+  \item MLR: up to 0.032 (H5: 0.031; H5+S-GEO: 0.010).
+  \item RF-mix with S: 0.029.
+  \item HNB-hist$|$H5 (= NB$|$H5): 0.110; HNB-hist$|$H5+S-GEO: 0.353, severely overconfident.
+  \end{itemize}
+  Temperature scaling (HNB-hist-T) lowers the HNB-hist value to 0.078. Values from Experiments 5--7 (E10) and
+  the unified benchmark (E15-floor) are \emph{not} mixed into these ranges.
+\end{itemize}
+\begin{figure}[H]\centering\includegraphics[width=0.95\textwidth]{fig10_calibration_examples.png}
+\caption{Top-label reliability diagrams (Experiment 9, H5+S-GEO).}\end{figure}
+
+\subsection*{Q8. Which classes benefit, and how well is a Shot anticipated?}
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{fig08_per_class_f1_ap.png}
+\caption{Per-class F1 and average precision along the XGB path, with MARKOV$|$H5 as reference (Experiment 10,
+replicate 0).}\end{figure}
+\begin{itemize}
+\item \textbf{The two majority classes.} Pass and Carry are predicted well by history alone (F1 $\approx0.75$
+  and $0.80$).
+\item \textbf{Classes that need S.} Clearance, Shot, Duel, Block and Pressure improve most with S. For
+  example, for XGB from H5 to H5+S+T, Clearance F1 rises from 0.084 to 0.400, Shot F1 from 0.006 to 0.384 and
+  Duel F1 from 0 to 0.217.
+\item \textbf{Rare classes.} Foul Committed and 50/50 remain essentially unpredictable (F1 $\approx0$).
+\item \textbf{Shot AP.} At the prevalence of 0.0104, Shot AP rises from 0.077 (XGB$|$H5) to 0.422
+  (H5+S-GEO) and 0.423 (H5+S+T). T alone lifts it to 0.107.
+\end{itemize}
+\begin{figure}[H]\centering\includegraphics[width=0.6\textwidth]{fig09_shot_ap.png}
+\caption{Shot average precision by input set ($w=5$, replicate 0).}\end{figure}
+
+%=====================================================================================================
+\section{Conclusions}
+These conclusions are verified on development data, conditional on the fitted models.
+\begin{enumerate}
+\item \textbf{History.} The current event explains most of the predictable structure: 0.44 nats over FREQ.
+  Longer windows add up to 0.107 nats ($w=1\to5$), mostly through second-order dependence.
+\item \textbf{Space.} The 360 snapshot adds 0.076--0.159 nats for all discriminative families, with 95\% CIs
+  far from 0. The geometric groups are largely redundant with one another, and visibility adds almost
+  nothing.
+\item \textbf{Time.} Inter-event gaps add a small (0.003--0.018 nats), registered and practically relevant
+  improvement. This is consistent with StatsBomb annotation conventions and is not evidence of modelled
+  physical dynamics.
+\item \textbf{Families.} XGB, MLP and LSTM-fusion form one leading group.
+  \begin{itemize}
+  \item XGB$|$H5+S+T is numerically best (0.93056). It is practically equivalent to MLP, though detectably
+    lower post hoc.
+  \item MLR trails by about 0.09 nats with S. Count models trail further.
+  \item Naive Bayes is unsuitable for correlated inputs.
+  \end{itemize}
+\item \textbf{Probabilities.} Unsmoothed estimators (RF-orig, Gaussian HNB) produce exact zeros and infinite
+  log loss. This must be handled by construction.
+\end{enumerate}
+
+\section{Limitations}
+\begin{itemize}
+\item \textbf{Development data only.} The selection of protocols, features and families used the same 304
+  matches, and no held-out result exists.
+\item \textbf{Single data provider.} Gains may depend on StatsBomb annotation and 360 visibility conventions.
+\item \textbf{Conditional inference.} Bootstrap inference does not include re-training variance. Neural seed
+  variability was measured with 3 seeds for selected cells only.
+\item \textbf{MLR convergence.} Several MLR S and S+T fits are cap-terminated. The evidence that this is
+  harmless is empirical, not a bound.
+\item \textbf{Neural preprocessing.} The preprocessing statistics include the early-stopping matches. This is a
+  limitation of early-stopping independence, not leakage.
+\item \textbf{Fixed hyperparameters.} The matched protocol fixes hyperparameters from earlier experiments. The
+  family comparisons are fair by construction, but they are not tuned optima.
+\item \textbf{Match context (G-*)} was not studied.
+\item \textbf{Post-hoc calibration was studied only partially.}
+  \begin{itemize}
+  \item Temperature scaling, with $\kappa$ fitted by inner CV and evaluated out of fold, was applied to HNB
+    in Experiment 9 (HNB-*-T).
+  \item Experiment 10 estimated a diagnostic temperature on the out-of-fold predictions (not applied; $\kappa$
+    between 0.988 and 1.009 over all 74 evaluated models).
+  \item No post-hoc recalibration of MLR, XGB, MLP or LSTM was evaluated.
+  \end{itemize}
+\item \textbf{Historical experiments.} Experiments 1--4 used other tasks and are not comparable.
+\end{itemize}
+
+\section{External audits (summary)}
+\paragraph{Final audit of this report (17 December 2026).} Six findings were checked against the code and the
+stored results (\texttt{final\_audit\_response\_2026-12-17.md}).
+\begin{itemize}
+\item Confirmed and corrected:
+  \begin{itemize}
+  \item the \texttt{has\_spatial} flag (18 records);
+  \item notation deviations from the standard;
+  \item the missing metric definitions;
+  \item the three inaccurate statements;
+  \item the missing description of the deduplication rule and of the 60-versus-440 distinction.
+  \end{itemize}
+\item The 17 ECE discrepancies are explained by three binning conventions, reproduced exactly from stored
+  predictions. No metric was overwritten.
+\item The HMM description was imprecise but the implementation is consistent: the prior applies directly to
+  the first observed state.
+\end{itemize}
+\paragraph{Audit of Experiment 10 (16 December 2026).}
+{\raggedright An external audit raised seven findings, A1--A7. Each was verified independently
+(\texttt{external\_audit\_response.md}, \texttt{claim\_verification\_matrix.csv}).\par}
+\begin{itemize}
+\item A1 (LSTM head), A2 (notation), A3 (AdamW) and A5 (MLR convergence wording) are \textbf{confirmed}
+  documentation errors.
+\item A4 (preprocessing including the stopping matches) is \textbf{confirmed as a fact} and classified as a
+  limitation, not leakage.
+\item A6 is \textbf{confirmed}: the inference was reproduced to $10^{-15}$. The Bonferroni bounds are reported
+  as a post-hoc sensitivity analysis only.
+\item In A7, four claims are confirmed. The XGB--MLP claim is \textbf{partially confirmed}: the two are
+  practically equivalent, though XGB is detectably lower.
+\item One further notation error was found: the class pair at line 688.
+\item {\raggedright No implementation error was found, and no number changed. The corrected report is
+  \texttt{results/temporal\_features\_experiment10\_2026-12-15/report\_final/\allowbreak Experiment10\_Final\_Report\_v1.1.pdf}. A notation-only v1.2 (17 December 2026) follows the standard; the
+  errata are in \texttt{experiment10\_errata.md} (E1--E19).\par}
+\end{itemize}
+
+%=====================================================================================================
+\appendix
+\section{Master results table}\label{app:master}
+{\raggedright These tables are generated by \texttt{scripts/make\_report\_tables.py} from
+\texttt{master\_results\_all\_models\_all\_variants.csv}. The CSV also holds the source file, source label,
+protocol, population and duplicate links for every row.\par}
+\begin{itemize}
+\item \textbf{r}: replicate.
+\item \textbf{Src}: source experiment. ``Unified'' is the history-only benchmark; ``Canon.'' is the canonical
+  baselines.
+\item Metrics marked -- were not reported by the source.
+\item ECE is not shown here; the CSV gives it together with its binning convention (\texttt{ece\_convention}).
+\end{itemize}
+\input{tables/tex/appendix_groupA.tex}
+\input{tables/tex/appendix_groupB.tex}
+\input{tables/tex/appendix_hist.tex}
+
+\section{Sources and reproducibility}
+\begin{itemize}
+\item Every number is traceable to a file listed in \texttt{source\_manifest.md}.
+\item Checks of formulas, notation and table completeness are in \texttt{report\_verification\_notes.md}.
+\item To rebuild, run from the repository root:
+{\footnotesize\begin{verbatim}
+.venv/bin/python reports/comprehensive_results_2026_12_16/scripts/build_master_results.py
+.venv/bin/python reports/comprehensive_results_2026_12_16/scripts/verify_a6_inference.py
+.venv/bin/python reports/comprehensive_results_2026_12_16/scripts/verify_a7_paired.py
+.venv/bin/python reports/comprehensive_results_2026_12_16/scripts/verify_ece_conventions.py
+.venv/bin/python reports/comprehensive_results_2026_12_16/scripts/make_figures.py
+.venv/bin/python reports/comprehensive_results_2026_12_16/scripts/make_report_tables.py
+\end{verbatim}}
+  Then compile this file with \texttt{pdflatex} three times.
+\end{itemize}
+\end{document}

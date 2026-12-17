@@ -1,0 +1,52 @@
+{
+ "scope": "10B pilot: 3 of 8 registered confirmatory comparisons; NOT the confirmatory analysis",
+ "n_rows": 690147,
+ "n_matches": 304,
+ "bootstrap": {
+  "B": 1000,
+  "seed": 7
+ },
+ "holm": "not applied (requires all 8 p-values); Bonferroni bound min(1, 8p) reported",
+ "equivalence_margin": 0.002,
+ "shot_ap_fast_vs_sklearn_max_abs_diff": {
+  "XGB|H5": 2.7755575615628914e-17,
+  "XGB|H5+T": 2.7755575615628914e-17,
+  "XGB|H5+S-GEO": 5.551115123125783e-17,
+  "XGB|H5+S+T": 1.1102230246251565e-16,
+  "MLR|H5": 1.3877787807814457e-17,
+  "MLR|H5+T": 1.3877787807814457e-17
+ },
+ "strict_nll": {
+  "C1(XGB)": {
+   "delta": 0.01841272529732163,
+   "ci95_lo": 0.01770140600391506,
+   "ci95_hi": 0.0191950309815306,
+   "ci90_lo": 0.017842187478554584,
+   "ci90_hi": 0.019056990611651246,
+   "p_raw": 0.001998001998001998,
+   "p_bonferroni_bound_8": 0.015984015984015984,
+   "pilot_classification": "improvement (practically relevant)"
+  },
+  "C2(XGB)": {
+   "delta": 0.008106939162828453,
+   "ci95_lo": 0.007644991344320576,
+   "ci95_hi": 0.008633305707115107,
+   "ci90_lo": 0.00770614843374518,
+   "ci90_hi": 0.00855453814182991,
+   "p_raw": 0.001998001998001998,
+   "p_bonferroni_bound_8": 0.015984015984015984,
+   "pilot_classification": "improvement (practically relevant)"
+  },
+  "C1(MLR)": {
+   "delta": 0.00595022362657005,
+   "ci95_lo": 0.0055514952579834576,
+   "ci95_hi": 0.006324842513532053,
+   "ci90_lo": 0.00562777678544143,
+   "ci90_hi": 0.006259119442471072,
+   "p_raw": 0.001998001998001998,
+   "p_bonferroni_bound_8": 0.015984015984015984,
+   "pilot_classification": "improvement (practically relevant)"
+  }
+ },
+ "seconds": 106.5
+}

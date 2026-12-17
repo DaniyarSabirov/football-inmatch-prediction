@@ -1,0 +1,19 @@
+{
+ "pilot_fold_tasks": 195,
+ "pilot_compute_hours": 20.15,
+ "pilot_wall_clock_hours": 21.3,
+ "reproduction_compute_hours": 0.54,
+ "peak_rss_mib_any_worker": 2559.984375,
+ "artefact_dir_bytes": 3677698909,
+ "temporal_feature_table_bytes": 53058989,
+ "results_dir_bytes": 4389602,
+ "checkpoint_bytes_per_fold_task_mean": 17675424.603015076,
+ "free_disk_gib_now": 13.96,
+ "min_free_disk_gib_threshold": 8,
+ "machine": [
+  "MacBookAir10,1",
+  "8589934592",
+  "8"
+ ],
+ "max_parallel_workers_used": 2
+}

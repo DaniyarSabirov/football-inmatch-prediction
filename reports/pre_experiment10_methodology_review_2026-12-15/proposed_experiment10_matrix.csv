@@ -1,0 +1,50 @@
+plan,stage,family,configuration,history_w,spatial,temporal_set,design,status,outer_folds,seeds,hyperparameters,fold_tasks,base_cost_configuration,purpose
+pilot,10B,XGB,H5+S-GEO,5,S-GEO,none,-,reproduction of stored Exp 8 baseline,fold 0 only,1,Exp8 theta_A + inner-CV rounds,1,XGB|H5+S-GEO,engineering gate (test 19)
+pilot,10B,XGB,H5+T,5,none,T_5,B,new,5,1,Exp8 theta_A + inner-CV rounds,5,XGB|H5,C1(XGB)
+pilot,10B,XGB,H5+S+T,5,S-GEO,T_5,B,new,5,1,Exp8 theta_A + inner-CV rounds,5,XGB|H5+S-GEO,C2(XGB)
+pilot,10B,MLR,H5+T,5,none,T_5,B,new,5,1,C=10 fixed,5,MLR|H5,C1(MLR)
+main,10C,MLR,H1,1,none,none,-,reuse Exp 8 OOF,5,1,C=10,0,-,baseline
+main,10C,MLR,H2,2,none,none,-,reuse Exp 8 OOF,5,1,C=10,0,-,baseline
+main,10C,MLR,H5,5,none,none,-,reuse Exp 8 OOF,5,1,C=10,0,-,baseline
+main,10C,MLR,H1+S,1,S-GEO,none,-,reuse Exp 8 OOF,5,1,C=10,0,-,baseline
+main,10C,MLR,H2+S,2,S-GEO,none,-,reuse Exp 8 OOF,5,1,C=10,0,-,baseline
+main,10C,MLR,H5+S,5,S-GEO,none,-,reuse Exp 8 OOF,5,1,C=10,0,-,baseline
+main,10C,MLR,H1+T,1,none,T_1 (T-CLOCK),B,new,5,1,C=10,5,MLR|H1,descriptive
+main,10C,MLR,H2+T,2,none,T_2,B,new,5,1,C=10,5,MLR|H2,descriptive
+main,10C,MLR,H5+T,5,none,T_5,B,new (from pilot),5,1,C=10,0,MLR|H5,C1(MLR)
+main,10C,MLR,H1+S+T,1,S-GEO,T_1,B,new,5,1,C=10,5,MLR|H1+S-GEO,descriptive
+main,10C,MLR,H2+S+T,2,S-GEO,T_2,B,new,5,1,C=10,5,MLR|H2+S-GEO,descriptive
+main,10C,MLR,H5+S+T,5,S-GEO,T_5,B,new,5,1,C=10,5,MLR|H5+S-GEO,C2(MLR)
+main,10C,XGB,H1/H2/H5/H1+S/H2+S/H5+S,-,-,none,-,reuse Exp 8 OOF,5,1,theta_A,0,-,baselines
+main,10C,XGB,H1+T,1,none,T_1,B,new,5,1,theta_A + inner-CV rounds,5,XGB|H1,descriptive
+main,10C,XGB,H2+T,2,none,T_2,B,new,5,1,theta_A + inner-CV rounds,5,XGB|H2,descriptive
+main,10C,XGB,H5+T,5,none,T_5,B,new (from pilot),5,1,theta_A + inner-CV rounds,0,XGB|H5,C1(XGB)
+main,10C,XGB,H1+S+T,1,S-GEO,T_1,B,new,5,1,theta_A + inner-CV rounds,5,XGB|H1+S-GEO,descriptive
+main,10C,XGB,H2+S+T,2,S-GEO,T_2,B,new,5,1,theta_A + inner-CV rounds,5,XGB|H2+S-GEO,descriptive
+main,10C,XGB,H5+S+T,5,S-GEO,T_5,B,new (from pilot),5,1,theta_A + inner-CV rounds,0,XGB|H5+S-GEO,C2(XGB)
+main,10C,MLP,H1/H2/H5/H1+S/H2+S/H5+S,-,-,none,-,reuse Exp 9 OOF,5,1,candidate F,0,-,baselines
+main,10C,MLP,H1+T,1,none,T_1,B,new,5,1,candidate F,5,MLP|H1,descriptive
+main,10C,MLP,H2+T,2,none,T_2,B,new,5,1,candidate F,5,MLP|H2,descriptive
+main,10C,MLP,H5+T,5,none,T_5,B,new,5,1,candidate F,5,MLP|H5,C1(MLP)
+main,10C,MLP,H1+S+T,1,S-GEO,T_1,B,new,5,1,candidate F,5,MLP|H1+S-GEO,descriptive
+main,10C,MLP,H2+S+T,2,S-GEO,T_2,B,new,5,1,candidate F,5,MLP|H2+S-GEO,descriptive
+main,10C,MLP,H5+S+T,5,S-GEO,T_5,B,new,5,1,candidate F,5,MLP|H5+S-GEO,C2(MLP)
+main,10C,LSTM,H1/H2/H5/H1+S/H2+S/H5+S,-,-,none,-,reuse Exp 9 OOF,5,1,candidate F,0,-,baselines
+main,10C,LSTM,H1+T,1,none,T_1,B,new,5,1,candidate F,5,LSTM|H1,descriptive
+main,10C,LSTM,H2+T,2,none,T_2,B,new,5,1,candidate F,5,LSTM|H2,descriptive
+main,10C,LSTM,H5+T,5,none,T_5,B,new,5,1,candidate F,5,LSTM|H5,C1(LSTM)
+main,10C,LSTM,H1+S+T,1,S-GEO,T_1,B,new,5,1,candidate F,5,LSTM|H1+S-GEO,descriptive
+main,10C,LSTM,H2+S+T,2,S-GEO,T_2,B,new,5,1,candidate F,5,LSTM|H2+S-GEO,descriptive
+main,10C,LSTM,H5+S+T,5,S-GEO,T_5,B,new,5,1,candidate F,5,LSTM|H5+S-GEO,C2(LSTM)
+main,10C,XGB,H5+S+T-CLOCK,5,S-GEO,T-CLOCK only,B,new,5,1,theta_A + inner-CV rounds,5,XGB|H5+S-GEO,E3 group ablation
+main,10C,XGB,H5+S+T-GAP,5,S-GEO,T-GAP(5) only,B,new,5,1,theta_A + inner-CV rounds,5,XGB|H5+S-GEO,E3 group ablation
+main,10C,XGB,H1+T^(5),1,none,T-CLOCK + T-GAP(5),C,new,5,1,theta_A + inner-CV rounds,5,XGB|H1,Design C probe (timing as substitute for type history)
+main,10C,XGB,H2+T^(5),2,none,T-CLOCK + T-GAP(5),C,new,5,1,theta_A + inner-CV rounds,5,XGB|H2,Design C probe
+main,10C,MLP,H5+T and H5+S+T,5,both,T_5,B,seed replicates 1 and 2,5,2,candidate F,20,MLP|H5 / H5+S-GEO,seed variance of C1/C2
+main,10C,LSTM,H5+T and H5+S+T,5,both,T_5,B,seed replicates 1 and 2,5,2,candidate F,20,LSTM|H5 / H5+S-GEO,seed variance of C1/C2
+main,10C,T-MARKOV,H1xgapbin and H2xgapbin,1-2,none,gap bin of Delta_tau_{t,1},B,new (count model),5,1,alpha and n_min as MARKOV,10,SMARKOV (seconds),exploratory interpretable reference
+extended,10C+,RF-mix,6 +T configurations,1-5,S-GEO/none,T_w,B,new,5,1,Exp 9 RF-mix,30,RF-mix,family coverage
+extended,10C+,MLR/MLP/LSTM,H1+T^(5) and H2+T^(5),1-2,none,T^(5),C,new,5,1,incumbent,30,per family,Design C for all families
+extended,10C+,XGB/MLP,T-only (current class excluded),0,none,T-CLOCK,-,new,5,1,incumbent,10,-,descriptive only (different conditioning set)
+extended,10C+,XGB,H5+S+T+TEMPO,5,S-GEO,T_5 + T-TEMPO,B+,new,5,1,theta_A,5,XGB|H5+S-GEO,exploratory tempo
+extended,10C+,MLP/LSTM,H5+S+T tuning sensitivity,5,S-GEO,T_5,B,3 candidates,5,1,Exp 9 candidate grid,30,per family,fixed vs tuned hyperparameters

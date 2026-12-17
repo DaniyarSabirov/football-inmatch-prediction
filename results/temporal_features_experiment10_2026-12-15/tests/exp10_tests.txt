@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.1, pytest-9.1.1, pluggy-1.6.0 -- <repository>/.venv/bin/python
+rootdir: <repository>
+configfile: pyproject.toml
+plugins: anyio-4.14.2
+collecting ... collected 18 items
+
+tests/test_temporal_experiment10.py::test_01_timestamp_parsing PASSED    [  5%]
+tests/test_temporal_experiment10.py::test_02_units_and_log_reference_time PASSED [ 11%]
+tests/test_temporal_experiment10.py::test_03_worked_example_and_lag_order PASSED [ 16%]
+tests/test_temporal_experiment10.py::test_03b_random_sequences_match_bruteforce PASSED [ 22%]
+tests/test_temporal_experiment10.py::test_04_identical_timestamps_are_genuine_zero_gaps PASSED [ 27%]
+tests/test_temporal_experiment10.py::test_05_missing_history_is_distinct_from_zero PASSED [ 33%]
+tests/test_temporal_experiment10.py::test_05b_missing_gap_encoding_in_mlr_and_neural_preprocessor PASSED [ 38%]
+tests/test_temporal_experiment10.py::test_06_neural_cells_append_temporal_block_after_spatial_and_keep_history PASSED [ 44%]
+tests/test_temporal_experiment10.py::test_07_period_and_match_boundaries PASSED [ 50%]
+tests/test_temporal_experiment10.py::test_08_10_feature_code_reads_no_forbidden_field PASSED [ 55%]
+tests/test_temporal_experiment10.py::test_08b_forbidden_columns_have_no_influence PASSED [ 61%]
+tests/test_temporal_experiment10.py::test_09_tempo_counts_are_index_based_and_exposure_truncated PASSED [ 66%]
+tests/test_temporal_experiment10.py::test_11_12_prefix_invariance_and_future_perturbation_synthetic PASSED [ 72%]
+tests/test_temporal_experiment10.py::test_11_12_prefix_invariance_and_future_perturbation_on_development_matches PASSED [ 77%]
+tests/test_temporal_experiment10.py::test_13_row_alignment_and_15_determinism PASSED [ 83%]
+tests/test_temporal_experiment10.py::test_14_train_only_preprocessing PASSED [ 88%]
+tests/test_temporal_experiment10.py::test_16_evaluator_rejects_invalid_probabilities PASSED [ 94%]
+tests/test_temporal_experiment10.py::test_18_final_test_isolation PASSED [100%]
+
+============================= 18 passed in 23.06s ==============================
+exit 0

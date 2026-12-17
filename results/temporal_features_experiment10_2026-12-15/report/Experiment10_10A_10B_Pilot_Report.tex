@@ -1,0 +1,400 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx,booktabs,array,longtable,xcolor,microtype,enumitem,caption,float}
+\usepackage{adjustbox}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt}
+\graphicspath{{figures/}}
+\sloppy
+\newcommand{\src}[1]{\par\vspace{1pt}{\footnotesize\textit{Source:} \texttt{#1}}}
+\newcommand{\LL}{\mathcal{L}}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Experiment 10A/10B: temporal (physical-time) features\\[2pt]
+implementation, reproduction gates and pilot}\\[6pt]
+{\small Registration \texttt{temporal\_features\_experiment10\_v1} (sha256 \texttt{925d1f60\ldots}) \quad
+task \texttt{actions15\_360current\_v1} \quad 15 December 2026}\\[4pt]
+{\small Results directory: \texttt{results/temporal\_features\_experiment10\_2026-12-15/}}
+\end{center}
+
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Scope.} This report covers stage 10A (implementation and pre-training tests) and stage 10B: three
+reproduction gates and a pilot of \textbf{3 of the 8} registered confirmatory comparisons, namely C1(XGB),
+C2(XGB) and C1(MLR). It is \textbf{not} the confirmatory analysis. Holm's correction requires all 8
+$p$-values and is not applied; the pilot reports the raw $p$ and the Bonferroni bound $\min(1,8p)$, which is
+$\ge$ the Holm-adjusted $p$. Stage 10C (180 fold tasks) and any final-test evaluation have \textbf{not} been
+started and require separate approval. No final-test match was loaded. Nothing was committed or pushed.}}
+
+\section{Summary}
+\begin{itemize}
+\item \textbf{10A done.}
+  \begin{itemize}
+  \item The temporal feature set \texttt{temporal\_v1} is built from StatsBomb timestamps for all 690{,}147
+    canonical rows (304 matches, 5 folds), with an index cutoff.
+  \item 18 new pre-training tests pass, as do the 834 existing regression tests.
+  \item The registration was frozen before any temporal model was trained.
+  \end{itemize}
+\item \textbf{Gates passed.}
+  \begin{itemize}
+  \item Gate 1: inputs and compatibility.
+  \item Gate 2: smoke fits for all 4 families.
+  \item Gate 3: reproduction. All four families (XGB, MLR, MLP, LSTM) reproduce their stored fold-0
+    baselines \emph{bit-identically} (max $|\Delta p|=0$, identical selection), so the stored baselines are reused.
+  \end{itemize}
+\item \textbf{Pilot (15 fold tasks).} Temporal features lower the strict log loss in all three pilot
+  comparisons:
+  \begin{itemize}
+  \item $\Delta\LL_T(\text{XGB},5)=+0.0184$ nats, 95\% CI $[0.0177,0.0192]$;
+  \item $\Delta\LL_{T|S}(\text{XGB},5)=+0.0081$ $[0.0076,0.0086]$;
+  \item $\Delta\LL_T(\text{MLR},5)=+0.0060$ $[0.0056,0.0063]$.
+  \end{itemize}
+  Each has bootstrap $p=2/1001$ (the minimum attainable) and a Bonferroni bound of $0.016$. Every 95\% lower
+  bound exceeds $\delta=0.002$, so under the registered rule each is a \emph{provisional practically relevant
+  improvement}. This classification is provisional until Holm is applied after 10C.
+\item \textbf{Size.} The gains are modest:
+  \begin{itemize}
+  \item geometric-mean likelihood ratios $e^{\Delta\LL}$ are $1.019$, $1.008$ and $1.006$;
+  \item for comparison, the spatial increment for XGB at H5 is $0.114$ nats (Exp.~8).
+  \end{itemize}
+  The gain is consistent across all 5 folds and in 96--100\% of matches. It is concentrated, per row, after
+  long ($>10$~s) and zero gaps and in stoppage time, which is consistent with dead-ball/restart and annotation
+  structure. It is not evidence of modelled physical dynamics (Section~\ref{sec:interp}).
+\item \textbf{Secondary metrics.}
+  \begin{itemize}
+  \item Brier, accuracy, macro-F1 and weighted-F1 improve in all three comparisons.
+  \item Shot AP improves strongly for XGB H5 ($+0.030$), is unchanged within uncertainty once spatial features
+    are present, and is slightly worse for MLR ($-0.0009$; not significant under the Bonferroni bound).
+  \item Top-class ECE rises for XGB (e.g.\ $0.0017\to0.0042$ at H5).
+  \end{itemize}
+\end{itemize}
+
+\section{Decisions, registration and concern resolutions}
+All approved decisions (D-N1--D-N4, D-E1--D-E14, D-O1--D-O3) and their implementation are listed in
+\texttt{decision\_log\_completed.md}. The frozen registration is
+\texttt{configs/temporal\_features\_experiment10\_v1.yaml}; a byte-identical copy is in
+\texttt{registration/}.
+
+The amendments below were all made \emph{before} any temporal model was trained:
+\begin{itemize}
+\item the LSTM uses late fusion $u_t=[h_t;\varphi(\mathbf s_t);\varphi(\mathbf t_t)]$, the same encoder as the
+  baseline, instead of per-step gap inputs;
+\item the MLR solver is pinned to L-BFGS, the solver of the stored H5 baselines;
+\item the reproduction tolerances were registered;
+\item an unquoted YAML character was fixed;
+\item the neural seed-comparison rule was clarified (it affects 10C only).
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Resolution of the 12 methodological concerns (full text: \texttt{concern\_resolutions.md}).}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}p{0.27\textwidth}p{0.68\textwidth}@{}}\toprule
+Concern & Resolution \\\midrule
+1 Task count & 199 fold tasks in total: 120 core, 10 E3, 10 design C, 40 neural seed replicates, 15 T-MARKOV, 4 reproduction. 843 fits, of which 435 are cheap counting fits. Pilot: 19 fold tasks. 10C: 180. Smoke fits (8) are not counted. \\
+2 Reproduction, all families & One fold-0 cell per family; tolerances registered in advance; all PASS-EXACT (Table~\ref{tab:gate3}). \\
+3 Identical inputs & Gate 1: manifest, keys, labels, class order, folds, configuration hashes and evaluator identical; 24/24 stored cells reproduce the published NLL within $2.2\times10^{-16}$. \\
+4 Inner-CV preprocessing & XGB inner boosters use no learned preprocessing; MLR has no inner CV (C fixed; verified: no inner fits); the neural preprocessor includes the stopping matches (inherited, identical for baseline and +T). \\
+5 Missing vs.\ zero gaps & Missing $\Leftrightarrow$ START (tested on all rows): NaN for XGB, missing indicator for MLR/neural. A zero gap is a value plus an indicator; the indicator is 0 when missing. Widths: XGB 93/133, MLR H5+T 97. \\
+6 Inference & Registered bootstrap $p$, Holm only after 10C, TOST-style equivalence (90\% CI in $\pm\delta$). Not establishing an improvement $\neq$ equivalence. Inference is conditional on the fitted fold models. \\
+7 T-MARKOV alignment & H1 uses a clock state only; H2/H5 use the lag-1 gap bin. \\
+8 Neural seeds & Matched: the seed is derived from the base configuration name. Confirmatory $\Delta$ uses replicate 0; replicates 1--2 are descriptive. \\
+9 Stages & 10A $\to$ gate 1 $\to$ gate 2 $\to$ gate 3 $\to$ pilot, executed in that order. \\
+10 Inconsistencies & YAML fix, LSTM late fusion, solver pin, MLR S-GEO non-convergence documented. \\
+11 Annotation conventions & The class pair explains 45.4\% of the log-gap variance; structural zero gaps exist (Section~\ref{sec:interp}). \\
+12 Lag-drop study & Not in the registered matrix; deferred. \\\bottomrule
+\end{tabular}\end{adjustbox}\end{table}
+
+\paragraph{Notation and documentation.}
+\begin{itemize}
+\item New: \texttt{docs/mathematical\_notation\_standard.md}, \texttt{docs/model\_and\_feature\_terminology.md},
+  \texttt{docs/notation\_migration\_map.md} and \texttt{docs/errata\_2026-12-15.md}.
+\item Progress report v1.1 (wording corrections A--F only). A check of every decimal number confirms that no
+  number changed; v1.0 is preserved.
+\item \texttt{CLAUDE.local.md} has a new notation section.
+\item The full file list is in \texttt{files\_created\_and\_modified.md}. No tracked file was modified.
+\end{itemize}
+
+Notation used here:
+\begin{itemize}
+\item $t$ is an event index and $\tau$ is period-relative time in seconds;
+\item $\Delta\tau_{t,i}=\tau_{t-i+1}-\tau_{t-i}$, with lag $i=1$ the most recent gap;
+\item $\LL$ is the mean strict log loss in nats per row;
+\item $\Delta\LL_T(m,w)=\LL_m(H_w)-\LL_m(H_w{+}T_w)$, and $\Delta\LL_{T|S}$ is defined analogously with
+  $S=$ S-GEO. Positive means T helps.
+\end{itemize}
+
+\section{Temporal features (\texttt{temporal\_v1})}
+\begin{itemize}
+\item \textbf{Inputs.} Features use only records with StatsBomb index $\le$ index$(e_t)$ in the same match
+  period, and only start-time fields.
+\item \textbf{Gap population.} Gaps are between canonical observations of the same sequence: the same
+  population as $H_w$.
+\item \textbf{Exclusions.} No future timestamp, \texttt{duration}, possession field, actual period length or
+  external data.
+\item \textbf{Aligned design B.} $T_w$ = T-CLOCK $\cup$ gaps for lags $1..w-1$, so $H_1{+}T$ has no gap.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Feature definitions and dimensions. The pilot used $T_5$ (14 columns).}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}llp{0.52\textwidth}@{}}\toprule
+Group & Columns & Definition \\\midrule
+T-CLOCK (6) & \texttt{t\_period\_\{2,3,4\}} & period one-hot (period 1 = reference; period 5 excluded) \\
+ & \texttt{t\_tau\_s} & $\tau_t$, period-relative seconds \\
+ & \texttt{t\_in\_stoppage} & $\mathbb 1[\tau_t>\nu_p]$, nominal $\nu_p$: 2{,}700 s (p $\le$ 2), 900 s (p = 3, 4) \\
+ & \texttt{t\_stoppage\_elapsed\_s} & $\max(0,\tau_t-\nu_p)$ \\
+T-GAP ($2(w-1)$) & \texttt{t\_gap\_lag\{i\}\_log} & $\ell_{t,i}=\log(1+\Delta\tau_{t,i}/1\,\mathrm s)$; NaN if lag $i$ is START \\
+ & \texttt{t\_gap\_lag\{i\}\_zero} & $\mathbb 1[\Delta\tau_{t,i}=0]$; 0 if missing \\
+T-TEMPO (6, exploratory) & \texttt{t\_nprev\_\{5,10,30\}s}, \texttt{t\_exposure\_*} & index-based counts in a time window; not used in the pilot \\\midrule
+\multicolumn{3}{@{}p{0.95\textwidth}@{}}{Dimensions: $T_1=6$, $T_2=8$, $T_5=14$, $T^{(5)}=14$ (design C).
+Model widths: XGB H5+T 93, H5+S+T 133; MLR H5+T 97 (incl.\ 4 gap-missing indicators).}\\\bottomrule
+\end{tabular}\end{adjustbox}\src{src/temporal\_experiment10/features.py; feature\_cards/temporal\_feature\_cards.csv}\end{table}
+
+Feature-card facts:
+\begin{itemize}
+\item Missing gaps for lags 1--4: 568 / 1{,}174 / 1{,}771 / 2{,}376 rows, exactly the START positions.
+\item 41{,}385 lag-1 gaps (6.0\%) are exactly 0. No gap is negative.
+\item 7.47\% of rows lie in nominal stoppage time.
+\item The table is deterministic: two builds give the same content hash, \texttt{992d565f\ldots}.
+\end{itemize}
+
+\section{Tests and leakage checks}
+\begin{itemize}
+\item \textbf{18 Experiment 10 tests} pass (\texttt{tests/exp10\_tests.txt}). They cover:
+  \begin{itemize}
+  \item timestamp parsing, units, a worked example with brute-force agreement;
+  \item zero versus missing gaps, period and match boundaries;
+  \item an AST check that the feature code reads no forbidden field, and that forbidden columns have no
+    influence;
+  \item index-based tempo counts;
+  \item prefix invariance and future-perturbation invariance on synthetic data and on 20 development
+    matches (500 checks);
+  \item row alignment and determinism, train-only preprocessing, evaluator rejection of invalid
+    probabilities, and final-test isolation.
+  \end{itemize}
+\item \textbf{The existing regression suite}: 834 passed, 0 failed (\texttt{tests/full\_regression\_suite.txt}).
+\end{itemize}
+
+\section{Reproduction gates}
+\begin{itemize}
+\item \textbf{Gate 1} verified 24/24 stored baseline cells through the unchanged evaluator.
+\item \textbf{Gate 2} ran a smoke fit of H5+S+T and H1+T for every family on 3{,}000 rows. All exited
+  cleanly; the neural seeds equal the stored seeds.
+\item \textbf{Gate 3} re-ran one baseline cell per family through the Experiment 10 worker with an empty
+  temporal block (Table~\ref{tab:gate3}).
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Gate 3, fold 0 (137{,}423 rows). Registered tolerances: exact if max $|\Delta p|\le10^{-9}$;
+numerical if the selection is identical, $|\Delta\LL|\le10^{-5}$ and max $|\Delta p|\le10^{-3}$.}\label{tab:gate3}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}llrrlr@{}}\toprule
+Family & Cell & $\LL$ new = stored & max $|\Delta p|$ & selection (identical) & verdict \\\midrule
+XGB & H5+S-GEO & 0.939289 & 0 & 168 rounds & PASS-EXACT \\
+MLR & H5 & 1.104499 & 0 & C = 10, converged & PASS-EXACT \\
+MLP & H5+S-GEO & 0.939590 & 0 & epoch 23, seed 2515947595 & PASS-EXACT \\
+LSTM & H5+S-GEO & 0.945891 & 0 & epoch 15, seed 2319985454 & PASS-EXACT \\\bottomrule
+\end{tabular}\end{adjustbox}\src{tests/gate3\_reproduction.\{csv,json\}}\end{table}
+
+\section{Pilot results}
+The pilot ran 15 fold tasks, all completed:
+\begin{itemize}
+\item XGB$|$H5+T, folds 0--4: 153--161 rounds;
+\item XGB$|$H5+S+T, folds 0--4: 164--178 rounds;
+\item MLR$|$H5+T, folds 0--4: all converged in 2{,}280--2{,}563 L-BFGS iterations.
+\end{itemize}
+Baselines are the stored Experiment 8 out-of-fold predictions. Inference uses a paired match bootstrap: 304
+matches, $B=1000$, seed 7, with the same draws for baseline and +T.
+
+\begin{table}[H]\centering\small
+\caption{Pilot paired comparisons, strict log loss (nats per row). $\Delta>0$: T helps.}\label{tab:main}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lccccccc@{}}\toprule
+Comparison & Baseline & +T & $\Delta$ & 95\% CI & 90\% CI & $p$ / $8p$ & pilot classification \\\midrule
+C1(XGB) H5 & 1.05227 & 1.03386 & +0.01841 & [0.01770, 0.01920] & [0.01784, 0.01906] & 0.002 / 0.016 & improvement, $>\delta$ \\
+C2(XGB) H5+S & 0.93867 & 0.93056 & +0.00811 & [0.00764, 0.00863] & [0.00771, 0.00855] & 0.002 / 0.016 & improvement, $>\delta$ \\
+C1(MLR) H5 & 1.10295 & 1.09700 & +0.00595 & [0.00555, 0.00632] & [0.00563, 0.00626] & 0.002 / 0.016 & improvement, $>\delta$ \\\bottomrule
+\end{tabular}\end{adjustbox}\src{pilot/pilot\_paired\_comparisons.csv, pilot/pilot\_summary.json}\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.78\textwidth]{pilot_forest_strict_nll.png}
+\caption{Point estimate with the 90\% (thick) and 95\% (thin) match-bootstrap intervals. The shaded band is
+the registered equivalence margin $\pm0.002$ nats. The intervals are narrow because the effect is
+consistent across 304 matches.}
+\end{figure}
+
+\paragraph{Equivalence sensitivity.}
+\begin{itemize}
+\item At $\delta\in\{0.001,0.002,0.005\}$, the 95\% lower bound exceeds $\delta$ for all three comparisons.
+\item At $\delta=0.010$, C2(XGB) and C1(MLR) have 90\% CIs inside $\pm0.010$. These effects are therefore real
+  but smaller than 0.010 nats.
+\item C1(XGB) exceeds 0.010 (\texttt{pilot\_equivalence\_sensitivity.csv}).
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Secondary metrics. $\Delta$ is oriented so that $>0$ means T helps; 95\% CI in brackets.
+Shot AP $p$: C2 0.17, C1(MLR) 0.042; all others $p=0.002$.}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lccc@{}}\toprule
+Metric & C1(XGB) & C2(XGB) & C1(MLR) \\\midrule
+Brier & +0.0068 [0.0065, 0.0071] & +0.0027 [0.0025, 0.0029] & +0.0022 [0.0021, 0.0024] \\
+Accuracy & +0.0015 [0.0011, 0.0019] & +0.0014 [0.0011, 0.0019] & +0.0007 [0.0005, 0.0009] \\
+Macro-F1 & +0.0210 [0.0195, 0.0223] & +0.0042 [0.0027, 0.0058] & +0.0037 [0.0029, 0.0046] \\
+Weighted-F1 & +0.0077 [0.0070, 0.0082] & +0.0022 [0.0016, 0.0027] & +0.0030 [0.0027, 0.0033] \\
+Shot AP & +0.0302 [0.0265, 0.0339] & +0.0017 [$-$0.0009, 0.0042] & $-$0.0009 [$-$0.0017, $-$0.0000] \\
+Top-class ECE (base $\to$ +T) & 0.0017 $\to$ 0.0042 & 0.0046 $\to$ 0.0056 & 0.0308 $\to$ 0.0163 \\
+Classes ever predicted & 9 $\to$ 12 & 14 $\to$ 15 & 11 $\to$ 12 \\
+Match-weighted $\Delta\LL$ / matches improved & +0.0186 / 100\% & +0.0082 / 96.4\% & +0.0060 / 97.4\% \\
+Per-fold $\Delta\LL$ range & 0.0178--0.0190 & 0.0078--0.0084 & 0.0055--0.0064 \\\bottomrule
+\end{tabular}\end{adjustbox}\src{pilot/pilot\_model\_metrics.csv, pilot\_paired\_comparisons.csv, pilot\_per\_fold.csv}\end{table}
+
+\paragraph{Per class.}
+The per-class decomposition (Figure~\ref{fig:cls}) sums exactly to $\Delta$.
+\begin{itemize}
+\item Every class except 50/50 contributes positively for XGB H5.
+\item The largest contributions are Pressure, Duel, Block, Carry and Pass.
+\item The largest per-row gains within a class are Duel (+0.26 nats), Block (+0.17), Shot (+0.12),
+  Goal Keeper and Clearance (+0.10), all for XGB H5.
+\item With spatial features (C2), Block dominates and Shot is $\approx0$: the 360 snapshot already carries the
+  shot-relevant information.
+\end{itemize}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{pilot_per_class_delta.png}
+\caption{Contribution of each target class to $\Delta$ (millinats), with classes ordered by support. Blue
+means T helps; red means T hurts.}\label{fig:cls}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{pilot_subgroup_delta.png}
+\caption{Descriptive only (not a test): $\Delta$ within subgroups of the lag-1 gap (registered T-MARKOV bins)
+and of the nominal clock. Panels have different $x$ scales.}\label{fig:sub}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{pilot_per_fold_match.png}
+\caption{$\Delta$ per outer fold and the distribution of per-match $\Delta$ (304 matches).}
+\end{figure}
+
+\section{Interpretation and preliminary conclusions (qualified)}\label{sec:interp}
+\paragraph{What the pilot supports (verified, conditional on the fitted fold models).}
+For XGB and MLR at $w=5$, adding T-CLOCK and T-GAP to the event history lowers out-of-fold strict log loss on
+the canonical task. The effect:
+\begin{itemize}
+\item is consistent across folds and across 96--100\% of matches;
+\item exceeds the registered practical margin;
+\item remains for XGB when S-GEO spatial features are present ($\Delta\LL_{T|S}=0.0081$, about 44\% of
+  $\Delta\LL_T$).
+\end{itemize}
+The improvements are modest relative to the spatial increment.
+
+\paragraph{Where the gain sits (descriptive).}
+Per row, the largest gains for C1(XGB) are:
+\begin{itemize}
+\item after lag-1 gaps $>10$~s: $+0.18$ nats on 1.7\% of rows;
+\item after zero gaps: $+0.025$;
+\item in stoppage time: $+0.024$.
+\end{itemize}
+In \emph{total}, most of $\Delta$ comes from the bulk (0--3~s) gaps, simply because they hold 85\% of rows.
+
+\paragraph{Interpretation limits.}
+StatsBomb timestamps are annotation products:
+\begin{itemize}
+\item the class pair explains 45.4\% of the variance of $\log(1+\Delta\tau_{t,1})$;
+\item some pairs always have zero gaps (Ball Recovery$\to$Carry: 100\%);
+\item long gaps typically mark interruptions and restarts.
+\end{itemize}
+The gain therefore shows that the timestamps carry predictive information under this annotation process. It
+is \textbf{not} evidence that a model represents physical football dynamics, and it may not transfer to data
+annotated differently. No causal mechanism was isolated.
+
+\paragraph{Calibration and the class trade-off.}
+\begin{itemize}
+\item \textbf{XGB.} Top-class ECE increases slightly (still $<0.006$) while log loss and Brier improve.
+\item \textbf{MLR.} ECE halves, but the maximum-bin calibration error rises ($0.083\to0.199$, a sparse
+  high-confidence bin).
+\item \textbf{MLR Shot AP.} Slightly lower ($-0.0009$; raw $p=0.042$, Bonferroni bound 0.34). This is not an
+  established deterioration.
+\end{itemize}
+
+\paragraph{What the pilot does not establish.}
+\begin{itemize}
+\item Holm-corrected confirmatory results: this needs all 8 tests, including C2(MLR) and the MLP/LSTM
+  comparisons.
+\item Effects at $w=1,2$, the T-CLOCK versus T-GAP decomposition (E3), the design C probe, neural seed
+  robustness, and any final-test generalisation.
+\item Robustness to training-set variability, which the bootstrap does not represent.
+\end{itemize}
+Per registration, nothing in the features, hypotheses or hyperparameters was changed in response to the pilot.
+
+\section{Runtime, memory and disk}
+\begin{table}[H]\centering\small
+\caption{Measured resources (MacBook Air M1, 8 cores, 8 GB RAM; at most 2 workers, one family per process).}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lrrr@{}}\toprule
+Run & fold tasks & mean s / fold & peak RSS (MiB) \\\midrule
+XGB H5+T (pilot) & 5 & 419 & 1{,}797 \\
+XGB H5+S+T (pilot) & 5 & 669 & 2{,}560 \\
+MLR H5+T (pilot) & 5 & 1{,}256 & 1{,}676 \\
+Reproduction XGB / MLR / MLP / LSTM & 4 & 767 / 845 / 72 / 262 & $\le$1{,}880 \\\midrule
+\multicolumn{4}{@{}p{0.95\textwidth}@{}}{Pilot: 3.26 compute-hours, 1.74 h wall clock; reproduction 0.54 compute-hours;
+  feature build 5.5 s; evaluation $\approx$1.5 min.}\\
+\multicolumn{4}{@{}p{0.95\textwidth}@{}}{Disk: artefacts 0.46 GB (feature table 53 MB; $\approx$17.7 MB per fold task); results
+  $<$1 MB of tables; free space $\ge$13 GiB throughout.}\\\bottomrule
+\end{tabular}\end{adjustbox}\src{resources/fold\_tasks.csv, resources/by\_cell.csv, resources/resources\_summary.json}\end{table}
+
+\paragraph{Operational events (no effect on results).}
+\begin{itemize}
+\item \textbf{Swap.} macOS swap grew to 7 GiB under two workers (free disk fell temporarily from 18 to
+  13~GiB) and recovered afterwards. The registered 8~GiB abort threshold was never reached.
+\item \textbf{Scheduling.} The queued XGB$|$H5+T run was moved to start after XGB$|$H5+S+T rather than after
+  MLR. This was scheduling only; no process was interrupted.
+\item \textbf{Evaluation speed-up.} The first evaluation run was stopped by a 1-hour tool time limit after 4
+  of 6 models, before writing any output: the sklearn Shot-AP bootstrap took about 15 min per model. It was
+  replaced by an exact sort-once implementation of the same step-wise AP formula. A built-in check against
+  sklearn on 10 replicates per model agrees to $\le1.1\times10^{-16}$, and the full run then took 1.5 min.
+\end{itemize}
+
+\section{Revised 10C estimate (not started)}
+10C contains 180 fold tasks. The estimate scales stored Exp.~8/9 runtimes by ratios measured in the pilot:
+$+T/$baseline time is 0.83 (XGB H5), 1.00 (XGB H5+S) and 1.38 (MLR H5).
+
+\begin{table}[H]\centering\small
+\caption{Revised 10C estimate in single-worker compute-hours (low--high).}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}lrr@{}}\toprule
+Family & fold tasks & compute-hours \\\midrule
+XGB (core 20, E3 10, design C 10) & 40 & 6.9--8.2 \\
+MLR (H1/H2 $\pm$S, H5+S) & 25 & 12.2--20.6 \\
+MLP (30 + 20 seed replicates) & 50 & 1.5--2.2 \\
+LSTM (30 + 20 seed replicates) & 50 & 7.7--11.1 \\
+T-MARKOV & 15 & 0.1--0.3 \\\midrule
+Total & 180 & 28--42 \\
+\multicolumn{3}{@{}p{0.95\textwidth}@{}}{Two workers (MLR $\|$ XGB+MLP+LSTM): about 16--22 h wall clock; disk about 3.2 GB.}\\\bottomrule
+\end{tabular}\end{adjustbox}\src{resources/revised\_10c\_estimate.\{csv,json\}}\end{table}
+
+The previous review estimate was based on stored baseline times only. The main revision is that MLR with
+continuous temporal inputs is slower (factor 1.38 at H5). The MLR S-cells are bounded by the 3{,}000-iteration
+L-BFGS cap.
+
+\section{Limitations and blockers}
+\begin{itemize}
+\item \textbf{Scope.} This is a pilot: 3/8 comparisons and no Holm correction. Classifications are provisional.
+\item \textbf{Conditional inference.} The bootstrap covers match sampling given the fitted models, not
+  re-training variability.
+\item \textbf{MLR non-convergence in 10C.} The stored MLR$|$H1+S-GEO (1/5 folds converged) and MLR$|$H5+S-GEO
+  (0/5) baselines hit the L-BFGS cap; the S+T fits may too. C2(MLR) will therefore compare two
+  cap-terminated fits. The documented Newton-polish effect is $\le2\times10^{-6}$ nats, far below $\delta$.
+\item \textbf{Solver mismatch at H2.} MLR H2 baselines used Newton, while +T uses L-BFGS. This affects
+  descriptive H2 comparisons only; the measured solver effect is $|\Delta\LL|=4\times10^{-7}$.
+\item \textbf{Neural preprocessing.} The neural preprocessor includes the stopping matches (inherited,
+  symmetric).
+\item \textbf{Annotation dependence.} Temporal gains may reflect annotation conventions (Section~\ref{sec:interp}).
+\item \textbf{Not studied.} The lag-drop study is deferred; match context (G-SCORE) is a separate experiment.
+\item \textbf{Blockers.} None technical. 10C, final-test evaluation, commits and pushes all await explicit
+  approval.
+\end{itemize}
+
+\vspace{4pt}\noindent\textbf{Status:} stopped after the pilot, awaiting the researcher's decision on 10C.
+
+\end{document}

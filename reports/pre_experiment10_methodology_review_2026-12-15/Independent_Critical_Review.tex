@@ -1,0 +1,663 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=1pt,topsep=3pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\nat}{\,\mathrm{nats}}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\verdict}[1]{\textbf{\MakeUppercase{#1}}}
+\title{Independent Critical Scientific Review, Global Notation Audit\\and Pre-Experiment-10 Methodology Revision}
+\author{Bachelor thesis: \emph{Data-Driven Spatio-Temporal Modeling}\\\emph{for Event Prediction in Football Analytics}\\[2pt]
+Review of the methodology proposed in a discussion with ChatGPT}
+\date{15 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+\begin{abstract}
+\noindent
+This review independently checks a proposed methodology for Experiment~10 (physical-time features for next-event prediction) and six alleged errors in the progress report of 15~December~2026.
+The checks use the repository, its stored results and a read-only audit of the development timestamps.
+No model was trained, no final-test match was read and no existing file was modified.
+
+Four of the six alleged report errors are confirmed (A, D, E, F); two are partially confirmed (B, C).
+None affects a numerical result.
+The proposed temporal programme is scientifically sound in its aim, but it needs revision in six places:
+\begin{enumerate}[label=(\roman*)]
+\item the history design must be \emph{aligned} (Design~B), because inter-event gaps encode the types of the events they connect (the class pair explains 45.4\% of the variance of $\log(1+\Delta\tau)$);
+\item all temporal windows must be defined by StatsBomb \texttt{index}, not by timestamp, because 7.9\% of eligible rows have a \emph{later} record with an equal or earlier timestamp;
+\item \texttt{match\_minute} and \texttt{period\_progress} are redundant or leak, and possession features are forbidden;
+\item $S$ should mean S-GEO, not S-GEO+S-VIS;
+\item the vague hypotheses need confirmatory null and alternative forms with an equivalence margin;
+\item the runtime estimate uses the wrong per-task costs.
+\end{enumerate}
+A realistic main experiment has 180 fold tasks and needs 28--42 sequential compute hours (about 14--30 hours of wall-clock time with two workers).
+Free disk space (18\,GiB) is a binding constraint.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+%==========================================================================
+\section{Scope, evidence standard and restrictions}
+\paragraph{Sources.}
+\begin{itemize}
+\item the progress report source (\path{reports/progress_2026_12_15/Bachelor_Thesis_Progress_Report_2026-12-15.tex});
+\item the public protocol (\path{docs/canonical_prediction_protocol.md});
+\item the thesis chapters \path{docs/thesis/00}--\path{10};
+\item the unified-benchmark audit and the Experiment~8/9 result directories;
+\item the code of the canonical task, the Exp.~9 registry and the neural models;
+\item two read-only scripts written for this review (\path{scripts/temporal_data_audit.py} and \path{scripts/runtime_estimation.py}).
+\end{itemize}
+
+\paragraph{Evidence labels.}
+\begin{itemize}
+\item \emph{Verified}: recomputed or read from a file named in \path{source_manifest.md}.
+\item \emph{Inference}: reasoning from verified facts.
+\item \emph{Unknown}: cannot be decided with the available data.
+\end{itemize}
+
+\paragraph{Restrictions observed.}
+No training, no Experiment~10, no final-test access.
+The final-test match identifiers were read only in order to assert that they are absent.
+No existing file was modified and nothing was committed.
+All deliverables are new files in \path{reports/pre_experiment10_methodology_review_2026-12-15/}.
+
+%==========================================================================
+\section{Verification of the alleged report errors (Issues A--F)}
+All line numbers refer to the progress report \texttt{.tex}.
+Every issue concerns documentation only; no stored result is affected.
+
+\subsection*{Issue A --- Markov order: \verdict{verified} (medium)}
+\textbf{Original} (l.462, \S4.3): ``The order-$(w-1)$ chain conditions on the full window, $\hat P(e_{t+1}\mid e_{t-w+1},\dots,e_t)$.''
+The report also says ``whose order-4 contexts are too sparse'' about H5 (l.817, \S7.1).
+
+\textbf{Analysis.} A chain has order $r$ if
+\[
+P(e_{t+1}\mid e_1,\dots,e_t)=P(e_{t+1}\mid e_{t-r+1},\dots,e_t).
+\]
+Hence $P(e_{t+1}\mid e_t)$ is first order, and conditioning on the $w$ events of $H^{(w)}_t$ is order~$w$.
+The phrase ``order $w-1$'' counts the \emph{previous} events only, which is the confusion the task warned about.
+
+\textbf{Implementation.} The implemented MARKOV$|$H$_w$ is not a fixed-order chain.
+It is a \emph{variable-order back-off chain of maximum order $w$}: it uses the longest context with at least $n_{\min}=20$ training occurrences, with Lidstone smoothing.
+
+\textbf{Other documents.}
+\begin{itemize}
+\item The thesis chapters use the correct convention: H2 is ``second-order'' (\path{docs/thesis/05} l.64, \path{06} l.1 and l.53, \path{07} l.385), and the baseline is named \texttt{markov2}.
+\item The unified-audit documents repeat the error (``order 4'').
+\end{itemize}
+
+\textbf{Correction.} ``The back-off chain of maximum order $w$ \dots''; for H5, ``order-5 contexts''.
+
+\subsection*{Issue B --- softmax and zero probabilities: \verdict{partially verified} (low)}
+\textbf{Original} (l.585--586, XGBoost): ``Because the output passes through a softmax, no probability is exactly 0.''
+
+\textbf{Analysis.} In exact arithmetic $\mathrm{softmax}(\bm z)_c=e^{z_c}/\sum_j e^{z_j}>0$ for finite $\bm z$.
+In IEEE arithmetic the stable form computes $e^{z_c-\max_j z_j}$.
+This underflows to exactly $0$ when $z_c-\max_j z_j\lesssim-745$ in float64, or about $-104$ in float32.
+Probabilities can also be zeroed by clipping or renormalising after the softmax.
+
+\textbf{Evidence.}
+\begin{itemize}
+\item No XGBoost probability in Exp.~9 is zero: \texttt{n\_zero\_entries}$=0$, and the minimum positive probability is $2.95\times10^{-8}$.
+\item HNB-gauss, which normalises exponentiated joint log-likelihoods in the same way, produced 18{,}021 exact zeros (55 of them for the true class).
+\end{itemize}
+So the statement is mathematically true, empirically true for XGBoost, and false as a general guarantee.
+
+\textbf{Correction.} ``The softmax is strictly positive in exact arithmetic but can underflow in floating point; no XGBoost probability in Experiments~8/9 was exactly zero (minimum $2.9\times10^{-8}$).''
+
+\subsection*{Issue C --- interpretation of $\exp(L_A-L_B)$: \verdict{ChatGPT correct; report imprecise} (low)}
+\textbf{Original} (l.725--726): ``a difference $\Delta L$ corresponds to an average per-event likelihood ratio $e^{\Delta L}$.''
+
+\textbf{Derivation.} On identical rows $t=1,\dots,N$ with all $p>0$,
+\[
+\Lc_A-\Lc_B=\frac1N\sum_t\log\frac{p_{B,t,y_t}}{p_{A,t,y_t}}
+\quad\Longrightarrow\quad
+e^{\Lc_A-\Lc_B}=\Bigl(\prod_t\frac{p_{B,t,y_t}}{p_{A,t,y_t}}\Bigr)^{1/N}.
+\]
+This is the \emph{geometric} mean of the per-row ratios of the probability assigned to the observed class.
+By the AM--GM inequality it is at most the arithmetic mean of those ratios.
+The value 1.55 (l.813) equals $e^{0.4377}=1.549$ and is correct as a geometric mean.
+If any probability is $0$, the quantity is undefined.
+
+\textbf{Correction.} ``\dots corresponds to a geometric-mean per-event likelihood ratio $e^{\Delta\Lc}$ (model~$B$ relative to model~$A$, $\Delta\Lc=\Lc_A-\Lc_B$).''
+
+\subsection*{Issue D --- cause of the Naive Bayes failure: \verdict{verified} (medium)}
+\textbf{Original.}
+\begin{itemize}
+\item l.99--101: ``fails with spatial features \dots because correlated spatial columns violate conditional independence.''
+\item l.971--972: ``[audit check K] confirmed this is not an implementation error but the violated conditional-independence assumption.''
+\end{itemize}
+
+\textbf{Analysis.} Audit check~K verifies the \emph{implementation}; it does not identify the \emph{cause}.
+Correlated features do double-count evidence, so the mechanism is plausible.
+No experiment isolated it, for example by decorrelating the features or by scoring subsets of increasing size.
+Competing contributors are not excluded:
+\begin{itemize}
+\item misspecified class-conditional densities (Gaussians on bounded or skewed features; histogram bins);
+\item heavy tails;
+\item over-confidence that grows with the number of features even under independence when density estimates are noisy.
+\end{itemize}
+The same causal framing appears in Exp.~9 \path{limitations.md} l.43, a historical file that should not be edited.
+
+\textbf{Correction.} ``\dots is consistent with, but not proven to be caused by, violated conditional independence; density misspecification is not excluded.''
+
+\subsection*{Issue E --- score state called temporal: \verdict{verified} (low)}
+Lines 106, 395 and 1202 list ``score state'' among temporal features.
+Score state is \emph{match context}: a function of past goal events, not of physical time.
+Mixing it into the temporal block would confound the ablation.
+
+\textbf{Correction.} Keep two separate groups, T-$*$ (clock, gaps) and G-$*$ (score).
+Line~107 additionally defines ``temporal'' as the event history; from Exp.~10 on, $H_w$ should be called \emph{sequential}.
+
+\subsection*{Issue F --- ``accuracy'' in nats: \verdict{verified} (low)}
+\textbf{Original} (l.1022): ``The neural and boosted models' accuracy advantage over each other is $\le0.005$ nats.''
+
+\textbf{Correction.} ``log-loss advantage''.
+
+%==========================================================================
+\section{Notation audit and proposed standard}
+\paragraph{Collisions found.} \path{notation_audit.md} gives the full list with locations.
+\begin{itemize}
+\item $w$: window length, and MLR weights.
+\item $h$: LSTM state, XGBoost hessian, and ChatGPT's proposed history length.
+\item $m$: back-off minimum count, boosting round, and ChatGPT's Markov order.
+\item $S$: spatial groups, and HMM states.
+\item $T$: trees, sequence length, XGBoost leaves, the \emph{temperature} suffix of Exp.~9 variant names (HNB-hist-T), and ChatGPT's temporal block.
+\item $C$: counts, the MLR inverse regularisation $C=10$, and ChatGPT's context block.
+\item $\lambda$: L2 penalty, and the RF-mix weight.
+\item $\alpha$: Lidstone pseudo-count, and the HMM forward variable.
+\item Class ids: 0-based in code, 1-based in the protocol's mathematics.
+\item Window order: oldest-first in code, newest-first in ChatGPT's $\mathbf H^{(h)}_t$.
+\item Vocabulary size: $V=15$ in the Exp.~7 documents and $V=16$ (with \texttt{<START>}) in \path{models_neural.py}.
+\end{itemize}
+
+\paragraph{Recommendation.} Adopt the standard in \path{proposed_mathematical_notation_standard.md}.
+It keeps the symbols of the public protocol ($E_t$/$e_t$, $c$, $K$, $c=\mathrm{id}+1$) and the code convention $w$.
+It adopts ChatGPT's $\tau_t$, $\Delta\tau_{t,i}$, $\bm x_t$, $y_t$, $\hat y_t$, $p_{t,c}$, $z_{t,c}$ and $d_{ij,t}$.
+It replaces the colliding symbols as follows.
+
+\begin{center}\small
+\begin{tabular}{L{3.4cm}L{3.0cm}L{8.6cm}}
+\toprule
+ChatGPT candidate & Proposed & Reason\\
+\midrule
+$h$ (window length) & $w$ & $h$ is the LSTM state / hessian; $w$ is used by code and configuration names\\
+$m$ (Markov order) & (order $=w$) & No separate symbol needed; $m$ was the min count (now $n_{\min}$)\\
+$\mathbf H^{(h)}_t=(e_t,\dots,e_{t-h+1})$ & $H^{(w)}_t=(e_{t-w+1},\dots,e_t)$ & Matches the one-hot column order and the LSTM step order\\
+$k$ (class) & $c$ & The public protocol uses $c$\\
+$\mathbf S_t,\mathbf T_t,\mathbf C_t$ & $\bm s_t,\bm t_t,\bm g_t$ & $C$ collides with counts and MLR $C$; context is ``game'' context\\
+$\mathbf w_k$ & $\bm\beta_c$ & $w$ is the window length\\
+$\lambda$, $\alpha$ & kept & RF-mix weight $\to\omega$; HMM forward $\to f_t(j)$\\
+--- & $\psi$ & Hyperparameter configuration (parameters $\theta$ $\neq$ hyperparameters)\\
+--- & $\tau_0=1$\,s & Unit inside $\log(1+\Delta\tau/\tau_0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Information types.} The terminology registry (\path{proposed_model_and_feature_terminology.md}) fixes four terms:
+\begin{itemize}
+\item \emph{sequential} $=H_w$;
+\item \emph{spatial} $=$ S-$*$;
+\item \emph{temporal} $=$ physical time, T-$*$;
+\item \emph{match context} $=$ G-$*$.
+\end{itemize}
+\texttt{+T} always means time. $S$ means S-GEO.
+
+%==========================================================================
+\section{Temporal data audit (development data, read-only)}
+The audit read 1{,}241{,}255 raw records (334 development matches) and the canonical table.
+The assertion that no final-test id is present passed.
+Selected verified results follow; the complete set is in \path{temporal_data_audit.md}.
+
+\begin{itemize}
+\item \textbf{Presence and precision.} The timestamp is present for 100\% of records.
+It is period-relative, in the form \texttt{HH:MM:SS.fff} (1\,ms resolution).
+The field \texttt{minute} equals the period offset $+\lfloor\tau/60\rfloor$ in 100\% of records, so it is redundant.
+
+\item \textbf{Order.} There are 30 negative raw gaps, all involving \texttt{Ball Receipt*} with reset timestamps at half end.
+There are \textbf{0 negative gaps} between canonical observations.
+
+\item \textbf{Ties.} 31.5\% of raw gaps are exactly 0 (Ball Receipt$^*\to$Carry alone accounts for 241{,}793).
+On eligible canonical rows, 6.0\% of gaps are exactly 0.
+These are structural: Ball Recovery$\to$Carry and Dribble$\to$Carry are 100\% zero, and Duel$\to$Pass is 90.7\% zero.
+
+\item \textbf{Distribution of $\Delta\tau_{t,1}$} (Fig.~\ref{fig:gap}). Median 1.106\,s, q95 4.03\,s, q99 22.4\,s, max 349.6\,s.
+There are 230 gaps above 120\,s; all ten inspected are stoppages (fouls, injuries, substitutions, goal restarts).
+Gaps are undefined for 568 rows (0.08\%).
+
+\item \textbf{Gaps encode event types.} The (previous, current) class pair explains $\eta^2=45.4\%$ of the variance of $\log(1+\Delta\tau_{t,1})$.
+
+\item \textbf{Raw versus canonical.} The time since the previous \emph{raw} record has median 0.163\,s and is dominated by receipts.
+The canonical gap is larger on 40.7\% of rows (skipped records).
+
+\item \textbf{Leakage-relevant ties.} For 7.9\% of eligible rows the next raw record by index (mostly Carry, Duel or Foul Won) has a timestamp $\le\tau_t$.
+
+\item \textbf{Clock.} 99.1\% of first halves and 100\% of second halves run past 45 minutes.
+$\tau/2700>1$ in stoppage time, and the actual period length is future information.
+
+\item \textbf{Exposure.} 1.65\% of eligible rows have $\tau_t<30$\,s.
+\end{itemize}
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.82\textwidth]{figures/gap_distribution.pdf}
+\caption{Distribution of the canonical gap $\Delta\tau_{t,1}=\tau_t-\tau_{t-1}$ on the 689{,}579 eligible Tier-B rows where it is defined.
+Development data only.
+The first bin contains the 6.0\% exact zeros and very small gaps.}
+\label{fig:gap}
+\end{figure}
+
+\paragraph{Unknown.} The true annotation accuracy of the timestamps cannot be determined from this data.
+Nor can it be determined whether StatsBomb annotators adjust timestamps with hindsight.
+
+%==========================================================================
+\section{Experiment-10 objective and structure}
+\paragraph{Objective.} Estimate $P(y_t=c\mid H^{(w)}_t,\bm s_t,\bm t^{(w)}_t)$ and measure the paired increments
+\[
+\Delta\Lc_T(m,w)=\Lc_m(H_w)-\Lc_m(H_w{+}T_w),\qquad
+\Delta\Lc_{T\mid S}(m,w)=\Lc_m(H_w{+}S)-\Lc_m(H_w{+}S{+}T_w),
+\]
+where positive values mean that time helps.
+The extension with $\bm g_t$ (score) is a separate Experiment~11.
+It is a different construct, and including it would blur the temporal conclusion.
+
+\paragraph{Same task, same rows.} No new \texttt{task\_version} is needed.
+Rows and targets are unchanged, and protocol \S5 already permits ``the time since the previous record''.
+A feature-set version \texttt{temporal\_v1} and a new registration file suffice.
+Every eligible row has $\tau_t$, so all models are compared on the identical 690{,}147 rows.
+
+\paragraph{Structure.} ChatGPT proposed 10A/10B/10C/11. Recommended:
+\begin{itemize}
+\item \textbf{10A:} audit, implementation and mandatory tests; the registration is frozen \emph{before} training.
+\item \textbf{10B:} the pilot, as the first 16 fold tasks \emph{of} 10C (an engineering gate). Its results are kept, and it may not alter the features.
+\item \textbf{10C:} the main experiment.
+\item \textbf{11:} match context.
+\end{itemize}
+A pilot that is allowed to redesign the features on the same folds would add development-selection bias.
+
+%==========================================================================
+\section{Hypotheses}
+ChatGPT's six hypotheses are motivated, but three are unfalsifiable or too broad as stated.
+H4 and H5 are phrased with ``may'', H3 is undefined, and H6 is vague.
+Proposed confirmatory family (Holm across 8 tests), with $m\in\{\text{MLR},\text{XGB},\text{MLP},\text{LSTM}\}$:
+\begin{align*}
+\text{C1}(m):&\quad H_0:\ \Delta\Lc_T(m,5)=0\quad\text{vs}\quad H_1:\ \Delta\Lc_T(m,5)\neq0,\\
+\text{C2}(m):&\quad H_0:\ \Delta\Lc_{T\mid S}(m,5)=0\quad\text{vs}\quad H_1:\ \Delta\Lc_{T\mid S}(m,5)\neq0.
+\end{align*}
+
+\paragraph{Equivalence.} Each test is accompanied by a TOST-type equivalence statement: $|\Delta|<\delta$ holds if the 90\% bootstrap CI lies inside $\pm\delta$.
+The proposed $\delta=0.002$ nats is the order of the S-VIS increment in Exp.~9.
+The researcher must decide $\delta$.
+A null result (``time adds less than $\delta$'') is a valid, reportable outcome.
+
+\begin{center}\small
+\begin{tabular}{L{3.6cm}L{5.0cm}L{6.4cm}}
+\toprule
+ChatGPT & Assessment & Proposed form\\
+\midrule
+H1 beyond history & meaningful, testable & C1 at $w=5$; $w=1,2$ descriptive\\
+H2 beyond space & meaningful, testable & C2\\
+H3 intervals differ & ``relevance'' undefined; correlated lags & XGB lag-drop ablation, descriptive\\
+H4 family / class dependence & two hypotheses; ``may'' & E1: spread of $\Delta\Lc_T$ across families; E2: per-true-class decomposition $\Delta\Lc=\sum_c (N_c/N)\Delta\Lc^{(c)}$\\
+H5 LL without accuracy & not falsifiable & Report $\Delta$acc, $\Delta$macro-F1, $\Delta$Brier beside $\Delta\Lc$\\
+H6 clock vs tempo & vague & E3: XGB group ablation and interaction $\Delta_{\text{both}}-\Delta_{\text{clock}}-\Delta_{\text{gap}}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%==========================================================================
+\section{Temporal features}
+\subsection{Gap indexing and the worked example}
+With $\Delta\tau_{t,i}=\tau_{t-i+1}-\tau_{t-i}$ ($i=1$ is the most recent gap) and the timestamps
+$\tau_{t-4..t}=(61.0,63.0,63.5,68.5,69.0)$\,s (12:01.0, \dots, 12:09.0 read as mm:ss), we get:
+\[
+\Delta\tau_{t,1}=0.5,\quad\Delta\tau_{t,2}=5.0,\quad\Delta\tau_{t,3}=0.5,\quad\Delta\tau_{t,4}=2.0,
+\]
+\[
+D_t=\tau_t-\tau_{t-4}=\sum_i\Delta\tau_{t,i}=8.0,\qquad
+\overline{\Delta\tau}_t=D_t/4=2.0 .
+\]
+\verdict{Verified.} Two points follow.
+\begin{itemize}
+\item The mean gap is an exact linear function of $D_t$, so including both is redundant.
+\item The interval between $e_{t-3}$ and $e_{t-2}$ is $\Delta\tau_{t,3}$. It enters:
+  \begin{itemize}
+  \item MLR additively, through $\beta_{c,3}$;
+  \item XGBoost through splits that can interact with the types of $e_{t-3}$ and $e_{t-2}$;
+  \item the MLP through the first affine layer;
+  \item the LSTM as an input at the step of $e_{t-2}$.
+  \end{itemize}
+\end{itemize}
+
+\subsection{Feature groups}
+\begin{center}\small
+\begin{tabular}{L{2.0cm}L{6.0cm}L{7.0cm}}
+\toprule
+Group & Verdict & Recommendation\\
+\midrule
+T-CLOCK & \texttt{match\_minute} redundant (100\% identity); \texttt{period\_progress} with actual length leaks, with nominal length is a rescaling of $\tau$ & Period one-hot, $\tau_t$, $1[\tau_t>\nu_p]$, $\max(0,\tau_t-\nu_p)$ with nominal $\nu_p=2700/900$\,s\\
+T-GAP & sound; the log needs an explicit unit; zeros are structural; no negative values; no clipping needed & $\ell_{t,i}=\log(1+\Delta\tau_{t,i}/1\,\mathrm s)$ plus zero indicator; NaN (XGB) or 0+mask (others) for missing lags\\
+T-TEMPO & windows 5/10/30\,s arbitrary; reaches outside the event window; raw counts dominated by receipts; must be index-based & Exploratory only; canonical population; exposure $\min(W,\tau_t)$ as a feature\\
+T-POSS & possession ids are \emph{forbidden} (credited before control) & Exclude\\
+G-SCORE & causal from past goals with \texttt{event.team}; different construct & Experiment 11\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Which events to count.} If counts are used, the choice of population changes their meaning.
+\begin{itemize}
+\item Raw records measure annotation density: receipts and companions.
+\item Taxonomy-qualified canonical observations measure on-ball action tempo, consistent with $H_w$. \textbf{Recommended.}
+\item 360-only events depend on camera coverage, which is not a game property.
+\item Possession-restricted counts are forbidden.
+\end{itemize}
+
+\subsection{Event history versus temporal history}
+\begin{itemize}
+\item \textbf{Design A} (four gaps for every $H_w$) lets H1+T observe the timing of events whose types are hidden.
+Because gaps encode type pairs ($\eta^2=0.454$), $\Delta\Lc_T(H1)$ would partly measure \emph{hidden history}, not time.
+\item \textbf{Design B} (aligned: H1 gets the clock only, H2 one gap, H5 four gaps) isolates ``the timing of exactly the events already in the window''.
+It does not change the meaning of H1, H2 or H5. \textbf{Recommended as primary.}
+\item \textbf{Design C} ($H_{w_e}+T^{(w_\tau)}$) nests both.
+An XGB probe with $w_\tau=5$, $w_e\in\{1,2\}$, labelled \texttt{H1+T\^{}(5)}, measures how far timing substitutes for type history.
+\end{itemize}
+
+%==========================================================================
+\section{Causality and leakage}
+\paragraph{Prediction moment.} The task is \emph{event-conditioned}, not real-time.
+The prediction is made once the annotation of $e_t$ (class, location, snapshot) is known.
+The information cutoff is
+\[
+\mathcal F_t=\{\text{records with index}\le\text{index}(e_t),\ \text{start-time fields only}\}\cup\{\text{snapshot of }e_t\}.
+\]
+$\tau_t$ belongs to $\mathcal F_t$. Outcome, end location, recipient, duration and \texttt{related\_events} describe the \emph{end} of $e_t$ and are excluded (\texttt{FORBIDDEN\_RAW\_FIELDS}).
+The existing spatial pipeline reads only the snapshot of $e_t$, so it remains causal under this cutoff.
+
+\paragraph{Forbidden temporal quantities.}
+\begin{itemize}
+\item $\tau_{t+1}-\tau_t$ (already forbidden as \texttt{time\_to\_next\_event\_seconds});
+\item \texttt{duration};
+\item the actual period length and the time remaining;
+\item the future length of the possession;
+\item the final score;
+\item any record with a later index, \emph{even with the same timestamp} (7.9\% of rows);
+\item normalisation or binning fitted on validation rows or on whole matches.
+\end{itemize}
+
+\paragraph{Tests.}
+\begin{itemize}
+\item \emph{Prefix invariance}: features from the full match equal those from the prefix truncated after index$(e_t)$.
+\item \emph{Future perturbation}: shifting, permuting or deleting later records leaves the features at $t$ unchanged.
+\end{itemize}
+\emph{Limitation:} both tests prove only that the \emph{code} reads no later record.
+They cannot detect hindsight in the \emph{values} of past records (annotator revisions); that is \emph{unknown}.
+Train-only preprocessing needs its own test.
+
+%==========================================================================
+\section{Model families}
+\paragraph{Main families.} The proposed priority MLR, XGB, MLP, LSTM is \verdict{endorsed}.
+All four have stored H$_w$ and H$_w$+S-GEO out-of-fold predictions (Exp.~8 for MLR and XGB; Exp.~9 for MLP and LSTM).
+This allows a paired $\Delta$ without retraining the baselines, after a reproduction check.
+
+\paragraph{Reference model.} A cheap, interpretable \emph{T-MARKOV} is added: a back-off chain over (context, fixed gap bin $\{0\},(0,1],(1,3],(3,10],>10$\,s).
+Whether the existing SpatialMarkov code accepts this state unchanged needs verification.
+
+\paragraph{Out of scope.} Semi-Markov models and temporal point processes model \emph{when} the next event happens.
+For class prediction they either marginalise over the next event time (which reduces to classification) or condition on $\tau_{t+1}$ (leakage).
+They are not justified here.
+
+\paragraph{MLR.}
+\[
+z_{t,c}=b_c+\bm\beta_{H,c}^\top\phi(H_t)+\bm\beta_{S,c}^\top\tilde{\bm s}_t+\bm\beta_{T,c}^\top\tilde{\bm t}_t,
+\qquad p_{t,c}=\frac{e^{z_{t,c}}}{\sum_{k=1}^K e^{z_{t,k}}}.
+\]
+\begin{itemize}
+\item \textbf{Identification.} Only contrasts are identified: $\partial\log(p_c/p_{c'})/\partial x_j=\beta_{c,j}-\beta_{c',j}$.
+\item \textbf{Sign of a probability effect.} $\partial p_c/\partial x_j=p_c\bigl(\beta_{c,j}-\sum_k p_k\beta_{k,j}\bigr)$ depends on all logits and on the operating point.
+So a positive $\beta_{c,j}$ does not imply that $p_c$ increases, and it is never a causal effect.
+\item \textbf{Scaling and additivity.} Use the log transform with train-fold standardisation. Interactions are deliberately not added: MLR stays the additive reference.
+\end{itemize}
+
+\paragraph{XGBoost.} Trees are invariant to monotone transforms (up to histogram binning).
+Missing lags use native NaN handling.
+Time $\times$ type $\times$ space interactions arise through depth.
+
+\paragraph{MLP.} Concatenate $[\phi(H);\tilde{\bm s};\tilde{\bm t}]$. Only the first-layer width changes.
+Standardisation is fitted on outer-training rows.
+
+\paragraph{LSTM.}
+\begin{itemize}
+\item The step of event $e_{t-w+j}$ receives [embedding; log gap \emph{into} that event; zero indicator; mask].
+\item The oldest step and the \texttt{<START>} padding steps get gap 0 and mask 0, so nothing reaches outside the window (Design~B).
+\item T-CLOCK enters after encoding, by late fusion as for space in Exp.~9.
+\end{itemize}
+Time-aware recurrent cells are not justified for $w\le5$, because the gaps are explicit inputs.
+
+%==========================================================================
+\section{Experimental design and evaluation}
+\paragraph{ChatGPT's 13-configuration matrix.}
+\begin{itemize}
+\item Six of the 13 configurations ($H_w$, $H_w$+S) already exist for all four families.
+\item $S$ must be S-GEO. The registry lists both [S-GEO] and [S-GEO, S-VIS] as complete sets, but the Holm family uses S-GEO, and S-VIS adds $\le0.002$ nats.
+\item ``T-only'' drops the current event class, which changes the conditioning set. It is only a descriptive extended-plan item.
+\end{itemize}
+
+\begin{center}\small
+\begin{tabular}{L{2.2cm}L{7.6cm}rL{3.0cm}}
+\toprule
+Plan & Content & Fold tasks & Seq.\ compute (best / exp.\ / cons.)\\
+\midrule
+Pilot & XGB H5+T, XGB H5+S+T, MLR H5+T (5 folds each); XGB H5+S-GEO fold-0 reproduction & 16 & 2.8 / 3.4 / 4.2 h\\
+Main & 4 families $\times$ 6 +T configs (120); XGB group ablation (10); Design-C probe (10); MLP/LSTM seed replicates (40); T-MARKOV & 180 & 27.6 / 33.2 / 41.5 h\\
+Extended & + RF-mix, Design C for all families, T-only, T-TEMPO, neural tuning sensitivity & $\approx$300 & $\approx$40 / 50 / 65 h\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The exact rows are in \path{proposed_experiment10_matrix.csv}.
+
+\paragraph{Shared settings.}
+\begin{itemize}
+\item Five outer folds; one seed, except for the seed replicates.
+\item One candidate per family: MLR $C=10$; XGB $\theta_A$ with inner-CV rounds; MLP and LSTM candidate~F.
+\item Baselines are not retrained unless the reproduction gate fails.
+\end{itemize}
+
+\paragraph{Questions answered.}
+\begin{itemize}
+\item \emph{Pilot}: C1(XGB), C2(XGB), C1(MLR).
+\item \emph{Main}: all of C1/C2, E1--E3, the substitution question (Design~C) and seed variance.
+\item \emph{Extended}: family coverage, and fixed versus tuned hyperparameters.
+\end{itemize}
+
+\paragraph{Remaining limitations (all plans).}
+\begin{itemize}
+\item Hyperparameters are fixed.
+\item Inference is from development cross-validation only.
+\item Annotation hindsight cannot be tested.
+\end{itemize}
+
+\paragraph{Evaluation.}
+\begin{itemize}
+\item \textbf{Evaluator and metric.} Same evaluator; the primary metric is strict $\Lc=-\frac1N\sum_t\log p_{t,y_t}$ (mean nats per row; \texttt{strict\_nll}).
+\item \textbf{Secondary metrics.} Clipped $\Lc_\varepsilon$, Brier, accuracy, macro-F1 and weighted-F1, per-class precision and recall, Shot AP, ECE.
+\item \textbf{Zero probabilities.} If a true-class probability is $0$, the strict $\Delta$ is undefined. Report the count and the clipped $\Delta$, and flag the cell.
+\item \textbf{Uncertainty.} A paired match bootstrap (304 matches, 1{,}000 replicates, seed 7) gives the 95\% CI and the 90\% CI for TOST. Apply Holm to C1/C2; everything else is exploratory.
+\item \textbf{Weighting.} Row-weighted (primary) and match-weighted (secondary) means can differ, and both are reported.
+\end{itemize}
+
+\paragraph{Limits of inference.} The bootstrap conditions on the five fitted models.
+It ignores training-set variability and the dependence created by overlapping training sets, so it understates the uncertainty of cross-validation estimates.
+Nadeau and Bengio (2003) is cited in the repository's audit bibliography; it was not re-verified here.
+
+\paragraph{Development-selection bias.} Experiments 1--9 already selected the task, the window, the S-GEO set, the families and the hyperparameters on the same folds.
+Paired within-family $\Delta$s with frozen hyperparameters are less exposed to this bias than absolute $\Lc$ levels, but not immune.
+Only a pre-registered final-test comparison, which needs approval, removes it.
+
+\paragraph{Hyperparameter regimes.} Feature ablation with fixed hyperparameters (proposed), a model comparison with equal tuning budgets, nested CV and a final hold-out answer different questions.
+Exp.~10 answers only the first.
+
+%==========================================================================
+\section{Runtime and computational feasibility}
+\paragraph{ChatGPT's figures.} Each value (MLR 540.29, XGB 366.68, MLP 145.46, LSTM 549.60, RF 252.54, SMARKOV 12.95\,s) is verified in \path{training_time_summary.csv}.
+What it is:
+\begin{itemize}
+\item a \emph{mean per fold task} over all Exp.~9 configurations, measured under parallel contention;
+\item the time for one fold task covers any inner tuning, the final fit and prediction, but not feature building.
+\end{itemize}
+Caveats:
+\begin{itemize}
+\item The MLR mean is inflated by one 26{,}906\,s task; the other folds of that configuration took 504--587\,s, and the median is 177.6\,s.
+\item RF-orig and RF-mix share their fits, so their times must not be added together.
+\end{itemize}
+
+\paragraph{ChatGPT's formula.} The arithmetic $6\cdot5\cdot1052.43=31{,}572.9$\,s $=8.77$\,h is correct.
+The formula itself has two flaws:
+\begin{itemize}
+\item multiplying by $n_{\text{cand}}$ double-counts the tuning already inside an XGB fold task;
+\item the unit costs are the wrong ones. For the configurations Exp.~10 needs, the Exp.~8 medians are MLR H5+S-GEO 3{,}174\,s and XGB 654\,s, and the example omits LSTM.
+\end{itemize}
+Proposed:
+\[
+R=\sum_{(m,c)}n_{\text{fold}}\,n_{\text{seed}}\,r_{\text{med}}(m,\mathrm{base}(c))\,f,\qquad f\in\{1.0,1.2,1.5\}.
+\]
+
+\paragraph{Wall-clock.} The main plan's expected 33\,h of compute is about 17\,h of wall-clock time with two workers (range 14--30\,h).
+Feature building takes under a minute: the audit pipeline ran in 4.1\,s.
+
+\paragraph{Memory.} About 0.7\,GB per design matrix (\emph{inference}).
+
+\paragraph{Disk.} About 17\,MB per fold task for the out-of-fold probabilities (verified from the Exp.~9 checkpoints), so about 3\,GB for the main plan.
+Only \textbf{18\,GiB are free}, so model states should not be stored by default.
+
+\paragraph{Safe execution.}
+\begin{itemize}
+\item One model family per process, because libomp crashed when torch, XGBoost and scikit-learn shared a process.
+\item At most two workers, with pinned \texttt{OMP\_NUM\_THREADS}.
+\item Run under \texttt{caffeinate -di}, with resumable atomic checkpoints and a disk-space guard.
+\item The pilot reproduction check gates the main run.
+\end{itemize}
+
+%==========================================================================
+\section{Test plan}
+\path{proposed_experiment10_protocol.md} \S9 lists 20 tests; tests 1--19 are mandatory before training. They cover:
+\begin{itemize}
+\item timestamp parsing and units;
+\item gap indexing, including the worked example as a unit test;
+\item identical timestamps;
+\item missing history, aligned with \texttt{<START>};
+\item LSTM alignment and padding;
+\item period and match boundaries;
+\item absence of possession fields and of other forbidden fields;
+\item index-based windows;
+\item prefix invariance and future perturbation;
+\item exact row alignment with the 690{,}147 canonical rows (key hash);
+\item train-only preprocessing;
+\item byte-identical determinism;
+\item probability normalisation;
+\item model smoke fits;
+\item final-test isolation;
+\item the baseline reproduction gate.
+\end{itemize}
+
+%==========================================================================
+\section{Final verdicts}
+\begin{center}\small
+\begin{tabular}{L{3.6cm}L{2.8cm}L{8.6cm}}
+\toprule
+Area & Verdict & Reason\\
+\midrule
+Mathematical correctness & PASS WITH LIMITATIONS & Gap formulas, the worked example, the geometric-mean interpretation and the arithmetic are correct; MLR coefficient interpretation and the log-transform unit need the stated qualifications\\
+Notation consistency & FAIL (current) / PASS (if the standard is adopted) & Errors A and E--F, and collisions of $w,h,m,S,T,C,\lambda$ across documents; ChatGPT's table adds new collisions\\
+Temporal feasibility & PASS & Timestamps 100\% present, ms resolution, 0 canonical negative gaps, every eligible row covered\\
+Causal validity & PASS WITH LIMITATIONS & Causal if windows are index-based, nominal clock only and no possession; annotation hindsight is untestable\\
+Model selection & PASS WITH LIMITATIONS & MLR/XGB/MLP/LSTM endorsed; add T-MARKOV; reject semi-Markov/TPP for this task\\
+Experimental design & PASS WITH LIMITATIONS & Requires Design B, S = S-GEO, confirmatory nulls with an equivalence margin, frozen registration\\
+Evaluation methodology & PASS WITH LIMITATIONS & Existing evaluator and bootstrap are adequate; CV overlap and development-selection bias must be stated\\
+Computational feasibility & PASS WITH LIMITATIONS & 28--42 compute hours; disk (18\,GiB free) is the binding constraint\\
+Readiness for Experiment 10 & NOT YET & Approvals in \path{decision_log.md} and implementation of the mandatory tests (10A) are required first\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%==========================================================================
+\section{Answers to the eleven questions}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Is the methodology sound?}
+In aim and in most mathematics, yes. As proposed, no.
+Design~A for H1/H2, timestamp-defined windows, \texttt{period\_progress}, T-POSS, $S$=S-GEO+S-VIS, the unfalsifiable hypotheses and the runtime unit costs must be revised.
+
+\item \textbf{What needs revision?}
+\begin{itemize}
+\item History design: Design~B, with a Design~C probe.
+\item Windows: index-based.
+\item T-CLOCK: drop \texttt{match\_minute} and \texttt{period\_progress}.
+\item T-POSS: exclude.
+\item T-TEMPO: exploratory only.
+\item $S$: S-GEO.
+\item Hypotheses: C1/C2 with Holm and $\delta$.
+\item The pilot must not redesign the features.
+\item Runtime: per-configuration medians.
+\item Notation: the collisions listed in \S3.
+\end{itemize}
+
+\item \textbf{Which features?}
+\begin{itemize}
+\item T-CLOCK: period, $\tau_t$, the stoppage indicator and the stoppage elapsed time.
+\item T-GAP($w$): $\log(1+\Delta\tau/1\,\mathrm s)$ plus a zero indicator for the $w-1$ in-window gaps.
+\end{itemize}
+
+\item \textbf{Which families?}
+MLR, XGB, MLP and LSTM, plus T-MARKOV as an exploratory reference. RF-mix only in the extended plan.
+
+\item \textbf{Smallest meaningful experiment?}
+The 16-task pilot:
+\begin{itemize}
+\item XGB H5+T and H5+S+T, and MLR H5+T, on 5 folds;
+\item a fold-0 reproduction check of XGB H5+S-GEO.
+\end{itemize}
+It costs about 3--4 compute hours and answers C1/C2 for XGB.
+
+\item \textbf{Recommended full experiment?}
+The 180-task main plan in \path{proposed_experiment10_matrix.csv}.
+
+\item \textbf{How long?}
+Pilot: about 3--4\,h. Main: 28--42 compute hours, about 14--30\,h of wall-clock time with two workers, plus about 1--2 days of implementation and testing (10A, \emph{estimate}).
+
+\item \textbf{Which report errors are confirmed?}
+A, D, E and F are verified. B and C are partially verified (imprecise wording). None changes any result.
+
+\item \textbf{Which notation standard?}
+The proposed standard: protocol symbols plus $w$, oldest-first windows, $\tau$/$\Delta\tau$, $\bm s,\bm t,\bm g$, $\bm\beta_c$, $n_{\min}$, and the terminology sequential / spatial / temporal / match context.
+Not ChatGPT's table unchanged.
+
+\item \textbf{What must be fixed before training?}
+\begin{itemize}
+\item Approve the decisions D-N1 to D-O2.
+\item Freeze the \texttt{temporal\_v1} registration.
+\item Implement the features with mandatory tests 1--19.
+\item Confirm that the stored baselines are reusable (the reproduction gate).
+\item Settle the disk budget.
+\item Optionally, issue the report v1.1 errata.
+\end{itemize}
+
+\item \textbf{Ready to begin?}
+\textbf{Not yet.} The data and the computation are feasible, but training should start only after the approvals and the 10A tests.
+\end{enumerate}
+
+\section*{Reference}
+\noindent C.~Nadeau and Y.~Bengio. Inference for the generalization error. \emph{Machine Learning} 52(3), 2003.
+Taken from \path{results/unified_benchmark_audit_2026-12-07/references.bib}; not re-verified for this review.
+No other external sources were used.
+
+\end{document}

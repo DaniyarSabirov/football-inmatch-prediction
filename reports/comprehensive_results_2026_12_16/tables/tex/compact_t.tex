@@ -1,0 +1,12 @@
+\begin{table}[H]\centering\scriptsize
+\caption{Unified comparison II: temporal configurations (Experiment 10; S = S-GEO, T = aligned $T_w$). Strict $\LL$, replicate 0. T-MARKOV uses a discrete temporal state, not $T_w$.}\label{tab:compact2}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Variant & H1+T & H2+T & H5+T & H1+S+T & H2+S+T & H5+S+T \\\midrule
+T-MARKOV & 1.1581 & 1.0580 & 1.0632 & -- & -- & -- \\
+MLR & \textbf{1.1577} & 1.1076 & 1.0970 & 1.0617 & 1.0286 & 1.0240 \\
+XGB & 1.1587 & 1.0509 & \textbf{1.0339} & 1.0017 & 0.9348 & \textbf{0.9306} \\
+MLP & 1.1595 & \textbf{1.0500} & 1.0341 & \textbf{1.0015} & \textbf{0.9340} & 0.9319 \\
+LSTM-fusion & 1.1588 & 1.0529 & 1.0370 & 1.0105 & 0.9439 & 0.9389 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\end{table}

@@ -1,0 +1,21 @@
+\begin{table}[H]\centering\scriptsize
+\caption{Unified comparison I: strict log loss $\LL$ (nats per row) on the canonical population (690{,}147 rows), matched protocol of Experiments 8--10, replicate 0. Bold: lowest finite value per column. $\infty$: at least one exact zero on a true class. --: not evaluated or not applicable (Table~\ref{tab:coverage}). FREQ $=1.5962$.}\label{tab:compact1}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Variant & H1 & H2 & H5 & H1+S-GEO & H2+S-GEO & H5+S-GEO & H5+S-GEO+S-VIS \\\midrule
+MARKOV & \textbf{1.1585} & 1.0678 & 1.0669 & -- & -- & -- & -- \\
+T-MARKOV & -- & -- & -- & -- & -- & -- & -- \\
+HMM & 1.2014 & 1.1464 & 1.1445 & -- & -- & -- & -- \\
+NB & \textbf{1.1585} & 1.1902 & 1.2810 & -- & -- & -- & -- \\
+HNB-hist & \textbf{1.1585} & 1.1902 & 1.2810 & 3.9927 & 4.0343 & 4.1303 & 4.3136 \\
+HNB-hist-T & \textbf{1.1585} & 1.1808 & 1.2458 & 1.9089 & 1.8842 & 1.8791 & 1.8976 \\
+HNB-gauss & \textbf{1.1585} & 1.1902 & 1.2810 & 4.0632 & 4.1060 & 4.2032 & $\infty$ \\
+HNB-gauss-T & \textbf{1.1585} & 1.1808 & 1.2458 & 1.9433 & 1.9180 & 1.9119 & 1.9919 \\
+MLR & \textbf{1.1585} & 1.1127 & 1.1030 & 1.0619 & 1.0309 & 1.0270 & 1.0262 \\
+RF-orig & $\infty$ & $\infty$ & 1.0682 & $\infty$ & $\infty$ & $\infty$ & $\infty$ \\
+RF-mix & 1.1586 & 1.0845 & 1.0682 & 1.0129 & 0.9618 & 0.9752 & 0.9748 \\
+XGB & 1.1586 & \textbf{1.0677} & 1.0523 & 1.0020 & 0.9439 & 0.9387 & 0.9387 \\
+MLP & 1.1594 & 1.0689 & 1.0522 & \textbf{1.0004} & \textbf{0.9434} & \textbf{0.9383} & \textbf{0.9376} \\
+LSTM-fusion & 1.1597 & 1.0688 & \textbf{1.0514} & 1.0096 & 0.9492 & 0.9436 & 0.9417 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\end{table}

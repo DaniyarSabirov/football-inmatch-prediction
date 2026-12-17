@@ -1,0 +1,5 @@
+family,configuration,fold,same_rows,n_rows,strict_nll_new,strict_nll_stored,abs_nll_diff,max_abs_prob_diff,argmax_agreement,selection_new,selection_stored,seconds_new,seconds_stored,verdict
+XGB,H5+S-GEO,0,True,137423,0.9392892242307344,0.9392892242307344,0.0,0.0,1.0,"{""n_estimators"": 168, ""selected_candidate"": 0}","{""n_estimators"": 168, ""selected_candidate"": 0}",767.0439751669765,734.8893304999947,PASS-EXACT
+MLR,H5,0,True,137423,1.1044985900027633,1.1044985900027633,0.0,0.0,1.0,"{""C"": 10.0, ""converged"": true}","{""C"": 10.0, ""converged"": true}",845.1481146659935,748.0848964579927,PASS-EXACT
+MLP,H5+S-GEO,0,True,137423,0.9395904062770107,0.9395904062770107,0.0,0.0,1.0,"{""best_epoch"": 23, ""seed"": 2515947595}","{""best_epoch"": 23, ""seed"": 2515947595}",71.57140454201726,153.78563470800873,PASS-EXACT
+LSTM,H5+S-GEO,0,True,137423,0.9458913276914988,0.9458913276914988,0.0,0.0,1.0,"{""best_epoch"": 15, ""seed"": 2319985454}","{""best_epoch"": 15, ""seed"": 2319985454}",261.7647239160142,643.9904889169848,PASS-EXACT
