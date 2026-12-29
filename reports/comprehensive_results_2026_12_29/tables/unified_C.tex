@@ -1,0 +1,16 @@
+\begin{table}[H]\centering\scriptsize
+\caption{Table C --- Temporally augmented prediction (T = aligned $T_w$). Strict NLL (nats/row; $\infty$ ($n$) = $n$ rows with a zero true-class probability) and argmax macro-F1. No bold: row-wise and column-wise bests are listed in the source file. Bracketed families use discretised states or are labelled estimator variants.}\label{tab:unified_C}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Family & $\LL$ H1+T & $\LL$ H2+T & $\LL$ H5+T & mF1 H1+T & mF1 H2+T & mF1 H5+T \\\midrule
+T-MARKOV [T-DISC] & 1.1581 & 1.0580 & 1.0632 & 0.101 & 0.122 & 0.142 \\
+MLR & 1.1577 & 1.1076 & 1.0970 & 0.102 & 0.120 & 0.126 \\
+RF-orig & $\infty$ (86) & 1.0672 & $\infty$ (2) & 0.114 & 0.116 & 0.116 \\
+RF-mix & 1.2372 & 1.0672 & 1.0491 & 0.108 & 0.116 & 0.116 \\
+XGB & 1.1587 & 1.0509 & 1.0339 & 0.102 & 0.137 & 0.154 \\
+MLP & 1.1595 & 1.0500 & 1.0341 & 0.102 & 0.133 & 0.140 \\
+LSTM & 1.1588 & 1.0529 & 1.0370 & 0.102 & 0.128 & 0.141 \\
+T-MARKOV-HD [T-DISC, interp.] & 1.1581 & 1.0585 & 1.0468 & 0.100 & 0.118 & 0.129 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\src{results/experiment11\_audit\_behaviour\_imbalance\_2026-12-28/tables/table\_C\_temporally\_augmented\_prediction.csv; revised\_tables.md}
+\end{table}

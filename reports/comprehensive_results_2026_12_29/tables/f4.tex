@@ -1,0 +1,32 @@
+{\scriptsize\begin{longtable}{@{}p{7cm}rrrrrr@{}}
+\caption{F4 naive-Bayes ablation (H5+S-GEO unless stated; V1--V3 Gaussian / histogram cells from the float64 re-run).}\label{tab:f4}\\\toprule
+Cell & $\LL$ & $n_0$ & mF1 & Acc. & cw-ECE & wrong with $p_{\max}\ge0.8$ \\\midrule\endfirsthead
+\toprule Cell & $\LL$ & $n_0$ & mF1 & Acc. & cw-ECE & wrong with $p_{\max}\ge0.8$ \\\midrule\endhead
+NB$|$H1 (stored) & 1.1585 & 0 & 0.1004 & 0.6505 & 0.0000 & 0.007 \\
+NB$|$H5 (stored) & 1.2810 & 0 & 0.1535 & 0.5903 & 0.0169 & 0.102 \\
+HNB-hist$|$H5+S (stored, 40 columns) & 4.1303 & 0 & 0.1761 & 0.4391 & 0.0576 & 0.237 \\
+HNB-hist-T$|$H5+S (stored, 40 columns) & 1.8791 & 0 & 0.1761 & 0.4391 & 0.0521 & 0.003 \\
+HNB-gauss$|$H5+S (stored, 40 columns) & 4.2032 & 0 & 0.1748 & 0.4296 & 0.0588 & 0.233 \\
+HNB-gauss-T$|$H5+S (stored, 40 columns) & 1.9119 & 0 & 0.1748 & 0.4296 & 0.0547 & 0.008 \\
+HNB-hist$|$H5+S V1 (F4) & 3.8973 & 0 & 0.1789 & 0.4452 & 0.0563 & 0.225 \\
+HNB-hist-T$|$H5+S V1 (F4) & 1.8533 & 0 & 0.1789 & 0.4452 & 0.0508 & 0.004 \\
+HNB-gauss$|$H5+S V1 (F4) & 4.0494 & 0 & 0.1768 & 0.4349 & 0.0578 & 0.225 \\
+HNB-gauss-T$|$H5+S V1 (F4) & 1.8962 & 0 & 0.1768 & 0.4349 & 0.0538 & 0.009 \\
+HNB-hist$|$H5+S V2 (F4) & 3.4404 & 0 & 0.1851 & 0.4563 & 0.0536 & 0.204 \\
+HNB-hist-T$|$H5+S V2 (F4) & 1.7985 & 0 & 0.1851 & 0.4563 & 0.0479 & 0.006 \\
+HNB-gauss$|$H5+S V2 (F4) & 3.7464 & 0 & 0.1820 & 0.4454 & 0.0557 & 0.209 \\
+HNB-gauss-T$|$H5+S V2 (F4) & 1.8663 & 0 & 0.1820 & 0.4454 & 0.0522 & 0.010 \\
+HNB-hist$|$H5+S V3 (F4) & 2.4463 & 0 & 0.1981 & 0.4925 & 0.0450 & 0.154 \\
+HNB-hist-T$|$H5+S V3 (F4) & 1.6291 & 0 & 0.1981 & 0.4925 & 0.0405 & 0.010 \\
+HNB-gauss$|$H5+S V3 (F4) & 2.7319 & 0 & 0.1948 & 0.4872 & 0.0465 & 0.155 \\
+HNB-gauss-T$|$H5+S V3 (F4) & 1.7096 & 0 & 0.1948 & 0.4872 & 0.0445 & 0.011 \\
+HNB-hist$|$H5+S NB-joint eta\_H x eta\_S (F4) & 1.1579 & 0 & 0.1618 & 0.5960 & 0.0072 & 0.036 \\
+HNB-hist-T$|$H5+S NB-joint eta\_H x eta\_S (F4) & 1.1571 & 0 & 0.1618 & 0.5960 & 0.0073 & 0.029 \\
+HNB-hist$|$H5+S V4ext block eta (F4) & 1.2608 & 0 & 0.1751 & 0.5896 & 0.0171 & 0.100 \\
+HNB-hist$|$H5+S V4 block eta (F4) & 1.2608 & 0 & 0.1751 & 0.5896 & 0.0171 & 0.100 \\
+NB$|$H5 history eta (F4) & 1.2008 & 0 & 0.1008 & 0.5956 & 0.0098 & 0.050 \\
+HNB-hist-T$|$H5+S V4ext block eta (F4) & 1.2192 & 0 & 0.1751 & 0.5896 & 0.0147 & 0.037 \\
+HNB-hist-T$|$H5+S V4 block eta (F4) & 1.2192 & 0 & 0.1751 & 0.5896 & 0.0147 & 0.037 \\
+NB-T$|$H5 history eta (F4) & 1.1990 & 0 & 0.1008 & 0.5956 & 0.0090 & 0.002 \\
+\bottomrule\end{longtable}}
+\src{results/experiment11\_audit\_behaviour\_imbalance\_2026-12-28/phase2\_v2/phase2\_metrics.csv}

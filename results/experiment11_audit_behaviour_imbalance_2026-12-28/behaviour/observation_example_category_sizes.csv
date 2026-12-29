@@ -1,0 +1,23 @@
+category,n_rows,share
+C1 correct_frequent Pass,222734,
+C1 correct_frequent Carry,221632,
+C1 correct_frequent Pressure,11064,
+C2 correct_infrequent Ball Recovery,7526,
+C2 correct_infrequent Clearance,3369,
+C2 correct_infrequent Dribble,107,
+C2 correct_infrequent Shot,2112,
+C2 correct_infrequent Miscontrol,154,
+C2 correct_infrequent Dispossessed,44,
+C2 correct_infrequent Duel,1038,
+C2 correct_infrequent Interception,54,
+C2 correct_infrequent Block,1624,
+C2 correct_infrequent Goal Keeper,224,
+C2 correct_infrequent Foul Committed,7,
+C2 correct_infrequent 50/50,0,
+C3 wrong_pass_carry (all),142978,
+C4 wrong_other (all),34116,
+C5 confident_wrong (max p >= 0.9),5755,
+C6 low_margin_wrong (margin < 0.02),9912,
+C7 history (H1 -> H5): share of rows improved (d > 0),437057,0.6332810256365673
+C8 spatial (H5 -> H5+S): share of rows improved (d > 0),454220,0.6581496405838176
+C9 temporal (H5+S -> H5+S+T): share of rows improved (d > 0),364804,0.5285888368709855

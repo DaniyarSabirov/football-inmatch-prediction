@@ -1,0 +1,19 @@
+{
+ "n_final_test_ids": 83,
+ "n_development": 334,
+ "n_pilot": 30,
+ "n_tier_b": 304,
+ "final_test_in_development": 0,
+ "final_test_in_manifest": 0,
+ "manifest_matches": 304,
+ "manifest_matches_equal_tier_b": true,
+ "pilot_in_manifest": 0,
+ "validation_sets_pairwise_disjoint": true,
+ "validation_union_equals_tier_b": true,
+ "max_abs_fold_class_freq_deviation_from_pooled": 0.0066132770047001715,
+ "oof_cells_total": 410,
+ "oof_cells_ok": 410,
+ "oof_cells_fail": 0,
+ "oof_cells_with_finite_strict_matching_report": 410,
+ "seconds": 204.1
+}

@@ -1,0 +1,70 @@
+# Experiment 11 - phase 2 (approved by the researcher on 2026-12-28: F1, F2, F3, F4, F5, F8 + errata / bug fix).
+# Task actions15_360current_v1 (unchanged); development Tier B only; final test never loaded.
+# TIMELINE (honest record): the protocols below were fixed in the worker scripts BEFORE each run started; this
+# file collects them and was written during phase 2 (2026-12-28 ~22:10), after the F3 main pass had started.
+# Amendments are listed at the end with their trigger. Status of every result: development-CV estimates;
+# F1 is the nested (confirmatory-style) decision-layer study; F2-F5 are completion / sensitivity studies.
+experiment: experiment11_phase2_v1
+evaluation_population: "all 690,147 canonical rows; 5 match-grouped outer folds of experiment 2"
+
+F1_decision_layer:
+  probabilities: "stored outer OOF probabilities, never modified (NLL, Brier, calibration = the benchmark cell)"
+  score: "s_c = log p_c - gamma * log pi_c + b_c ; decision = argmax_c s_c ; pi = class frequencies of the model's training rows"
+  rules:
+    R0: {gamma: 0, b: 0}
+    R1: {gamma: "argmax inner macro-F1 over {0, 0.05, ..., 1.5}", b: 0}
+    R2: {gamma: "argmax inner balanced accuracy over the same grid", b: 0}
+    R3: {gamma: 1, b: 0, note: "balanced Bayes rule, no tuning"}
+    R4: {gamma: "= R1", b: "coordinate ascent on inner macro-F1, 3 sweeps, 41-point grid in [-3, 3]"}
+  nesting: "inner OOF predictions of each outer fold v (leave-one-inner-fold-out over v's 4 training folds, the stored
+            cell's own protocol); fold v's labels never choose a parameter; ties -> smallest gamma"
+  cells: [MARKOV|H1, MARKOV|H5, MLR|H1, MLR|H5, XGB|H1, XGB|H5, XGB|H5+S-GEO, XGB|H5+S+T, MLP|H1, MLP|H5, MLP|H5+S-GEO, MLP|H5+S+T]
+  inner_protocols:
+    MARKOV: "MarkovBackoff, alpha = the outer fold's stored nested selection, n_min 20"
+    MLR: "fast_models.MLR, C = the outer fold's stored nested selection"
+    XGB: "theta_A, seed 20261208, nthread 6, rounds = the outer fold's stored selected rounds"
+    MLP: "experiment 9 fold_neural, candidate F; synthetic fold id 100 + 10 v + u for the stopping split and seed"
+  not_included: "LSTM (cost ~40 min per inner fit set); MLR with S/T (22-43 min per fit); documented as limitation"
+  uncertainty: "paired match-level bootstrap, B = 1000, seed 7"
+F5_seeds:
+  F1_on_seeds: "MLP|H5+S+T replicates 1 and 2 (stored outer OOF of experiment 10, inner OOF retrained with the same replicate)"
+F2_rf_temporal:
+  protocol: "experiment 9 fold_rf unchanged (candidate C, 4 x 50 trees, OOB lambda for RF-mix)"
+  configurations: [H1+T, H2+T, H5+T, H1+S+T, H2+S+T, H5+S+T]
+  features: "S-GEO (if +S) + experiment 10 aligned T_w (T-CLOCK + gaps of lags 1..w-1)"
+  seeds: "derived from the base configuration name (H_w or H_w+S-GEO), as in experiment 10"
+  gate: "RF|H5 fold 0 through the same path reproduces the stored experiment-9 cell bitwise (passed)"
+F3_markov_smoothing:
+  hierarchy: "0 -> e_t -> (e_t, q) -> (c_2, q) -> ... -> (c_w, q)   (q omitted for MARKOV)"
+  methods:
+    hd: {beta: [0.5, 1, 2, 5, 10, 20, 50, 100, 200]}
+    ad: {d: [0.1, 0.3, 0.5, 0.7, 0.9]}
+    hard: {alpha: [0.1, 0.3], n_min: [1, 5, 20, 50, 200]}
+  selection: "nested inner CV (experiment 9 inner_splits / select_by_inner_cv), pooled strict NLL"
+  families: [MARKOV, SMARKOV [S-DISC-ZP], T-MARKOV [T-DISC], ST-MARKOV [S-DISC-ZP x T-DISC]]
+  windows: [1, 2, 5]
+F4_nb_ablation:
+  base: "HNB-hist | H5+S-GEO (experiment 9), HNB-gauss as sensitivity"
+  V1: "S-GEO minus the 2 exact duplicates (38 columns)"
+  V2: "V1 minus actor_distance_to_goal, visible_opponent_centroid_x, actor_pitch_third (35 columns)"
+  V3: "greedy |r| <= 0.8 decorrelation in registry order, correlations from the outer-training rows"
+  V4: {eta_spatial: [1.0, 0.5, 0.3, 0.2, 0.15, 0.1, 0.05], alpha: "stored HNB-hist selection of the fold", then: "temperature T on inner OOF"}
+  NB_eta: {eta_history: [1.0, 0.8, 0.6, 0.5, 0.4, 0.3, 0.2], alpha: "unified NB selection of the fold", then: "temperature T"}
+amendments:
+  - when: "2026-12-28 ~21:45"
+    what: "F3 hard grid trimmed from alpha {0.03, 0.1, 0.3, 1} to {0.1, 0.3} before any hard-method fit (compute)"
+  - when: "2026-12-28 ~22:10"
+    trigger: "main-pass INNER selections at the upper grid edge (hd beta = 200, hard n_min = 200, ad d = 0.9) at H5"
+    what: "one edge-extension pass (scripts/experiment11/f3_markov_smoothing.py --extend) for every (family, method,
+           window) whose inner selection hit an edge: grids extended by beta {500, 1000, 2000, 5000}, d {0.95, 0.99},
+           n_min {500, 1000, 2000}; nested re-selection on the full extended grid; stored as '<method>_ext'.
+           Both passes are reported."
+  - when: "2026-12-28 ~23:05"
+    trigger: "F4 V4 inner selection at the LOWER edge eta = 0.05"
+    what: "variant V4ext = V4 re-selected on eta {1, 0.5, 0.3, 0.2, 0.15, 0.1, 0.05, 0.03, 0.02, 0.01, 0.005}; both reported"
+  - when: "2026-12-29 (consolidation)"
+    what: "F4 NB-joint (exploratory): eta_H in {1,0.8,0.6,0.5,0.4,0.3,0.2} x eta_S in the V4ext grid, chosen jointly by nested inner CV,
+           then T; stored float64 in data/interim/experiment11/f4_nb_f64/; resolves the open question F8 #1"
+  - when: "2026-12-29 (consolidation)"
+    what: "F4 V1-V3 re-run with float64 storage into data/interim/experiment11/f4_nb_f64/ (storage defect, decision log #23); the
+           float32 originals are preserved"

@@ -1,0 +1,47 @@
+{\tiny\begin{longtable}{@{}p{3.6cm}p{4.2cm}rrrrr@{}}
+\caption{Exploratory imbalance pilot (MLP 5 folds; XGB folds 0--1): paired differences vs the stored unweighted baseline or vs the post-hoc rule.}\label{tab:pilot}\\\toprule
+Candidate & Comparison & $\Delta\LL$ & 95\% CI & $\Delta$mF1 & 95\% CI & $\Delta$Acc \\\midrule\endfirsthead
+\toprule Candidate & Comparison & $\Delta\LL$ & 95\% CI & $\Delta$mF1 & 95\% CI & $\Delta$Acc \\\midrule\endhead
+MLP$|$H1 w0.5 & w0.5 vs baseline & 0.2079 & [0.2032, 0.2123] & 0.0596 & [0.0585, 0.0607] & -0.0120 \\
+MLP$|$H1 w0.5 prior-corrected & w0.5 prior-corrected vs baseline & 0.0000 & [-0.0003, 0.0004] & 0.0017 & [0.0013, 0.0020] & 0.0001 \\
+MLP$|$H1 w1.0 & w1.0 vs baseline & 1.0106 & [1.0017, 1.0190] & -0.0061 & [-0.0092, -0.0032] & -0.5198 \\
+MLP$|$H1 w1.0 prior-corrected & w1.0 prior-corrected vs baseline & 0.0011 & [0.0007, 0.0014] & 0.0031 & [0.0026, 0.0036] & 0.0001 \\
+MLP$|$H1 + prior\_power(0.5) & post-hoc prior\_power(0.5) vs baseline (decision only) & -- & -- & 0.0597 & [0.0586, 0.0607] & -0.0117 \\
+MLP$|$H1 w0.5 & weighted training w0.5 vs post-hoc prior\_power(0.5) (decisions) & -- & -- & -0.0000 & [-0.0001, 0.0000] & -0.0004 \\
+MLP$|$H1 + prior\_power(1.0) & post-hoc prior\_power(1.0) vs baseline (decision only) & -- & -- & -0.0063 & [-0.0100, -0.0029] & -0.5544 \\
+MLP$|$H1 w1.0 & weighted training w1.0 vs post-hoc prior\_power(1.0) (decisions) & -- & -- & 0.0002 & [-0.0021, 0.0029] & 0.0346 \\
+MLP$|$H5 w0.5 & w0.5 vs baseline & 0.2012 & [0.1983, 0.2043] & 0.0896 & [0.0874, 0.0922] & -0.0379 \\
+MLP$|$H5 w0.5 prior-corrected & w0.5 prior-corrected vs baseline & 0.0012 & [0.0009, 0.0015] & -0.0019 & [-0.0036, -0.0002] & -0.0006 \\
+MLP$|$H5 w1.0 & w1.0 vs baseline & 0.9299 & [0.9242, 0.9351] & 0.0501 & [0.0472, 0.0529] & -0.3542 \\
+MLP$|$H5 w1.0 prior-corrected & w1.0 prior-corrected vs baseline & 0.0088 & [0.0083, 0.0093] & 0.0064 & [0.0053, 0.0077] & -0.0022 \\
+MLP$|$H5 frac0.25 & frac0.25 vs baseline & 0.0065 & [0.0060, 0.0069] & 0.0014 & [0.0006, 0.0022] & -0.0011 \\
+MLP$|$H5 frac0.5 & frac0.5 vs baseline & 0.0026 & [0.0023, 0.0030] & 0.0010 & [-0.0004, 0.0025] & -0.0001 \\
+MLP$|$H5 + prior\_power(0.5) & post-hoc prior\_power(0.5) vs baseline (decision only) & -- & -- & 0.0894 & [0.0874, 0.0914] & -0.0381 \\
+MLP$|$H5 w0.5 & weighted training w0.5 vs post-hoc prior\_power(0.5) (decisions) & -- & -- & 0.0002 & [-0.0013, 0.0019] & 0.0001 \\
+MLP$|$H5 + prior\_power(1.0) & post-hoc prior\_power(1.0) vs baseline (decision only) & -- & -- & 0.0599 & [0.0578, 0.0618] & -0.3167 \\
+MLP$|$H5 w1.0 & weighted training w1.0 vs post-hoc prior\_power(1.0) (decisions) & -- & -- & -0.0098 & [-0.0116, -0.0081] & -0.0375 \\
+MLP$|$H5+S+T w0.5 & w0.5 vs baseline & 0.1633 & [0.1608, 0.1659] & 0.0771 & [0.0748, 0.0792] & -0.0560 \\
+MLP$|$H5+S+T w0.5 prior-corrected & w0.5 prior-corrected vs baseline & 0.0067 & [0.0061, 0.0073] & -0.0079 & [-0.0099, -0.0061] & -0.0028 \\
+MLP$|$H5+S+T w1.0 & w1.0 vs baseline & 0.7485 & [0.7425, 0.7554] & 0.0119 & [0.0096, 0.0141] & -0.2680 \\
+MLP$|$H5+S+T w1.0 prior-corrected & w1.0 prior-corrected vs baseline & 0.0319 & [0.0309, 0.0329] & -0.0179 & [-0.0202, -0.0159] & -0.0100 \\
+MLP$|$H5+S+T us0.5 & us0.5 vs baseline & 0.0242 & [0.0228, 0.0257] & 0.0405 & [0.0387, 0.0424] & -0.0113 \\
+MLP$|$H5+S+T us0.5 prior-corrected & us0.5 prior-corrected vs baseline & 0.0009 & [0.0004, 0.0014] & -0.0050 & [-0.0065, -0.0034] & -0.0006 \\
+MLP$|$H5+S+T focal2 & focal2 vs baseline & 0.0680 & [0.0655, 0.0704] & 0.0038 & [0.0024, 0.0053] & -0.0013 \\
+MLP$|$H5+S+T wd0 & wd0 vs baseline & 0.0001 & [-0.0003, 0.0005] & 0.0001 & [-0.0013, 0.0013] & -0.0001 \\
+MLP$|$H5+S+T wd1e-3 & wd1e-3 vs baseline & 0.0002 & [-0.0002, 0.0007] & -0.0011 & [-0.0027, 0.0004] & 0.0002 \\
+MLP$|$H5+S+T frac0.25 & frac0.25 vs baseline & 0.0249 & [0.0240, 0.0260] & -0.0131 & [-0.0149, -0.0113] & -0.0050 \\
+MLP$|$H5+S+T frac0.5 & frac0.5 vs baseline & 0.0107 & [0.0101, 0.0114] & -0.0063 & [-0.0082, -0.0046] & -0.0022 \\
+MLP$|$H5+S+T + prior\_power(0.5) & post-hoc prior\_power(0.5) vs baseline (decision only) & -- & -- & 0.0773 & [0.0750, 0.0796] & -0.0520 \\
+MLP$|$H5+S+T w0.5 & weighted training w0.5 vs post-hoc prior\_power(0.5) (decisions) & -- & -- & -0.0002 & [-0.0020, 0.0014] & -0.0040 \\
+MLP$|$H5+S+T + prior\_power(1.0) & post-hoc prior\_power(1.0) vs baseline (decision only) & -- & -- & 0.0159 & [0.0136, 0.0181] & -0.2686 \\
+MLP$|$H5+S+T w1.0 & weighted training w1.0 vs post-hoc prior\_power(1.0) (decisions) & -- & -- & -0.0040 & [-0.0050, -0.0030] & 0.0006 \\
+XGB$|$H5+S+T w0.5, folds 0-1 & XGB w0.5 vs baseline (folds 0-1) & 0.1480 & [0.1443, 0.1519] & 0.0729 & [0.0692, 0.0767] & -0.0454 \\
+XGB$|$H5+S+T w0.5 prior-corrected, folds 0-1 & XGB w0.5 prior-corrected vs baseline (folds 0-1) & 0.0061 & [0.0055, 0.0067] & -0.0115 & [-0.0138, -0.0091] & -0.0018 \\
+XGB$|$H5+S+T w1.0, folds 0-1 & XGB w1.0 vs baseline (folds 0-1) & 0.7082 & [0.6989, 0.7179] & 0.0142 & [0.0104, 0.0179] & -0.2487 \\
+XGB$|$H5+S+T w1.0 prior-corrected, folds 0-1 & XGB w1.0 prior-corrected vs baseline (folds 0-1) & 0.0220 & [0.0208, 0.0232] & -0.0261 & [-0.0291, -0.0232] & -0.0069 \\
+XGB$|$H5+S+T + prior\_power(0.5), folds 0-1 & XGB post-hoc prior\_power(0.5) vs baseline (folds 0-1) & -- & -- & 0.0753 & [0.0717, 0.0790] & -0.0474 \\
+XGB$|$H5+S+T w0.5, folds 0-1 & XGB weighted training w0.5 vs post-hoc prior\_power(0.5) (decisions, folds 0-1) & -- & -- & -0.0024 & [-0.0045, -0.0003] & 0.0020 \\
+XGB$|$H5+S+T + prior\_power(1.0), folds 0-1 & XGB post-hoc prior\_power(1.0) vs baseline (folds 0-1) & -- & -- & 0.0104 & [0.0066, 0.0143] & -0.2559 \\
+XGB$|$H5+S+T w1.0, folds 0-1 & XGB weighted training w1.0 vs post-hoc prior\_power(1.0) (decisions, folds 0-1) & -- & -- & 0.0038 & [0.0024, 0.0052] & 0.0071 \\
+\bottomrule\end{longtable}}
+\src{results/experiment11\_audit\_behaviour\_imbalance\_2026-12-28/pilot/pilot\_comparisons.csv}

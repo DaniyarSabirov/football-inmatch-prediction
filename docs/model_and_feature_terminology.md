@@ -43,7 +43,8 @@
 | HNB-hist-T, HNB-gauss-T (temperature) | "+T" for temperature | The `+T` suffix is reserved for time |
 | mean log loss (nats) / strict / clipped | "accuracy", "error" for log loss | Issue F |
 | geometric-mean likelihood ratio `exp(Δ𝓛)` | "average likelihood ratio" | Issue C |
-| T-MARKOV | "semi-Markov" | T-MARKOV is a back-off chain whose context includes a fixed gap bin; it is not a semi-Markov process |
+| T-MARKOV [T-DISC] | "semi-Markov"; "T-MARKOV\|H_w+T" read as using T_w | T-MARKOV is a back-off chain whose context includes one discretised temporal state: a fixed gap bin of Δτ_{t,1} (w ≥ 2) or the stoppage indicator (w = 1); it is not a semi-Markov process and does not use T_w (errata 2026-12-28 D20, D21) |
+| SMARKOV [S-DISC-ZP], ST-MARKOV [S-DISC-ZP × T-DISC] | "Markov + S-GEO" | discretised spatial (and temporal) state; not the continuous S-GEO representation |
 | Δ𝓛_T, Δ𝓛_{T\|S} (positive = improvement) | "gain" without a sign convention | — |
 
 ## 4. Temporal feature groups (Experiment 10, `temporal_v1`)

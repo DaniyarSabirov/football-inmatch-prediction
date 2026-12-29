@@ -1,0 +1,23 @@
+\begin{table}[H]\centering\scriptsize
+\caption{Actual class frequency vs argmax-predicted frequency (amax) and mean predicted probability ($\bar p$), XGB along the information path.}\label{tab:dist}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Class & Actual & amax H1 & $\bar p$ H1 & amax H5 & $\bar p$ H5 & amax H5+S & $\bar p$ H5+S & amax H5+S+T & $\bar p$ H5+S+T \\\midrule
+Pass & 0.4019 & 0.5491 & 0.4018 & 0.4859 & 0.4018 & 0.4501 & 0.4021 & 0.4507 & 0.4022 \\
+Carry & 0.3300 & 0.4509 & 0.3300 & 0.4891 & 0.3300 & 0.4625 & 0.3301 & 0.4603 & 0.3301 \\
+Ball Recovery & 0.0385 & 0.0000 & 0.0385 & 0.0142 & 0.0385 & 0.0267 & 0.0384 & 0.0274 & 0.0385 \\
+Clearance & 0.0149 & 0.0000 & 0.0149 & 0.0017 & 0.0149 & 0.0095 & 0.0149 & 0.0095 & 0.0149 \\
+Dribble & 0.0119 & 0.0000 & 0.0119 & 0.0000 & 0.0119 & 0.0005 & 0.0119 & 0.0005 & 0.0119 \\
+Shot & 0.0104 & 0.0000 & 0.0104 & 0.0001 & 0.0104 & 0.0056 & 0.0104 & 0.0055 & 0.0104 \\
+Miscontrol & 0.0105 & 0.0000 & 0.0105 & 0.0000 & 0.0105 & 0.0005 & 0.0105 & 0.0006 & 0.0105 \\
+Dispossessed & 0.0091 & 0.0000 & 0.0091 & 0.0000 & 0.0091 & 0.0002 & 0.0091 & 0.0002 & 0.0091 \\
+Pressure & 0.1239 & 0.0000 & 0.1239 & 0.0068 & 0.1239 & 0.0342 & 0.1239 & 0.0343 & 0.1239 \\
+Duel & 0.0099 & 0.0000 & 0.0099 & 0.0000 & 0.0099 & 0.0035 & 0.0099 & 0.0040 & 0.0098 \\
+Interception & 0.0090 & 0.0000 & 0.0090 & 0.0000 & 0.0090 & 0.0002 & 0.0090 & 0.0002 & 0.0090 \\
+Block & 0.0153 & 0.0000 & 0.0153 & 0.0018 & 0.0153 & 0.0056 & 0.0153 & 0.0058 & 0.0153 \\
+Goal Keeper & 0.0046 & 0.0000 & 0.0046 & 0.0003 & 0.0045 & 0.0009 & 0.0045 & 0.0010 & 0.0045 \\
+Foul Committed & 0.0093 & 0.0000 & 0.0093 & 0.0000 & 0.0093 & 0.0000 & 0.0093 & 0.0000 & 0.0093 \\
+50/50 & 0.0008 & 0.0000 & 0.0008 & 0.0000 & 0.0008 & 0.0000 & 0.0008 & 0.0000 & 0.0008 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\src{results/experiment11\_audit\_behaviour\_imbalance\_2026-12-28/behaviour/all\_cells\_per\_class.csv}
+\end{table}

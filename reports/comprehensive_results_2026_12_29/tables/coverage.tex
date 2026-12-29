@@ -1,0 +1,31 @@
+\begin{table}[H]\centering\tiny
+\caption{Experimental coverage (OK = verified canonical result; NEW = recovered in Experiment 11; an. = analogue row; S5 = no implementation; $\cdot$ = row defined for other configurations). Reasons per cell: source file.}\label{tab:coverage}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}\toprule
+Family & H1 & H2 & H5 & H1+S & H2+S & H5+S & H1+T & H2+T & H5+T & H1+S+T & H2+S+T & H5+S+T \\\midrule
+MARKOV & OK & OK & OK & an. & an. & an. & an. & an. & an. & an. & an. & an. \\
+SMARKOV [S-DISC-ZP] & $\cdot$ & $\cdot$ & $\cdot$ & OK & OK & OK & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+T-MARKOV [T-DISC] & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & OK & OK & OK & $\cdot$ & $\cdot$ & $\cdot$ \\
+ST-MARKOV [S-DISC-ZP x T-DISC] & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & NEW & NEW & NEW \\
+HMM & OK & OK & OK & an. & an. & an. & S5 & S5 & S5 & S5 & S5 & S5 \\
+HMM [S-DISC-ZONE emission] & $\cdot$ & $\cdot$ & $\cdot$ & OK & OK & OK & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+NB & OK & OK & OK & an. & an. & an. & S5 & S5 & S5 & S5 & S5 & S5 \\
+HNB-hist & OK & OK & OK & OK & OK & OK & S5 & S5 & S5 & S5 & S5 & S5 \\
+HNB-hist-T & OK & OK & OK & OK & OK & OK & S5 & S5 & S5 & S5 & S5 & S5 \\
+HNB-gauss & OK & OK & OK & OK & OK & OK & S5 & S5 & S5 & S5 & S5 & S5 \\
+HNB-gauss-T & OK & OK & OK & OK & OK & OK & S5 & S5 & S5 & S5 & S5 & S5 \\
+MLR & OK & OK & OK & OK & OK & OK & OK & OK & OK & OK & OK & OK \\
+RF-orig & OK & OK & OK & OK & OK & OK & NEW & NEW & NEW & NEW & NEW & NEW \\
+RF-mix & OK & OK & OK & OK & OK & OK & NEW & NEW & NEW & NEW & NEW & NEW \\
+XGB & OK & OK & OK & OK & OK & OK & OK & OK & OK & OK & OK & OK \\
+MLP & OK & OK & OK & OK & OK & OK & OK & OK & OK & OK & OK & OK \\
+LSTM & OK & OK & OK & OK & OK & OK & OK & OK & OK & OK & OK & OK \\
+MARKOV-HD [interp. Dirichlet] & NEW & NEW & NEW & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+SMARKOV-HD [S-DISC-ZP, interp.] & $\cdot$ & $\cdot$ & $\cdot$ & NEW & NEW & NEW & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+T-MARKOV-HD [T-DISC, interp.] & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & NEW & NEW & NEW & $\cdot$ & $\cdot$ & $\cdot$ \\
+ST-MARKOV-HD [S-DISC-ZP x T-DISC, interp.] & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & NEW & NEW & NEW \\
+HNB-hist-T [V3 decorrelated, F4] & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & NEW & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+HNB-hist [V4 spatial weight eta, F4] & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & NEW & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ \\
+\bottomrule\end{tabular}\end{adjustbox}
+\src{results/experiment11\_audit\_behaviour\_imbalance\_2026-12-28/coverage/coverage\_matrix.csv}
+\end{table}

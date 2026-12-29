@@ -1,0 +1,21 @@
+file,status,row,column,historical,corrected,model,reference,metric
+historical_vs_corrected_results.csv,identical,,,,,,,
+model_comparison.csv,identical,,,,,,,
+model_comparison_by_fold.csv,identical,,,,,,,
+per_class_metrics.csv,identical,,,,,,,
+statistical_comparison.csv,changed,444.0,ci95_low,inf,-inf,RF|H5 mix_uniform,RF|H5,strict_nll
+statistical_comparison.csv,changed,456.0,ci95_low,inf,-inf,RF|H5 mix_prior,RF|H5,strict_nll
+statistical_comparison.csv,changed,468.0,ci95_low,inf,-inf,RF|H5 leaf_dirichlet,RF|H5,strict_nll
+statistical_comparison.csv,changed,480.0,ci95_low,inf,-inf,RF|H5 leaf_laplace,RF|H5,strict_nll
+statistical_comparison.csv,changed,492.0,ci95_low,inf,-inf,RF|H5 reselect_mix1e-6,RF|H5,strict_nll
+statistical_comparison.csv,changed,492.0,ci_excludes_zero,False,True,RF|H5 reselect_mix1e-6,RF|H5,strict_nll
+tables/all_configurations_metrics.csv,identical,,,,,,,
+tables/clipping_sensitivity.csv,identical,,,,,,,
+tables/confusion_matrices.csv,identical,,,,,,,
+tables/missing_configurations.csv,identical,,,,,,,
+tables/per_match_paired_nll.csv,identical,,,,,,,
+tables/prediction_identity_checks.csv,identical,,,,,,,
+tables/seed_robustness.csv,identical,,,,,,,
+tables/strict_vs_clipped_log_loss.csv,identical,,,,,,,
+tables/zero_probability_investigation.csv,identical,,,,,,,
+tables/zero_probability_rows.csv,identical,,,,,,,

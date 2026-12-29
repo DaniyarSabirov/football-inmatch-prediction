@@ -174,16 +174,35 @@ def replicate_metrics(s: dict, mult: np.ndarray) -> dict[str, np.ndarray]:
 
 
 def percentile_interval(r: np.ndarray, level: float = 0.95) -> tuple[float, float]:
-    """Percentile interval with numpy 'linear' interpolation; +inf replicates handled as +inf order
-    statistics (an endpoint touching them is +inf)."""
+    """Percentile interval with numpy 'linear' interpolation, extended to the extended reals: +/-inf
+    replicates are order statistics, and an endpoint whose interpolation involves an infinite order statistic
+    takes that infinite value (-inf below, +inf above; -inf and +inf together give NaN).
+
+    Correction 2026-12-28 (experiment 11, docs/errata_2026-12-28.md E1): the original version returned +inf
+    whenever the UPPER interpolation neighbour was non-finite, including -inf, so an interval with a -inf lower
+    endpoint was reported as (+inf, x). For finite replicates the result is unchanged (regression-tested)."""
     r = np.sort(np.asarray(r, dtype=np.float64))
+    if np.isnan(r).any():
+        raise ValueError("NaN replicate: undefined differences must be removed before the interval")
     a = (1 - level) / 2
     out = []
     for q in (a, 1 - a):
         h = (len(r) - 1) * q
         lo, hi = int(np.floor(h)), int(np.ceil(h))
-        if not np.isfinite(r[hi]):
+        x0, x1 = r[lo], r[hi]
+        if np.isfinite(x0) and np.isfinite(x1):
+            out.append(float(x0 + (h - lo) * (x1 - x0)))
+        elif x0 == x1:
+            out.append(float(x0))
+        elif x0 == -np.inf and x1 == np.inf:
+            out.append(float("nan"))
+        elif x0 == -np.inf:                     # x1 finite (or -inf, caught above)
+            out.append(float("-inf"))
+        else:                                   # x0 finite, x1 == +inf (as in the original version)
             out.append(float("inf"))
-        else:
-            out.append(float(r[lo] + (h - lo) * (r[hi] - r[lo])))
     return out[0], out[1]
+
+
+def ci_excludes_zero(lo: float, hi: float) -> bool:
+    """True iff the interval [lo, hi] lies strictly on one side of 0 (infinite endpoints allowed; NaN -> False)."""
+    return bool((lo > 0) or (hi < 0))

@@ -1,0 +1,5 @@
+baseline,strict_nll,n_true_class_zero,accuracy,macro_f1,weighted_f1,balanced_accuracy,n_classes_predicted,note
+MAJORITY (deterministic: Pass),inf,412807.0,0.4018564160968605,0.03822135766854404,0.23039246716556044,0.06666666666666667,1.0,point prediction = degenerate distribution; strict log loss = +inf
+PERSISTENCE (deterministic: next = current),inf,651018.0,0.056696616807723574,0.021086892092901727,0.05733252008393667,0.021116014841432513,15.0,point prediction = degenerate distribution; strict log loss = +inf
+"PERSISTENCE-prob (training-fold persistence rate, remainder by training frequencies)",1.4169601505979807,0.0,0.6126173119639728,0.09450854181432061,0.5181587115367171,0.11096241457327868,2.0,"probabilistic variant, separately labelled"
+persistence rate per current class (pooled),,,,,,,,"{""Pass"": 0.1215, ""Carry"": 0.0, ""Ball Recovery"": 0.0264, ""Clearance"": 0.0496, ""Dribble"": 0.0, ""Shot"": 0.0007, ""Miscontrol"": 0.0, ""Dispossessed"": 0.0, ""Pressure"": 0.054, ""Duel"": 0.0077, ""Interception"": 0.0014, ""Block"": 0.041, ""Goal Keeper"": 0.0009, ""Foul Committed"": 0.0002, ""50/50"": 0.0128}"

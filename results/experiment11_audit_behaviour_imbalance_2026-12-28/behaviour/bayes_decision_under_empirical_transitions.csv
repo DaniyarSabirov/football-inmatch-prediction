@@ -1,0 +1,16 @@
+class,actual_count,argmax_count_under_empirical_H1,recall_under_empirical_H1_argmax
+Pass,277340,378994,0.8663806158505805
+Carry,227728,311153,0.9161587507904166
+Ball Recovery,26560,0,0.0
+Clearance,10294,0,0.0
+Dribble,8216,0,0.0
+Shot,7212,0,0.0
+Miscontrol,7247,0,0.0
+Dispossessed,6280,0,0.0
+Pressure,85509,0,0.0
+Duel,6851,0,0.0
+Interception,6210,0,0.0
+Block,10585,0,0.0
+Goal Keeper,3149,0,0.0
+Foul Committed,6407,0,0.0
+50/50,559,0,0.0

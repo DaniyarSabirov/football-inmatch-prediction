@@ -1,0 +1,20 @@
+\begin{table}[H]\centering\scriptsize
+\caption{F3 smoothing of the count chains: strict NLL of the stored hard back-off ($n_{\min}=20$), interpolated hierarchical Dirichlet (hd), interpolated absolute discounting (ad) and tuned hard back-off; paired difference hd $-$ stored.}\label{tab:f3}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Cell & stored & hd & ad & hard tuned & $\Delta$ hd & 95\% CI \\\midrule
+MARKOV$|$H1 & 1.1585 & 1.1585 & 1.1586 & 1.1585 & 0.0000 & [0.0000, 0.0001] \\
+MARKOV$|$H2 & 1.0678 & 1.0681 & 1.0686 & 1.0678 & 0.0003 & [0.0002, 0.0004] \\
+MARKOV$|$H5 & 1.0669 & 1.0541 & 1.1006 & 1.0571 & -0.0129 & [-0.0135, -0.0122] \\
+SMARKOV$|$H1+S-DISC-ZP & 1.0852 & 1.0851 & 1.0866 & 1.0852 & -0.0001 & [-0.0002, 0.0001] \\
+SMARKOV$|$H2+S-DISC-ZP & 1.0139 & 1.0137 & 1.0196 & 1.0139 & -0.0002 & [-0.0005, 0.0001] \\
+SMARKOV$|$H5+S-DISC-ZP & 1.0355 & 1.0111 & 1.1388 & 1.0219 & -0.0244 & [-0.0252, -0.0235] \\
+T-MARKOV$|$H1+T-DISC & 1.1581 & 1.1581 & 1.1584 & 1.1580 & 0.0000 & [-0.0000, 0.0001] \\
+T-MARKOV$|$H2+T-DISC & 1.0580 & 1.0585 & 1.0597 & 1.0580 & 0.0005 & [0.0003, 0.0007] \\
+T-MARKOV$|$H5+T-DISC & 1.0632 & 1.0468 & 1.1109 & 1.0506 & -0.0164 & [-0.0171, -0.0157] \\
+ST-MARKOV$|$H1+S-DISC-ZP+T-DISC & 1.0863 & 1.0857 & 1.0883 & 1.0860 & -0.0006 & [-0.0008, -0.0004] \\
+ST-MARKOV$|$H2+S-DISC-ZP+T-DISC & 1.0112 & 1.0101 & 1.0212 & 1.0112 & -0.0011 & [-0.0015, -0.0007] \\
+ST-MARKOV$|$H5+S-DISC-ZP+T-DISC & 1.0357 & 1.0104 & 1.1630 & 1.0227 & -0.0253 & [-0.0262, -0.0244] \\
+\bottomrule\end{tabular}\end{adjustbox}
+\src{results/experiment11\_audit\_behaviour\_imbalance\_2026-12-28/phase2\_v2/phase2\_metrics.csv, phase2\_comparisons.csv}
+\end{table}

@@ -1,0 +1,11 @@
+\begin{table}[H]\centering\scriptsize
+\caption{Deterministic and probabilistic baselines (separately labelled).}\label{tab:baselines}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}p{9cm}rrrr@{}}\toprule
+Baseline & $\LL$ & Acc. & mF1 & bAcc \\\midrule
+MAJORITY (deterministic: Pass) & $\infty$ & 0.4019 & 0.0382 & 0.0667 \\
+PERSISTENCE (deterministic: next = current) & $\infty$ & 0.0567 & 0.0211 & 0.0211 \\
+PERSISTENCE-prob (training-fold persistence rate, remainder by training frequencies) & 1.4170 & 0.6126 & 0.0945 & 0.1110 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\src{results/experiment11\_audit\_behaviour\_imbalance\_2026-12-28/behaviour/baselines.csv}
+\end{table}

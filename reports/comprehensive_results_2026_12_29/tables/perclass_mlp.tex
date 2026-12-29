@@ -1,0 +1,23 @@
+\begin{table}[H]\centering\scriptsize
+\caption{Per-class results, MLP$|$H5+S+T (argmax decisions; all 15 classes). $B_c$ = output-class Brier component, $B|_{y=c}$ = Brier given the true class, $\bar p_y$ = mean probability of the true class, top-2 = share of rows with the true class ranked 1--2.}\label{tab:perclass_mlp}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}\toprule
+Class & Support & Prec. & Recall & F1 & AP & NLL$|y$ & $B_c$ & $B|_{y=c}$ & cw-ECE & $\bar p_y$ & top-2 \\\midrule
+Pass & 277{,}340 & 0.716 & 0.800 & 0.756 & 0.838 & 0.591 & 0.1373 & 0.313 & 0.0045 & 0.652 & 0.964 \\
+Carry & 227{,}728 & 0.695 & 0.976 & 0.812 & 0.850 & 0.357 & 0.0901 & 0.134 & 0.0026 & 0.729 & 0.992 \\
+Ball Recovery & 26{,}560 & 0.396 & 0.302 & 0.343 & 0.333 & 1.899 & 0.0297 & 0.873 & 0.0011 & 0.237 & 0.566 \\
+Clearance & 10{,}294 & 0.483 & 0.339 & 0.398 & 0.436 & 2.178 & 0.0106 & 0.845 & 0.0005 & 0.292 & 0.472 \\
+Dribble & 8{,}216 & 0.216 & 0.003 & 0.005 & 0.150 & 2.607 & 0.0107 & 1.188 & 0.0002 & 0.104 & 0.377 \\
+Shot & 7{,}212 & 0.533 & 0.271 & 0.360 & 0.406 & 2.055 & 0.0078 & 0.866 & 0.0007 & 0.275 & 0.507 \\
+Miscontrol & 7{,}247 & 0.449 & 0.013 & 0.026 & 0.104 & 3.441 & 0.0098 & 1.285 & 0.0002 & 0.062 & 0.044 \\
+Dispossessed & 6{,}280 & 0.205 & 0.001 & 0.003 & 0.129 & 2.594 & 0.0082 & 1.168 & 0.0003 & 0.099 & 0.129 \\
+Pressure & 85{,}509 & 0.469 & 0.126 & 0.199 & 0.342 & 1.683 & 0.0944 & 0.989 & 0.0017 & 0.240 & 0.678 \\
+Duel & 6{,}851 & 0.385 & 0.122 & 0.185 & 0.201 & 2.804 & 0.0087 & 1.060 & 0.0005 & 0.128 & 0.264 \\
+Interception & 6{,}210 & 0.342 & 0.008 & 0.016 & 0.063 & 3.659 & 0.0086 & 1.343 & 0.0001 & 0.039 & 0.022 \\
+Block & 10{,}585 & 0.390 & 0.129 & 0.194 & 0.218 & 2.664 & 0.0132 & 1.058 & 0.0008 & 0.136 & 0.280 \\
+Goal Keeper & 3{,}149 & 0.313 & 0.028 & 0.051 & 0.210 & 2.732 & 0.0039 & 1.029 & 0.0001 & 0.155 & 0.219 \\
+Foul Committed & 6{,}407 & 0.000 & 0.000 & 0.000 & 0.077 & 3.476 & 0.0088 & 1.285 & 0.0002 & 0.054 & 0.086 \\
+50/50 & 559 & -- & 0.000 & 0.000 & 0.016 & 4.893 & 0.0008 & 1.328 & 0.0000 & 0.013 & 0.000 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\src{results/experiment11\_audit\_behaviour\_imbalance\_2026-12-28/behaviour/all\_cells\_per\_class.csv}
+\end{table}

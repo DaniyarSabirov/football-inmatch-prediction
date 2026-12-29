@@ -1,0 +1,13 @@
+{
+ "rule": "StratifiedGroupKFold(5, shuffle=True, random_state=20261027) over experiment-2 Tier B filtered8 evaluation rows (stored order), y = filtered8 class id, groups = match_id",
+ "n_rows": 568908,
+ "matched_folds": [
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "note_first_attempt": "scenarioD15 rows: 0/5 folds reproduced (wrong row set, as the code shows)",
+ "reproduced_exactly": true
+}

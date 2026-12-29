@@ -1,0 +1,283 @@
+family,configuration,status,source,strict_nll,note
+MARKOV,H1,AVAILABLE,unified|MARKOV|H1,1.1585019751961263,
+MARKOV,H2,AVAILABLE,unified|MARKOV|H2,1.067839071047985,
+MARKOV,H5,AVAILABLE,unified|MARKOV|H5,1.066915402070441,
+MARKOV,H1+S,ANALOGUE,,,a count model has no finite state for 40 continuous S-GEO columns; discretised analogue SMARKOV [S-DISC-ZP] (36 states) is shown in its own row
+MARKOV,H2+S,ANALOGUE,,,a count model has no finite state for 40 continuous S-GEO columns; discretised analogue SMARKOV [S-DISC-ZP] (36 states) is shown in its own row
+MARKOV,H5+S,ANALOGUE,,,a count model has no finite state for 40 continuous S-GEO columns; discretised analogue SMARKOV [S-DISC-ZP] (36 states) is shown in its own row
+MARKOV,H1+T,ANALOGUE,,,continuous T_w has no count representation; analogue T-MARKOV [T-DISC] (one binned gap / stoppage flag)
+MARKOV,H2+T,ANALOGUE,,,continuous T_w has no count representation; analogue T-MARKOV [T-DISC] (one binned gap / stoppage flag)
+MARKOV,H5+T,ANALOGUE,,,continuous T_w has no count representation; analogue T-MARKOV [T-DISC] (one binned gap / stoppage flag)
+MARKOV,H1+S+T,ANALOGUE,,,analogue ST-MARKOV [S-DISC-ZP x T-DISC] recovered in experiment 11 (exploratory)
+MARKOV,H2+S+T,ANALOGUE,,,analogue ST-MARKOV [S-DISC-ZP x T-DISC] recovered in experiment 11 (exploratory)
+MARKOV,H5+S+T,ANALOGUE,,,analogue ST-MARKOV [S-DISC-ZP x T-DISC] recovered in experiment 11 (exploratory)
+SMARKOV [S-DISC-ZP],H1,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+SMARKOV [S-DISC-ZP],H2,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+SMARKOV [S-DISC-ZP],H5,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+SMARKOV [S-DISC-ZP],H1+S,AVAILABLE,exp9|SMARKOV|H1+S-DISC-ZP,1.0851850708869422,exploratory adapted family
+SMARKOV [S-DISC-ZP],H2+S,AVAILABLE,exp9|SMARKOV|H2+S-DISC-ZP,1.0138502443614743,exploratory adapted family
+SMARKOV [S-DISC-ZP],H5+S,AVAILABLE,exp9|SMARKOV|H5+S-DISC-ZP,1.0354748181983455,exploratory adapted family
+SMARKOV [S-DISC-ZP],H1+T,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+SMARKOV [S-DISC-ZP],H2+T,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+SMARKOV [S-DISC-ZP],H5+T,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+SMARKOV [S-DISC-ZP],H1+S+T,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+SMARKOV [S-DISC-ZP],H2+S+T,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+SMARKOV [S-DISC-ZP],H5+S+T,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+T-MARKOV [T-DISC],H1,S7 inappropriate (row scope),,,analogue row defined only for T configurations
+T-MARKOV [T-DISC],H2,S7 inappropriate (row scope),,,analogue row defined only for T configurations
+T-MARKOV [T-DISC],H5,S7 inappropriate (row scope),,,analogue row defined only for T configurations
+T-MARKOV [T-DISC],H1+S,S7 inappropriate (row scope),,,analogue row defined only for T configurations
+T-MARKOV [T-DISC],H2+S,S7 inappropriate (row scope),,,analogue row defined only for T configurations
+T-MARKOV [T-DISC],H5+S,S7 inappropriate (row scope),,,analogue row defined only for T configurations
+T-MARKOV [T-DISC],H1+T,AVAILABLE,exp10|T-MARKOV|H1+T,1.1580521641174422,exploratory adapted family
+T-MARKOV [T-DISC],H2+T,AVAILABLE,exp10|T-MARKOV|H2+T,1.0580064053858154,exploratory adapted family
+T-MARKOV [T-DISC],H5+T,AVAILABLE,exp10|T-MARKOV|H5+T,1.0632163106456751,exploratory adapted family
+T-MARKOV [T-DISC],H1+S+T,S7 inappropriate (row scope),,,analogue row defined only for T configurations
+T-MARKOV [T-DISC],H2+S+T,S7 inappropriate (row scope),,,analogue row defined only for T configurations
+T-MARKOV [T-DISC],H5+S+T,S7 inappropriate (row scope),,,analogue row defined only for T configurations
+ST-MARKOV [S-DISC-ZP x T-DISC],H1,S7 inappropriate (row scope),,,analogue row defined only for ST configurations
+ST-MARKOV [S-DISC-ZP x T-DISC],H2,S7 inappropriate (row scope),,,analogue row defined only for ST configurations
+ST-MARKOV [S-DISC-ZP x T-DISC],H5,S7 inappropriate (row scope),,,analogue row defined only for ST configurations
+ST-MARKOV [S-DISC-ZP x T-DISC],H1+S,S7 inappropriate (row scope),,,analogue row defined only for ST configurations
+ST-MARKOV [S-DISC-ZP x T-DISC],H2+S,S7 inappropriate (row scope),,,analogue row defined only for ST configurations
+ST-MARKOV [S-DISC-ZP x T-DISC],H5+S,S7 inappropriate (row scope),,,analogue row defined only for ST configurations
+ST-MARKOV [S-DISC-ZP x T-DISC],H1+T,S7 inappropriate (row scope),,,analogue row defined only for ST configurations
+ST-MARKOV [S-DISC-ZP x T-DISC],H2+T,S7 inappropriate (row scope),,,analogue row defined only for ST configurations
+ST-MARKOV [S-DISC-ZP x T-DISC],H5+T,S7 inappropriate (row scope),,,analogue row defined only for ST configurations
+ST-MARKOV [S-DISC-ZP x T-DISC],H1+S+T,RECOVERED_EXP11,exp11|ST-MARKOV|H1+S-DISC-ZP+T-DISC,1.0863352166163598,exploratory adapted family
+ST-MARKOV [S-DISC-ZP x T-DISC],H2+S+T,RECOVERED_EXP11,exp11|ST-MARKOV|H2+S-DISC-ZP+T-DISC,1.0112040575892922,exploratory adapted family
+ST-MARKOV [S-DISC-ZP x T-DISC],H5+S+T,RECOVERED_EXP11,exp11|ST-MARKOV|H5+S-DISC-ZP+T-DISC,1.0356800199112937,exploratory adapted family
+HMM,H1,AVAILABLE,exp9|HMM|H1,1.2013618323405393,exploratory adapted family
+HMM,H2,AVAILABLE,exp9|HMM|H2,1.1463742473814087,exploratory adapted family
+HMM,H5,AVAILABLE,exp9|HMM|H5,1.144532420475025,exploratory adapted family
+HMM,H1+S,ANALOGUE,,,"continuous Gaussian emissions not implemented for this task (failed historically in experiment 1, another task); zone emission analogue shown in its own row"
+HMM,H2+S,ANALOGUE,,,"continuous Gaussian emissions not implemented for this task (failed historically in experiment 1, another task); zone emission analogue shown in its own row"
+HMM,H5+S,ANALOGUE,,,"continuous Gaussian emissions not implemented for this task (failed historically in experiment 1, another task); zone emission analogue shown in its own row"
+HMM,H1+T,S5 no implementation,,,no temporal emission model; exploratory family that is worse than MARKOV
+HMM,H2+T,S5 no implementation,,,no temporal emission model; exploratory family that is worse than MARKOV
+HMM,H5+T,S5 no implementation,,,no temporal emission model; exploratory family that is worse than MARKOV
+HMM,H1+S+T,S5 no implementation,,,as HMM+T
+HMM,H2+S+T,S5 no implementation,,,as HMM+T
+HMM,H5+S+T,S5 no implementation,,,as HMM+T
+HMM [S-DISC-ZONE emission],H1,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+HMM [S-DISC-ZONE emission],H2,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+HMM [S-DISC-ZONE emission],H5,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+HMM [S-DISC-ZONE emission],H1+S,AVAILABLE,exp9|HMM|H1+S-DISC-ZONE,1.312000584051637,exploratory adapted family
+HMM [S-DISC-ZONE emission],H2+S,AVAILABLE,exp9|HMM|H2+S-DISC-ZONE,1.3177769424286505,exploratory adapted family
+HMM [S-DISC-ZONE emission],H5+S,AVAILABLE,exp9|HMM|H5+S-DISC-ZONE,1.3172691449107008,exploratory adapted family
+HMM [S-DISC-ZONE emission],H1+T,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+HMM [S-DISC-ZONE emission],H2+T,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+HMM [S-DISC-ZONE emission],H5+T,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+HMM [S-DISC-ZONE emission],H1+S+T,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+HMM [S-DISC-ZONE emission],H2+S+T,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+HMM [S-DISC-ZONE emission],H5+S+T,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+NB,H1,AVAILABLE,unified|NB|H1,1.1585019798141116,
+NB,H2,AVAILABLE,unified|NB|H2,1.19023895209023,
+NB,H5,AVAILABLE,unified|NB|H5,1.2810019085721207,
+NB,H1+S,ANALOGUE,,,categorical NB cannot take continuous S; hybrid NB (HNB-*) is the registered adaptation
+NB,H2+S,ANALOGUE,,,categorical NB cannot take continuous S; hybrid NB (HNB-*) is the registered adaptation
+NB,H5+S,ANALOGUE,,,categorical NB cannot take continuous S; hybrid NB (HNB-*) is the registered adaptation
+NB,H1+T,S5 no implementation,,,no temporal likelihood factors registered for NB/HNB; small extension (feature types for T columns) needed
+NB,H2+T,S5 no implementation,,,no temporal likelihood factors registered for NB/HNB; small extension (feature types for T columns) needed
+NB,H5+T,S5 no implementation,,,no temporal likelihood factors registered for NB/HNB; small extension (feature types for T columns) needed
+NB,H1+S+T,S5 no implementation,,,as NB+T
+NB,H2+S+T,S5 no implementation,,,as NB+T
+NB,H5+S+T,S5 no implementation,,,as NB+T
+HNB-hist,H1,AVAILABLE,exp9|HNB-hist|H1,1.1585019798141116,exploratory adapted family
+HNB-hist,H2,AVAILABLE,exp9|HNB-hist|H2,1.19023895209023,exploratory adapted family
+HNB-hist,H5,AVAILABLE,exp9|HNB-hist|H5,1.2810019085721207,exploratory adapted family
+HNB-hist,H1+S,AVAILABLE,exp9|HNB-hist|H1+S-GEO,3.992681087878517,exploratory adapted family
+HNB-hist,H2+S,AVAILABLE,exp9|HNB-hist|H2+S-GEO,4.034266653277476,exploratory adapted family
+HNB-hist,H5+S,AVAILABLE,exp9|HNB-hist|H5+S-GEO,4.130318186701615,exploratory adapted family
+HNB-hist,H1+T,S5 no implementation,,,HybridNB code exists but temporal columns have no registered feature type; experiment 10 registered only MLR/XGB/MLP/LSTM/T-MARKOV; low scientific priority (H7: NB deteriorates with correlated features)
+HNB-hist,H2+T,S5 no implementation,,,HybridNB code exists but temporal columns have no registered feature type; experiment 10 registered only MLR/XGB/MLP/LSTM/T-MARKOV; low scientific priority (H7: NB deteriorates with correlated features)
+HNB-hist,H5+T,S5 no implementation,,,HybridNB code exists but temporal columns have no registered feature type; experiment 10 registered only MLR/XGB/MLP/LSTM/T-MARKOV; low scientific priority (H7: NB deteriorates with correlated features)
+HNB-hist,H1+S+T,S5 no implementation,,,as HNB+T
+HNB-hist,H2+S+T,S5 no implementation,,,as HNB+T
+HNB-hist,H5+S+T,S5 no implementation,,,as HNB+T
+HNB-hist-T,H1,AVAILABLE,exp9|HNB-hist-T|H1,1.1585019853533185,exploratory adapted family
+HNB-hist-T,H2,AVAILABLE,exp9|HNB-hist-T|H2,1.1808231734041763,exploratory adapted family
+HNB-hist-T,H5,AVAILABLE,exp9|HNB-hist-T|H5,1.2458055848171716,exploratory adapted family
+HNB-hist-T,H1+S,AVAILABLE,exp9|HNB-hist-T|H1+S-GEO,1.9088734704119437,exploratory adapted family
+HNB-hist-T,H2+S,AVAILABLE,exp9|HNB-hist-T|H2+S-GEO,1.884242621439005,exploratory adapted family
+HNB-hist-T,H5+S,AVAILABLE,exp9|HNB-hist-T|H5+S-GEO,1.8790921093799275,exploratory adapted family
+HNB-hist-T,H1+T,S5 no implementation,,,HybridNB code exists but temporal columns have no registered feature type; experiment 10 registered only MLR/XGB/MLP/LSTM/T-MARKOV; low scientific priority (H7: NB deteriorates with correlated features)
+HNB-hist-T,H2+T,S5 no implementation,,,HybridNB code exists but temporal columns have no registered feature type; experiment 10 registered only MLR/XGB/MLP/LSTM/T-MARKOV; low scientific priority (H7: NB deteriorates with correlated features)
+HNB-hist-T,H5+T,S5 no implementation,,,HybridNB code exists but temporal columns have no registered feature type; experiment 10 registered only MLR/XGB/MLP/LSTM/T-MARKOV; low scientific priority (H7: NB deteriorates with correlated features)
+HNB-hist-T,H1+S+T,S5 no implementation,,,as HNB+T
+HNB-hist-T,H2+S+T,S5 no implementation,,,as HNB+T
+HNB-hist-T,H5+S+T,S5 no implementation,,,as HNB+T
+HNB-gauss,H1,AVAILABLE,exp9|HNB-gauss|H1,1.1585019798141116,exploratory adapted family
+HNB-gauss,H2,AVAILABLE,exp9|HNB-gauss|H2,1.19023895209023,exploratory adapted family
+HNB-gauss,H5,AVAILABLE,exp9|HNB-gauss|H5,1.2810019085721207,exploratory adapted family
+HNB-gauss,H1+S,AVAILABLE,exp9|HNB-gauss|H1+S-GEO,4.063171042211529,exploratory adapted family
+HNB-gauss,H2+S,AVAILABLE,exp9|HNB-gauss|H2+S-GEO,4.106036995441453,exploratory adapted family
+HNB-gauss,H5+S,AVAILABLE,exp9|HNB-gauss|H5+S-GEO,4.203201314275374,exploratory adapted family
+HNB-gauss,H1+T,S5 no implementation,,,HybridNB code exists but temporal columns have no registered feature type; experiment 10 registered only MLR/XGB/MLP/LSTM/T-MARKOV; low scientific priority (H7: NB deteriorates with correlated features)
+HNB-gauss,H2+T,S5 no implementation,,,HybridNB code exists but temporal columns have no registered feature type; experiment 10 registered only MLR/XGB/MLP/LSTM/T-MARKOV; low scientific priority (H7: NB deteriorates with correlated features)
+HNB-gauss,H5+T,S5 no implementation,,,HybridNB code exists but temporal columns have no registered feature type; experiment 10 registered only MLR/XGB/MLP/LSTM/T-MARKOV; low scientific priority (H7: NB deteriorates with correlated features)
+HNB-gauss,H1+S+T,S5 no implementation,,,as HNB+T
+HNB-gauss,H2+S+T,S5 no implementation,,,as HNB+T
+HNB-gauss,H5+S+T,S5 no implementation,,,as HNB+T
+HNB-gauss-T,H1,AVAILABLE,exp9|HNB-gauss-T|H1,1.1585019853533185,exploratory adapted family
+HNB-gauss-T,H2,AVAILABLE,exp9|HNB-gauss-T|H2,1.1808231734041763,exploratory adapted family
+HNB-gauss-T,H5,AVAILABLE,exp9|HNB-gauss-T|H5,1.2458055848171716,exploratory adapted family
+HNB-gauss-T,H1+S,AVAILABLE,exp9|HNB-gauss-T|H1+S-GEO,1.9432615114479772,exploratory adapted family
+HNB-gauss-T,H2+S,AVAILABLE,exp9|HNB-gauss-T|H2+S-GEO,1.9179879825695745,exploratory adapted family
+HNB-gauss-T,H5+S,AVAILABLE,exp9|HNB-gauss-T|H5+S-GEO,1.9118866241073695,exploratory adapted family
+HNB-gauss-T,H1+T,S5 no implementation,,,HybridNB code exists but temporal columns have no registered feature type; experiment 10 registered only MLR/XGB/MLP/LSTM/T-MARKOV; low scientific priority (H7: NB deteriorates with correlated features)
+HNB-gauss-T,H2+T,S5 no implementation,,,HybridNB code exists but temporal columns have no registered feature type; experiment 10 registered only MLR/XGB/MLP/LSTM/T-MARKOV; low scientific priority (H7: NB deteriorates with correlated features)
+HNB-gauss-T,H5+T,S5 no implementation,,,HybridNB code exists but temporal columns have no registered feature type; experiment 10 registered only MLR/XGB/MLP/LSTM/T-MARKOV; low scientific priority (H7: NB deteriorates with correlated features)
+HNB-gauss-T,H1+S+T,S5 no implementation,,,as HNB+T
+HNB-gauss-T,H2+S+T,S5 no implementation,,,as HNB+T
+HNB-gauss-T,H5+S+T,S5 no implementation,,,as HNB+T
+MLR,H1,AVAILABLE,exp8|MLR|H1,1.1585046774663237,
+MLR,H2,AVAILABLE,exp8|MLR|H2,1.1126617404261534,
+MLR,H5,AVAILABLE,exp8|MLR|H5,1.1029504969723956,
+MLR,H1+S,AVAILABLE,exp8|MLR|H1+S-GEO,1.061939341727663,
+MLR,H2+S,AVAILABLE,exp8|MLR|H2+S-GEO,1.0308814886918691,
+MLR,H5+S,AVAILABLE,exp8|MLR|H5+S-GEO,1.0270052886123315,
+MLR,H1+T,AVAILABLE,exp10|MLR|H1+T,1.1576960277648407,
+MLR,H2+T,AVAILABLE,exp10|MLR|H2+T,1.1075690770461992,
+MLR,H5+T,AVAILABLE,exp10|MLR|H5+T,1.0970002733458255,
+MLR,H1+S+T,AVAILABLE,exp10|MLR|H1+S+T,1.061730042765096,
+MLR,H2+S+T,AVAILABLE,exp10|MLR|H2+S+T,1.0285896620536137,
+MLR,H5+S+T,AVAILABLE,exp10|MLR|H5+S+T,1.0239738943091103,
+RF-orig,H1,AVAILABLE,exp9|RF-orig|H1,inf,
+RF-orig,H2,AVAILABLE,exp9|RF-orig|H2,inf,
+RF-orig,H5,AVAILABLE,exp9|RF-orig|H5,1.068225392339913,
+RF-orig,H1+S,AVAILABLE,exp9|RF-orig|H1+S-GEO,inf,
+RF-orig,H2+S,AVAILABLE,exp9|RF-orig|H2+S-GEO,inf,
+RF-orig,H5+S,AVAILABLE,exp9|RF-orig|H5+S-GEO,inf,
+RF-orig,H1+T,RECOVERED_EXP11,exp11|RF-orig|H1+T,inf,
+RF-orig,H2+T,RECOVERED_EXP11,exp11|RF-orig|H2+T,1.0671815960495648,
+RF-orig,H5+T,RECOVERED_EXP11,exp11|RF-orig|H5+T,inf,
+RF-orig,H1+S+T,RECOVERED_EXP11,exp11|RF-orig|H1+S+T,inf,
+RF-orig,H2+S+T,RECOVERED_EXP11,exp11|RF-orig|H2+S+T,inf,
+RF-orig,H5+S+T,RECOVERED_EXP11,exp11|RF-orig|H5+S+T,inf,
+RF-mix,H1,AVAILABLE,exp9|RF-mix|H1,1.1585965610395603,
+RF-mix,H2,AVAILABLE,exp9|RF-mix|H2,1.0844967776577588,
+RF-mix,H5,AVAILABLE,exp9|RF-mix|H5,1.0682272268316009,
+RF-mix,H1+S,AVAILABLE,exp9|RF-mix|H1+S-GEO,1.0129001248070604,
+RF-mix,H2+S,AVAILABLE,exp9|RF-mix|H2+S-GEO,0.9617696102256648,
+RF-mix,H5+S,AVAILABLE,exp9|RF-mix|H5+S-GEO,0.975234370252746,
+RF-mix,H1+T,RECOVERED_EXP11,exp11|RF-mix|H1+T,1.237219380865728,
+RF-mix,H2+T,RECOVERED_EXP11,exp11|RF-mix|H2+T,1.0671833349584594,
+RF-mix,H5+T,RECOVERED_EXP11,exp11|RF-mix|H5+T,1.0490920399635435,
+RF-mix,H1+S+T,RECOVERED_EXP11,exp11|RF-mix|H1+S+T,1.0160656772268415,
+RF-mix,H2+S+T,RECOVERED_EXP11,exp11|RF-mix|H2+S+T,0.9588290241325008,
+RF-mix,H5+S+T,RECOVERED_EXP11,exp11|RF-mix|H5+S+T,0.9682594058585932,
+XGB,H1,AVAILABLE,exp8|XGB|H1,1.158632323989912,
+XGB,H2,AVAILABLE,exp8|XGB|H2,1.0677239981028468,
+XGB,H5,AVAILABLE,exp8|XGB|H5,1.05227363371925,
+XGB,H1+S,AVAILABLE,exp8|XGB|H1+S-GEO,1.0019604304452971,
+XGB,H2+S,AVAILABLE,exp8|XGB|H2+S-GEO,0.94388620416569,
+XGB,H5+S,AVAILABLE,exp8|XGB|H5+S-GEO,0.9386652816801968,
+XGB,H1+T,AVAILABLE,exp10|XGB|H1+T,1.158655281539832,
+XGB,H2+T,AVAILABLE,exp10|XGB|H2+T,1.050938984393729,
+XGB,H5+T,AVAILABLE,exp10|XGB|H5+T,1.0338609084219283,
+XGB,H1+S+T,AVAILABLE,exp10|XGB|H1+S+T,1.0017285634291886,
+XGB,H2+S+T,AVAILABLE,exp10|XGB|H2+S+T,0.9347643469875518,
+XGB,H5+S+T,AVAILABLE,exp10|XGB|H5+S+T,0.9305583425173684,
+MLP,H1,AVAILABLE,exp9|MLP|H1,1.159367260283675,
+MLP,H2,AVAILABLE,exp9|MLP|H2,1.0688611509606183,
+MLP,H5,AVAILABLE,exp9|MLP|H5,1.052220591826589,
+MLP,H1+S,AVAILABLE,exp9|MLP|H1+S-GEO,1.0003957821947953,
+MLP,H2+S,AVAILABLE,exp9|MLP|H2+S-GEO,0.943387576946697,
+MLP,H5+S,AVAILABLE,exp9|MLP|H5+S-GEO,0.938296048476863,
+MLP,H1+T,AVAILABLE,exp10|MLP|H1+T,1.1594582875044506,
+MLP,H2+T,AVAILABLE,exp10|MLP|H2+T,1.0500216126894888,
+MLP,H5+T,AVAILABLE,exp10|MLP|H5+T,1.0340824499969408,
+MLP,H1+S+T,AVAILABLE,exp10|MLP|H1+S+T,1.0014625678853517,
+MLP,H2+S+T,AVAILABLE,exp10|MLP|H2+S+T,0.9340036857848714,
+MLP,H5+S+T,AVAILABLE,exp10|MLP|H5+S+T,0.931935910718218,
+LSTM,H1,AVAILABLE,exp9|LSTM|H1,1.1596552250551602,
+LSTM,H2,AVAILABLE,exp9|LSTM|H2,1.0687622052661392,
+LSTM,H5,AVAILABLE,exp9|LSTM|H5,1.0513854734650148,
+LSTM,H1+S,AVAILABLE,exp9|LSTM|H1+S-GEO,1.0095818895288111,
+LSTM,H2+S,AVAILABLE,exp9|LSTM|H2+S-GEO,0.9492260369668928,
+LSTM,H5+S,AVAILABLE,exp9|LSTM|H5+S-GEO,0.9435822573666222,
+LSTM,H1+T,AVAILABLE,exp10|LSTM|H1+T,1.1588254756222904,
+LSTM,H2+T,AVAILABLE,exp10|LSTM|H2+T,1.0528902510269054,
+LSTM,H5+T,AVAILABLE,exp10|LSTM|H5+T,1.0370294831306677,
+LSTM,H1+S+T,AVAILABLE,exp10|LSTM|H1+S+T,1.010521969353804,
+LSTM,H2+S+T,AVAILABLE,exp10|LSTM|H2+S+T,0.943870672535312,
+LSTM,H5+S+T,AVAILABLE,exp10|LSTM|H5+S+T,0.9388603679643814,
+MARKOV-HD [interp. Dirichlet],H1,RECOVERED_EXP11,exp11|MARKOV-HD [interp. Dirichlet]|MARKOV|H1 (F3 hd),1.1585475388519089,exploratory adapted family
+MARKOV-HD [interp. Dirichlet],H2,RECOVERED_EXP11,exp11|MARKOV-HD [interp. Dirichlet]|MARKOV|H2 (F3 hd),1.068149416007246,exploratory adapted family
+MARKOV-HD [interp. Dirichlet],H5,RECOVERED_EXP11,exp11|MARKOV-HD [interp. Dirichlet]|MARKOV|H5 (F3 hd),1.0540581330365084,exploratory adapted family
+MARKOV-HD [interp. Dirichlet],H1+S,S7 inappropriate (row scope),,,analogue row defined only for H configurations
+MARKOV-HD [interp. Dirichlet],H2+S,S7 inappropriate (row scope),,,analogue row defined only for H configurations
+MARKOV-HD [interp. Dirichlet],H5+S,S7 inappropriate (row scope),,,analogue row defined only for H configurations
+MARKOV-HD [interp. Dirichlet],H1+T,S7 inappropriate (row scope),,,analogue row defined only for H configurations
+MARKOV-HD [interp. Dirichlet],H2+T,S7 inappropriate (row scope),,,analogue row defined only for H configurations
+MARKOV-HD [interp. Dirichlet],H5+T,S7 inappropriate (row scope),,,analogue row defined only for H configurations
+MARKOV-HD [interp. Dirichlet],H1+S+T,S7 inappropriate (row scope),,,analogue row defined only for H configurations
+MARKOV-HD [interp. Dirichlet],H2+S+T,S7 inappropriate (row scope),,,analogue row defined only for H configurations
+MARKOV-HD [interp. Dirichlet],H5+S+T,S7 inappropriate (row scope),,,analogue row defined only for H configurations
+"SMARKOV-HD [S-DISC-ZP, interp.]",H1,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+"SMARKOV-HD [S-DISC-ZP, interp.]",H2,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+"SMARKOV-HD [S-DISC-ZP, interp.]",H5,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+"SMARKOV-HD [S-DISC-ZP, interp.]",H1+S,RECOVERED_EXP11,"exp11|SMARKOV-HD [S-DISC-ZP, interp.]|SMARKOV|H1+S-DISC-ZP (F3 hd)",1.0851128647245358,exploratory adapted family
+"SMARKOV-HD [S-DISC-ZP, interp.]",H2+S,RECOVERED_EXP11,"exp11|SMARKOV-HD [S-DISC-ZP, interp.]|SMARKOV|H2+S-DISC-ZP (F3 hd)",1.013650197706864,exploratory adapted family
+"SMARKOV-HD [S-DISC-ZP, interp.]",H5+S,RECOVERED_EXP11,"exp11|SMARKOV-HD [S-DISC-ZP, interp.]|SMARKOV|H5+S-DISC-ZP (F3 hd)",1.0110969636590927,exploratory adapted family
+"SMARKOV-HD [S-DISC-ZP, interp.]",H1+T,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+"SMARKOV-HD [S-DISC-ZP, interp.]",H2+T,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+"SMARKOV-HD [S-DISC-ZP, interp.]",H5+T,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+"SMARKOV-HD [S-DISC-ZP, interp.]",H1+S+T,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+"SMARKOV-HD [S-DISC-ZP, interp.]",H2+S+T,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+"SMARKOV-HD [S-DISC-ZP, interp.]",H5+S+T,S7 inappropriate (row scope),,,analogue row defined only for S configurations
+"T-MARKOV-HD [T-DISC, interp.]",H1,S7 inappropriate (row scope),,,analogue row defined only for T configurations
+"T-MARKOV-HD [T-DISC, interp.]",H2,S7 inappropriate (row scope),,,analogue row defined only for T configurations
+"T-MARKOV-HD [T-DISC, interp.]",H5,S7 inappropriate (row scope),,,analogue row defined only for T configurations
+"T-MARKOV-HD [T-DISC, interp.]",H1+S,S7 inappropriate (row scope),,,analogue row defined only for T configurations
+"T-MARKOV-HD [T-DISC, interp.]",H2+S,S7 inappropriate (row scope),,,analogue row defined only for T configurations
+"T-MARKOV-HD [T-DISC, interp.]",H5+S,S7 inappropriate (row scope),,,analogue row defined only for T configurations
+"T-MARKOV-HD [T-DISC, interp.]",H1+T,RECOVERED_EXP11,"exp11|T-MARKOV-HD [T-DISC, interp.]|T-MARKOV|H1+T-DISC (F3 hd)",1.158066983196008,exploratory adapted family
+"T-MARKOV-HD [T-DISC, interp.]",H2+T,RECOVERED_EXP11,"exp11|T-MARKOV-HD [T-DISC, interp.]|T-MARKOV|H2+T-DISC (F3 hd)",1.058483705506409,exploratory adapted family
+"T-MARKOV-HD [T-DISC, interp.]",H5+T,RECOVERED_EXP11,"exp11|T-MARKOV-HD [T-DISC, interp.]|T-MARKOV|H5+T-DISC (F3 hd)",1.0468369533331825,exploratory adapted family
+"T-MARKOV-HD [T-DISC, interp.]",H1+S+T,S7 inappropriate (row scope),,,analogue row defined only for T configurations
+"T-MARKOV-HD [T-DISC, interp.]",H2+S+T,S7 inappropriate (row scope),,,analogue row defined only for T configurations
+"T-MARKOV-HD [T-DISC, interp.]",H5+S+T,S7 inappropriate (row scope),,,analogue row defined only for T configurations
+"ST-MARKOV-HD [S-DISC-ZP x T-DISC, interp.]",H1,S7 inappropriate (row scope),,,analogue row defined only for ST configurations
+"ST-MARKOV-HD [S-DISC-ZP x T-DISC, interp.]",H2,S7 inappropriate (row scope),,,analogue row defined only for ST configurations
+"ST-MARKOV-HD [S-DISC-ZP x T-DISC, interp.]",H5,S7 inappropriate (row scope),,,analogue row defined only for ST configurations
+"ST-MARKOV-HD [S-DISC-ZP x T-DISC, interp.]",H1+S,S7 inappropriate (row scope),,,analogue row defined only for ST configurations
+"ST-MARKOV-HD [S-DISC-ZP x T-DISC, interp.]",H2+S,S7 inappropriate (row scope),,,analogue row defined only for ST configurations
+"ST-MARKOV-HD [S-DISC-ZP x T-DISC, interp.]",H5+S,S7 inappropriate (row scope),,,analogue row defined only for ST configurations
+"ST-MARKOV-HD [S-DISC-ZP x T-DISC, interp.]",H1+T,S7 inappropriate (row scope),,,analogue row defined only for ST configurations
+"ST-MARKOV-HD [S-DISC-ZP x T-DISC, interp.]",H2+T,S7 inappropriate (row scope),,,analogue row defined only for ST configurations
+"ST-MARKOV-HD [S-DISC-ZP x T-DISC, interp.]",H5+T,S7 inappropriate (row scope),,,analogue row defined only for ST configurations
+"ST-MARKOV-HD [S-DISC-ZP x T-DISC, interp.]",H1+S+T,RECOVERED_EXP11,"exp11|ST-MARKOV-HD [S-DISC-ZP x T-DISC, interp.]|ST-MARKOV|H1+S-DISC-ZP+T-DISC (F3 hd)",1.08571286829053,exploratory adapted family
+"ST-MARKOV-HD [S-DISC-ZP x T-DISC, interp.]",H2+S+T,RECOVERED_EXP11,"exp11|ST-MARKOV-HD [S-DISC-ZP x T-DISC, interp.]|ST-MARKOV|H2+S-DISC-ZP+T-DISC (F3 hd)",1.0101273469501637,exploratory adapted family
+"ST-MARKOV-HD [S-DISC-ZP x T-DISC, interp.]",H5+S+T,RECOVERED_EXP11,"exp11|ST-MARKOV-HD [S-DISC-ZP x T-DISC, interp.]|ST-MARKOV|H5+S-DISC-ZP+T-DISC (F3 hd)",1.0103782988587149,exploratory adapted family
+"HNB-hist-T [V3 decorrelated, F4]",H1,S7 inappropriate (row scope),,,F4 ablation row: registered for H5+S only
+"HNB-hist-T [V3 decorrelated, F4]",H2,S7 inappropriate (row scope),,,F4 ablation row: registered for H5+S only
+"HNB-hist-T [V3 decorrelated, F4]",H5,S7 inappropriate (row scope),,,F4 ablation row: registered for H5+S only
+"HNB-hist-T [V3 decorrelated, F4]",H1+S,S7 inappropriate (row scope),,,F4 ablation row: registered for H5+S only
+"HNB-hist-T [V3 decorrelated, F4]",H2+S,S7 inappropriate (row scope),,,F4 ablation row: registered for H5+S only
+"HNB-hist-T [V3 decorrelated, F4]",H5+S,RECOVERED_EXP11,"exp11|HNB-hist-T [V3 decorrelated, F4]|HNB-hist-T|H5+S V3 (F4)",1.6290829800303208,exploratory adapted family
+"HNB-hist-T [V3 decorrelated, F4]",H1+T,S7 inappropriate (row scope),,,F4 ablation row: registered for H5+S only
+"HNB-hist-T [V3 decorrelated, F4]",H2+T,S7 inappropriate (row scope),,,F4 ablation row: registered for H5+S only
+"HNB-hist-T [V3 decorrelated, F4]",H5+T,S7 inappropriate (row scope),,,F4 ablation row: registered for H5+S only
+"HNB-hist-T [V3 decorrelated, F4]",H1+S+T,S7 inappropriate (row scope),,,F4 ablation row: registered for H5+S only
+"HNB-hist-T [V3 decorrelated, F4]",H2+S+T,S7 inappropriate (row scope),,,F4 ablation row: registered for H5+S only
+"HNB-hist-T [V3 decorrelated, F4]",H5+S+T,S7 inappropriate (row scope),,,F4 ablation row: registered for H5+S only
+"HNB-hist [V4 spatial weight eta, F4]",H1,S7 inappropriate (row scope),,,F4 ablation row: registered for H5+S only
+"HNB-hist [V4 spatial weight eta, F4]",H2,S7 inappropriate (row scope),,,F4 ablation row: registered for H5+S only
+"HNB-hist [V4 spatial weight eta, F4]",H5,S7 inappropriate (row scope),,,F4 ablation row: registered for H5+S only
+"HNB-hist [V4 spatial weight eta, F4]",H1+S,S7 inappropriate (row scope),,,F4 ablation row: registered for H5+S only
+"HNB-hist [V4 spatial weight eta, F4]",H2+S,S7 inappropriate (row scope),,,F4 ablation row: registered for H5+S only
+"HNB-hist [V4 spatial weight eta, F4]",H5+S,RECOVERED_EXP11,"exp11|HNB-hist [V4 spatial weight eta, F4]|HNB-hist|H5+S V4ext block eta (F4)",1.2608264724029576,exploratory adapted family
+"HNB-hist [V4 spatial weight eta, F4]",H1+T,S7 inappropriate (row scope),,,F4 ablation row: registered for H5+S only
+"HNB-hist [V4 spatial weight eta, F4]",H2+T,S7 inappropriate (row scope),,,F4 ablation row: registered for H5+S only
+"HNB-hist [V4 spatial weight eta, F4]",H5+T,S7 inappropriate (row scope),,,F4 ablation row: registered for H5+S only
+"HNB-hist [V4 spatial weight eta, F4]",H1+S+T,S7 inappropriate (row scope),,,F4 ablation row: registered for H5+S only
+"HNB-hist [V4 spatial weight eta, F4]",H2+S+T,S7 inappropriate (row scope),,,F4 ablation row: registered for H5+S only
+"HNB-hist [V4 spatial weight eta, F4]",H5+S+T,S7 inappropriate (row scope),,,F4 ablation row: registered for H5+S only
+MLR,S (spatial only),AVAILABLE,exp8|MLR|S-GEO,1.446927942413326,
+XGB,S (spatial only),AVAILABLE,exp8|XGB|S-GEO,1.3790591919786033,
+MLP,S (spatial only),AVAILABLE,exp9|MLP|S-GEO,1.3774456941574231,
+RF-mix,S (spatial only),AVAILABLE,exp9|RF-mix|S-GEO,1.3899140476631924,
+LSTM,S (spatial only),S7 inappropriate,,,an LSTM needs an event sequence; spatial-only comparator is FusionHead
+FusionHead,S (spatial only),AVAILABLE,exp9|FusionHead|S-GEO,1.3938258579923395,FusionHead = the LSTM-fusion head without a sequence branch (not an LSTM)

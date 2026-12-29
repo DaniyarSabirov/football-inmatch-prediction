@@ -139,3 +139,12 @@ thesis_*_review_*.zip
 thesis_*_review_*/
 thesis_comprehensive_results_*.zip
 thesis_comprehensive_results_*/
+
+# Experiment 11 and follow-up (2026-12): runtime logs and pid files (machine-specific paths) stay local
+results/experiment11_audit_behaviour_imbalance_2026-12-28/logs/
+results/experiment11_followup_2026-12-29/logs/
+results/experiment11_followup_2026-12-29/*.aux
+results/experiment11_followup_2026-12-29/*.log
+results/experiment11_followup_2026-12-29/*.out
+results/experiment11_followup_2026-12-29/*.fls
+results/experiment11_followup_2026-12-29/*.fdb_latexmk
