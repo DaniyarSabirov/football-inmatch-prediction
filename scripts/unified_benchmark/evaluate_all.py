@@ -307,7 +307,8 @@ def main() -> None:
             lo, hi = ev.percentile_interval(fin) if len(fin) == len(d) else (np.nan, np.nan)
             comp.append({"model": a, "reference": b, "purpose": why, "metric": key, "model_value": pa, "reference_value": pb,
                          "difference": diff, "ci95_low": lo, "ci95_high": hi,
-                         "ci_excludes_zero": bool(np.isfinite(lo) and (lo > 0 or hi < 0)) if np.isfinite(hi) else bool(lo > 0),
+                         # errata 2026-12-28 E1: infinite endpoints allowed ((-inf, x<0) excludes 0)
+                         "ci_excludes_zero": ev.ci_excludes_zero(lo, hi),
                          "folds_model_better": int(better), "n_replicates_undefined": int(np.isnan(d).sum()),
                          "likelihood_ratio_per_event": float(np.exp(-diff)) if key == "strict_nll" and np.isfinite(diff) else np.nan,
                          "share_matches_model_better_strict_nll": share_better})

@@ -1,0 +1,101 @@
+family,config,fold,candidate,setting,inner_nll,selected,note
+MLR,H5,0,1.0,C = 1.0,1.1029271079837797,False,
+MLR,H5,0,10.0,C = 10.0,1.102922954862965,True,
+MLR,H5,0,100.0,C = 100.0,1.1030433806278295,False,
+MLR,H5,1,1.0,C = 1.0,1.1038716777806092,True,
+MLR,H5,1,10.0,C = 10.0,1.1038930211917886,False,
+MLR,H5,1,100.0,C = 100.0,1.1040630413555501,False,
+MLR,H5,2,1.0,C = 1.0,1.102711759245553,True,
+MLR,H5,2,10.0,C = 10.0,1.102724319252744,False,
+MLR,H5,2,100.0,C = 100.0,1.102858166452554,False,
+MLR,H5,3,1.0,C = 1.0,1.1032011036187332,True,
+MLR,H5,3,10.0,C = 10.0,1.1032569131391052,False,
+MLR,H5,3,100.0,C = 100.0,1.103448985437084,False,
+MLR,H5,4,1.0,C = 1.0,1.1036628184212613,False,
+MLR,H5,4,10.0,C = 10.0,1.1036591776559432,True,
+MLR,H5,4,100.0,C = 100.0,1.1037824515603418,False,
+MLR,H5_S-GEO,0,1.0,C = 1.0,1.0270223195065427,True,
+MLR,H5_S-GEO,0,10.0,C = 10.0,1.0270451082544438,False,
+MLR,H5_S-GEO,0,100.0,C = 100.0,1.027188215950716,False,
+MLR,H5_S-GEO,1,1.0,C = 1.0,1.0282673157842026,True,
+MLR,H5_S-GEO,1,10.0,C = 10.0,1.028306282316002,False,
+MLR,H5_S-GEO,1,100.0,C = 100.0,1.0284853779648737,False,
+MLR,H5_S-GEO,2,1.0,C = 1.0,1.0271780622337083,True,
+MLR,H5_S-GEO,2,10.0,C = 10.0,1.0272152439332431,False,
+MLR,H5_S-GEO,2,100.0,C = 100.0,1.02736339716883,False,
+MLR,H5_S-GEO,3,1.0,C = 1.0,1.0272965666041127,True,
+MLR,H5_S-GEO,3,10.0,C = 10.0,1.0273734379060255,False,
+MLR,H5_S-GEO,3,100.0,C = 100.0,1.0275789369464976,False,
+MLR,H5_S-GEO,4,1.0,C = 1.0,1.0279459135481868,True,
+MLR,H5_S-GEO,4,10.0,C = 10.0,1.0279654320259695,False,
+MLR,H5_S-GEO,4,100.0,C = 100.0,1.028104939025788,False,
+XGB,H5,0,0,"depth 6, mcw 20, lambda 10.0, colsample 0.75",1.0532369115080962,False,
+XGB,H5,0,1,"depth 4, mcw 1, lambda 100.0, colsample 0.75",1.0523429370461803,True,
+XGB,H5,0,2,"depth 8, mcw 50, lambda 30.0, colsample 0.5",1.0538770170151601,False,
+XGB,H5,1,0,"depth 6, mcw 20, lambda 10.0, colsample 0.75",1.0541370198213655,False,
+XGB,H5,1,1,"depth 4, mcw 1, lambda 100.0, colsample 0.75",1.0533108371223923,True,
+XGB,H5,1,2,"depth 8, mcw 50, lambda 30.0, colsample 0.5",1.0548394092855358,False,
+XGB,H5,2,0,"depth 6, mcw 20, lambda 10.0, colsample 0.75",1.0530771702568154,False,
+XGB,H5,2,1,"depth 4, mcw 1, lambda 100.0, colsample 0.75",1.0522715718345461,True,
+XGB,H5,2,2,"depth 8, mcw 50, lambda 30.0, colsample 0.5",1.0537013578833105,False,
+XGB,H5,3,0,"depth 6, mcw 20, lambda 10.0, colsample 0.75",1.0535041192749688,False,
+XGB,H5,3,1,"depth 4, mcw 1, lambda 100.0, colsample 0.75",1.0524631235663566,True,
+XGB,H5,3,2,"depth 8, mcw 50, lambda 30.0, colsample 0.5",1.0541354024486675,False,
+XGB,H5,4,0,"depth 6, mcw 20, lambda 10.0, colsample 0.75",1.0540434209323293,False,
+XGB,H5,4,1,"depth 4, mcw 1, lambda 100.0, colsample 0.75",1.053214271423391,True,
+XGB,H5,4,2,"depth 8, mcw 50, lambda 30.0, colsample 0.5",1.054733833335027,False,
+XGB,H5_S-GEO,0,0,"depth 6, mcw 20, lambda 10.0, colsample 0.75",0.9415123490220463,True,
+XGB,H5_S-GEO,0,1,"depth 4, mcw 1, lambda 100.0, colsample 0.75",0.9439376841270806,False,
+XGB,H5_S-GEO,0,2,"depth 8, mcw 50, lambda 30.0, colsample 0.5",0.941815497644453,False,
+XGB,H5_S-GEO,1,0,"depth 6, mcw 20, lambda 10.0, colsample 0.75",0.9427005939552714,True,
+XGB,H5_S-GEO,1,1,"depth 4, mcw 1, lambda 100.0, colsample 0.75",0.9450811071532693,False,
+XGB,H5_S-GEO,1,2,"depth 8, mcw 50, lambda 30.0, colsample 0.5",0.9430437412502887,False,
+XGB,H5_S-GEO,2,0,"depth 6, mcw 20, lambda 10.0, colsample 0.75",0.9409944968255487,True,
+XGB,H5_S-GEO,2,1,"depth 4, mcw 1, lambda 100.0, colsample 0.75",0.9432428310038399,False,
+XGB,H5_S-GEO,2,2,"depth 8, mcw 50, lambda 30.0, colsample 0.5",0.9411570317860044,False,
+XGB,H5_S-GEO,3,0,"depth 6, mcw 20, lambda 10.0, colsample 0.75",0.9413065540981324,False,
+XGB,H5_S-GEO,3,1,"depth 4, mcw 1, lambda 100.0, colsample 0.75",0.9436178382978861,False,
+XGB,H5_S-GEO,3,2,"depth 8, mcw 50, lambda 30.0, colsample 0.5",0.9412386872655077,True,
+XGB,H5_S-GEO,4,0,"depth 6, mcw 20, lambda 10.0, colsample 0.75",0.9421618824744755,True,
+XGB,H5_S-GEO,4,1,"depth 4, mcw 1, lambda 100.0, colsample 0.75",0.9443977886202853,False,
+XGB,H5_S-GEO,4,2,"depth 8, mcw 50, lambda 30.0, colsample 0.5",0.9423519993430606,False,
+LSTM__cand0,H5,0,"{""hidden"": 32, ""layers"": 2, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": 32, ""layers"": 2, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",1.0569339766527224,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+LSTM__cand0,H5,1,"{""hidden"": 32, ""layers"": 2, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": 32, ""layers"": 2, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",1.0350694087942858,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+LSTM__cand0,H5,2,"{""hidden"": 32, ""layers"": 2, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": 32, ""layers"": 2, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",1.0502102674837026,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+LSTM__cand0,H5,3,"{""hidden"": 32, ""layers"": 2, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": 32, ""layers"": 2, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",1.020372472091127,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+LSTM__cand0,H5,4,"{""hidden"": 32, ""layers"": 2, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": 32, ""layers"": 2, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",1.0554495404667599,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+LSTM__cand0,H5_S-GEO,0,"{""hidden"": 32, ""layers"": 2, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": 32, ""layers"": 2, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",0.9417662683740451,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+LSTM__cand0,H5_S-GEO,1,"{""hidden"": 32, ""layers"": 2, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": 32, ""layers"": 2, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",0.9282978782009107,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+LSTM__cand0,H5_S-GEO,2,"{""hidden"": 32, ""layers"": 2, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": 32, ""layers"": 2, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",0.9365102467985186,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+LSTM__cand0,H5_S-GEO,3,"{""hidden"": 32, ""layers"": 2, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": 32, ""layers"": 2, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",0.9127396060943821,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+LSTM__cand0,H5_S-GEO,4,"{""hidden"": 32, ""layers"": 2, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": 32, ""layers"": 2, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",0.9466103158518056,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+LSTM__cand2,H5,0,"{""hidden"": 128, ""layers"": 1, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": 128, ""layers"": 1, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",1.05626754674046,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+LSTM__cand2,H5,1,"{""hidden"": 128, ""layers"": 1, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": 128, ""layers"": 1, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",1.0354569063683796,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+LSTM__cand2,H5,2,"{""hidden"": 128, ""layers"": 1, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": 128, ""layers"": 1, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",1.0499088900277995,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+LSTM__cand2,H5,3,"{""hidden"": 128, ""layers"": 1, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": 128, ""layers"": 1, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",1.0208336191035332,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+LSTM__cand2,H5,4,"{""hidden"": 128, ""layers"": 1, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": 128, ""layers"": 1, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",1.0565919036125904,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+LSTM__cand2,H5_S-GEO,0,"{""hidden"": 128, ""layers"": 1, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": 128, ""layers"": 1, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",0.9416283654400203,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+LSTM__cand2,H5_S-GEO,1,"{""hidden"": 128, ""layers"": 1, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": 128, ""layers"": 1, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",0.9310167894368097,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+LSTM__cand2,H5_S-GEO,2,"{""hidden"": 128, ""layers"": 1, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": 128, ""layers"": 1, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",0.9377537389443573,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+LSTM__cand2,H5_S-GEO,3,"{""hidden"": 128, ""layers"": 1, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": 128, ""layers"": 1, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",0.9140544572570609,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+LSTM__cand2,H5_S-GEO,4,"{""hidden"": 128, ""layers"": 1, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": 128, ""layers"": 1, ""head_hidden"": 64, ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",0.9482951443008905,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+MLP__cand0,H5,0,"{""hidden"": [64, 32], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": [64, 32], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",1.0580648888472544,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+MLP__cand0,H5,1,"{""hidden"": [64, 32], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": [64, 32], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",1.037305207021674,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+MLP__cand0,H5,2,"{""hidden"": [64, 32], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": [64, 32], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",1.0513370401629767,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+MLP__cand0,H5,3,"{""hidden"": [64, 32], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": [64, 32], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",1.021939137222892,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+MLP__cand0,H5,4,"{""hidden"": [64, 32], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": [64, 32], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",1.0576625771825285,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+MLP__cand0,H5_S-GEO,0,"{""hidden"": [64, 32], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": [64, 32], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",0.9408181427512822,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+MLP__cand0,H5_S-GEO,1,"{""hidden"": [64, 32], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": [64, 32], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",0.9309107356028774,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+MLP__cand0,H5_S-GEO,2,"{""hidden"": [64, 32], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": [64, 32], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",0.9362917655988676,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+MLP__cand0,H5_S-GEO,3,"{""hidden"": [64, 32], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": [64, 32], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",0.9113780259061128,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+MLP__cand0,H5_S-GEO,4,"{""hidden"": [64, 32], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": [64, 32], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",0.9488697318092777,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+MLP__cand2,H5,0,"{""hidden"": [256, 128], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": [256, 128], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",1.056904344933611,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+MLP__cand2,H5,1,"{""hidden"": [256, 128], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": [256, 128], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",1.0370836011715314,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+MLP__cand2,H5,2,"{""hidden"": [256, 128], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": [256, 128], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",1.0515061782405448,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+MLP__cand2,H5,3,"{""hidden"": [256, 128], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": [256, 128], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",1.0217263698536638,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+MLP__cand2,H5,4,"{""hidden"": [256, 128], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": [256, 128], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",1.0574116524273338,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+MLP__cand2,H5_S-GEO,0,"{""hidden"": [256, 128], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": [256, 128], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",0.936008270278427,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+MLP__cand2,H5_S-GEO,1,"{""hidden"": [256, 128], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": [256, 128], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",0.9264805815400868,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+MLP__cand2,H5_S-GEO,2,"{""hidden"": [256, 128], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": [256, 128], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",0.9335335829865073,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+MLP__cand2,H5_S-GEO,3,"{""hidden"": [256, 128], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": [256, 128], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",0.9089587440166068,,experiment 9 neural tuning arm: stopping-set NLL of this candidate
+MLP__cand2,H5_S-GEO,4,"{""hidden"": [256, 128], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}","{""hidden"": [256, 128], ""dropout"": 0.1, ""weight_decay"": 0.0001, ""lr"": 0.001}",0.9422401936395343,,experiment 9 neural tuning arm: stopping-set NLL of this candidate

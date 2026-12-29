@@ -1,0 +1,34 @@
+{\tiny\begin{longtable}{@{}p{4.6cm}p{5.2cm}rrr@{}}
+\caption{F4 paired comparisons (vs the stored 40-column cell unless stated). Note: the two \emph{spatial evidence at weight eta} rows use different references: raw vs NB$|$H5 (stored, $\eta_H=1$); temperature-scaled vs NB-T$|$H5 history-$\eta$ ($\eta_H=0.6$).}\label{tab:f4_cmp}\\\toprule
+Comparison & Candidate & $\Delta\LL$ & 95\% CI & matches improved \\\midrule\endfirsthead
+\toprule Comparison & Candidate & $\Delta\LL$ & 95\% CI & matches improved \\\midrule\endhead
+F4 de-duplication V1 (hist) & HNB-hist$|$H5+S V1 (F4) & -0.2331 & [-0.2381, -0.2283] & 1.000 \\
+F4 de-duplication V2 (hist) & HNB-hist$|$H5+S V2 (F4) & -0.6900 & [-0.7048, -0.6748] & 1.000 \\
+F4 de-duplication V3 (hist) & HNB-hist$|$H5+S V3 (F4) & -1.6841 & [-1.7223, -1.6494] & 1.000 \\
+F4 de-duplication V1 (hist-T) & HNB-hist-T$|$H5+S V1 (F4) & -0.0258 & [-0.0264, -0.0251] & 1.000 \\
+F4 de-duplication V2 (hist-T) & HNB-hist-T$|$H5+S V2 (F4) & -0.0806 & [-0.0832, -0.0782] & 1.000 \\
+F4 de-duplication V3 (hist-T) & HNB-hist-T$|$H5+S V3 (F4) & -0.2500 & [-0.2538, -0.2460] & 1.000 \\
+F4 de-duplication V1 (gauss) & HNB-gauss$|$H5+S V1 (F4) & -0.1538 & [-0.1572, -0.1505] & 1.000 \\
+F4 de-duplication V2 (gauss) & HNB-gauss$|$H5+S V2 (F4) & -0.4568 & [-0.4666, -0.4469] & 1.000 \\
+F4 de-duplication V3 (gauss) & HNB-gauss$|$H5+S V3 (F4) & -1.4713 & [-1.5018, -1.4443] & 1.000 \\
+F4 de-duplication V1 (gauss-T) & HNB-gauss-T$|$H5+S V1 (F4) & -0.0157 & [-0.0161, -0.0153] & 1.000 \\
+F4 de-duplication V2 (gauss-T) & HNB-gauss-T$|$H5+S V2 (F4) & -0.0456 & [-0.0472, -0.0441] & 0.993 \\
+F4 de-duplication V3 (gauss-T) & HNB-gauss-T$|$H5+S V3 (F4) & -0.2022 & [-0.2052, -0.1992] & 1.000 \\
+F4 spatial block exponent & HNB-hist$|$H5+S V4 block eta (F4) & -2.8695 & [-2.9366, -2.8074] & 1.000 \\
+F4 spatial block exponent (extended grid) & HNB-hist$|$H5+S V4ext block eta (F4) & -2.8695 & [-2.9366, -2.8074] & 1.000 \\
+F4 spatial evidence at weight eta: H5 -> H5+S & HNB-hist$|$H5+S V4ext block eta (F4) & -0.0202 & [-0.0207, -0.0196] & 1.000 \\
+F4 history exponent & NB$|$H5 history eta (F4) & -0.0802 & [-0.0822, -0.0781] & 1.000 \\
+F4 history exponent: H5 vs H1 & NB$|$H5 history eta (F4) & 0.0423 & [0.0406, 0.0442] & 0.007 \\
+F4 joint weighting: spatial added at jointly tuned exponents & HNB-hist$|$H5+S NB-joint eta\_H x eta\_S (F4) & -0.0429 & [-0.0438, -0.0418] & 1.000 \\
+F4 joint weighting vs stored HNB & HNB-hist$|$H5+S NB-joint eta\_H x eta\_S (F4) & -2.9724 & [-3.0406, -2.9095] & 1.000 \\
+F4 joint weighting vs NB$|$H1 & HNB-hist$|$H5+S NB-joint eta\_H x eta\_S (F4) & -0.0006 & [-0.0027, 0.0015] & 0.513 \\
+F4 spatial block exponent-T & HNB-hist-T$|$H5+S V4 block eta (F4) & -0.6599 & [-0.6719, -0.6490] & 1.000 \\
+F4 spatial block exponent-T (extended grid) & HNB-hist-T$|$H5+S V4ext block eta (F4) & -0.6599 & [-0.6719, -0.6490] & 1.000 \\
+F4 spatial evidence at weight eta-T: H5 -> H5+S & HNB-hist-T$|$H5+S V4ext block eta (F4) & 0.0202 & [0.0188, 0.0217] & 0.053 \\
+F4 history exponent-T & NB-T$|$H5 history eta (F4) & -0.0820 & [-0.0842, -0.0797] & 1.000 \\
+F4 history exponent-T: H5 vs H1 & NB-T$|$H5 history eta (F4) & 0.0405 & [0.0387, 0.0425] & 0.010 \\
+F4 joint weighting-T: spatial added at jointly tuned exponents & HNB-hist-T$|$H5+S NB-joint eta\_H x eta\_S (F4) & -0.0419 & [-0.0429, -0.0408] & 1.000 \\
+F4 joint weighting-T vs stored HNB & HNB-hist-T$|$H5+S NB-joint eta\_H x eta\_S (F4) & -0.7220 & [-0.7338, -0.7110] & 1.000 \\
+F4 joint weighting-T vs NB$|$H1 & HNB-hist-T$|$H5+S NB-joint eta\_H x eta\_S (F4) & -0.0014 & [-0.0035, 0.0008] & 0.530 \\
+\bottomrule\end{longtable}}
+\src{results/experiment11\_audit\_behaviour\_imbalance\_2026-12-28/phase2\_v2/phase2\_comparisons.csv}

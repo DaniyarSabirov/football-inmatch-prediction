@@ -1,0 +1,64 @@
+{
+ "rows": 690147,
+ "tau_max_abs_diff_s": 2.2737367544323206e-13,
+ "gap1_missing_pattern_equal": true,
+ "gap1_missing_equals_START_in_window": true,
+ "gap1_max_abs_diff_s": 4.547473508864641e-13,
+ "gap1_share_zero": 0.060014878643346155,
+ "gap1_share_negative": 0.0,
+ "gap2_missing_pattern_equal": true,
+ "gap2_missing_equals_START_in_window": true,
+ "gap2_max_abs_diff_s": 4.547473508864641e-13,
+ "gap2_share_zero": 0.057947118392157604,
+ "gap2_share_negative": 0.0,
+ "gap3_missing_pattern_equal": true,
+ "gap3_missing_equals_START_in_window": true,
+ "gap3_max_abs_diff_s": 4.547473508864641e-13,
+ "gap3_share_zero": 0.05827919625321046,
+ "gap3_share_negative": 0.0,
+ "gap4_missing_pattern_equal": true,
+ "gap4_missing_equals_START_in_window": true,
+ "gap4_max_abs_diff_s": 4.547473508864641e-13,
+ "gap4_share_zero": 0.05806147685784949,
+ "gap4_share_negative": 0.0,
+ "gap1_zero_indicator_consistent": true,
+ "sgeo_columns": 40,
+ "sgeo_columns_with_missing": 31,
+ "sgeo_rows_with_any_missing_share": 0.1011233838588011,
+ "sgeo_exact_functional_duplicates": {
+  "actor_distance_to_goal_line == 105 - actor_x (max abs dev)": 0.0,
+  "actor_distance_to_touchline == 34 - centreline distance (max abs dev)": 3.3861802251067274e-15
+ },
+ "sgeo_pairs_abs_corr_gt_0.95": [
+  [
+   "actor_x",
+   "actor_distance_to_goal_line",
+   1.0
+  ],
+  [
+   "actor_distance_to_touchline",
+   "actor_distance_to_longitudinal_centerline",
+   1.0
+  ],
+  [
+   "visible_teammate_centroid_x",
+   "visible_opponent_centroid_x",
+   0.9913168605888504
+  ],
+  [
+   "actor_distance_to_goal",
+   "actor_distance_to_goal_line",
+   0.9842639335886204
+  ],
+  [
+   "actor_x",
+   "actor_distance_to_goal",
+   0.9842639335886201
+  ],
+  [
+   "actor_pitch_third",
+   "actor_pitch_zone",
+   0.957505078531626
+  ]
+ ]
+}

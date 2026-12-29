@@ -1,0 +1,5 @@
+config_id,row_id,match_id,fold_id,period,seq_pos,current_event_id,window,true_next,p_true,predicted,p_max,n_zero_classes_in_row
+RF|H5,372093,3869220,2,4,0,f00fcca2-902f-4b1e-af2f-927bb66bc887,"[""<START>"", ""<START>"", ""<START>"", ""<START>"", ""Pass""]",Shot,0.0,Carry,0.9290550166378345,4
+RF|H5,456920,3893825,2,1,935,cf91ce98-84f9-4a67-9aec-6c57888d6953,"[""Duel"", ""Clearance"", ""Pass"", ""Pass"", ""Pass""]",Dribble,0.0,Carry,0.47623773559598165,1
+RF|H5 seed1,372093,3869220,2,4,0,f00fcca2-902f-4b1e-af2f-927bb66bc887,"[""<START>"", ""<START>"", ""<START>"", ""<START>"", ""Pass""]",Shot,0.0,Carry,0.93424559869868,4
+RF|H5 seed2,372093,3869220,2,4,0,f00fcca2-902f-4b1e-af2f-927bb66bc887,"[""<START>"", ""<START>"", ""<START>"", ""<START>"", ""Pass""]",Shot,0.0,Carry,0.9334300129846782,3

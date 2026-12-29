@@ -1,0 +1,23 @@
+\begin{table}[H]\centering\scriptsize
+\caption{Table B --- Spatially augmented prediction (S = S-GEO). Strict NLL (nats/row; $\infty$ ($n$) = $n$ rows with a zero true-class probability) and argmax macro-F1. No bold: row-wise and column-wise bests are listed in the source file. Bracketed families use discretised states or are labelled estimator variants.}\label{tab:unified_B}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Family & $\LL$ H1+S & $\LL$ H2+S & $\LL$ H5+S & mF1 H1+S & mF1 H2+S & mF1 H5+S \\\midrule
+SMARKOV [S-DISC-ZP] & 1.0852 & 1.0139 & 1.0355 & 0.144 & 0.165 & 0.173 \\
+HMM [S-DISC-ZONE emission] & 1.3120 & 1.3178 & 1.3173 & 0.096 & 0.096 & 0.096 \\
+HNB-hist & 3.9927 & 4.0343 & 4.1303 & 0.169 & 0.175 & 0.176 \\
+HNB-hist-T & 1.9089 & 1.8842 & 1.8791 & 0.169 & 0.175 & 0.176 \\
+HNB-gauss & 4.0632 & 4.1060 & 4.2032 & 0.168 & 0.174 & 0.175 \\
+HNB-gauss-T & 1.9433 & 1.9180 & 1.9119 & 0.168 & 0.174 & 0.175 \\
+MLR & 1.0619 & 1.0309 & 1.0270 & 0.167 & 0.174 & 0.177 \\
+RF-orig & $\infty$ (73) & $\infty$ (44) & $\infty$ (12) & 0.185 & 0.193 & 0.179 \\
+RF-mix & 1.0129 & 0.9618 & 0.9752 & 0.185 & 0.193 & 0.179 \\
+XGB & 1.0020 & 0.9439 & 0.9387 & 0.207 & 0.228 & 0.232 \\
+MLP & 1.0004 & 0.9434 & 0.9383 & 0.194 & 0.211 & 0.216 \\
+LSTM & 1.0096 & 0.9492 & 0.9436 & 0.191 & 0.208 & 0.212 \\
+SMARKOV-HD [S-DISC-ZP, interp.] & 1.0851 & 1.0137 & 1.0111 & 0.140 & 0.157 & 0.155 \\
+HNB-hist-T [V3 decorrelated, F4] & n/a (S7) & n/a (S7) & 1.6291 & -- & -- & 0.198 \\
+HNB-hist [V4 spatial weight eta, F4] & n/a (S7) & n/a (S7) & 1.2608 & -- & -- & 0.175 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\src{results/experiment11\_audit\_behaviour\_imbalance\_2026-12-28/tables/table\_B\_spatially\_augmented\_prediction.csv; revised\_tables.md}
+\end{table}

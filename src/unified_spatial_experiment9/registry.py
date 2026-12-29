@@ -140,7 +140,7 @@ class Variant:
 VARIANTS: dict[str, Variant] = {v.code: v for v in [
     Variant("FREQ", "Empirical Frequency", "FREQ", "unconditional class frequency p_k = (N_k + 1)/(N + K)",
             False, False, False, notes="unconditional by definition: no history and no spatial cell exists"),
-    Variant("MARKOV", "Markov Chain", "MARKOV", "order-(w-1) back-off Markov chain on H_w (unified benchmark)",
+    Variant("MARKOV", "Markov Chain", "MARKOV", "back-off Markov chain of maximum order w on H_w (unified benchmark)",
             True, False, False, needs_history=True, reuse=("unified_benchmark",),
             notes="a count model over discrete contexts; continuous s_t has no count representation -> SMARKOV"),
     Variant("SMARKOV", "Markov Chain", "MARKOV", "spatially conditioned back-off Markov chain P(e_{t+1} | H_w, q(s_t))",

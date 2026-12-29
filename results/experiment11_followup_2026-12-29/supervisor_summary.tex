@@ -1,0 +1,84 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[compact]{titlesec}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage{amsmath,booktabs,adjustbox,enumitem,microtype}
+\setlist{itemsep=0pt,topsep=2pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\renewcommand{\arraystretch}{1.06}
+\newcommand{\tab}[2]{\begin{center}\begin{minipage}{\textwidth}\centering\small\textbf{#2}\\[3pt]\begin{adjustbox}{max width=\textwidth}\input{tables/tex/#1}\end{adjustbox}\end{minipage}\end{center}}
+\begin{document}
+{\Large\bfseries Supervisor meeting summary: Experiment 11 follow-up}\\[2pt]
+{\small Daniyar Sabirov, 29 December 2026. Next-action prediction, 15 classes, task \texttt{actions15\_360current\_v1}.}
+
+\textbf{Main points}
+\begin{enumerate}
+\item XGBoost is slightly but consistently better than the MLP on the full input (5-event history, 360 geometry, time). In log loss the two are practically equivalent; the clearest difference is macro-F1.
+\item Changing only the decision rule (R1, one parameter) raises macro-F1 from 0.236 to 0.311 and costs 3.7 points of accuracy. The probabilities stay the same.
+\item A 15-offset rule (R4) adds only 0.007 macro-F1 and costs a further 1.2 points of accuracy. I suggest R1 as the main decision layer and R4 as a sensitivity check.
+\item Most mistakes that R1 introduces are actual passes (79\,\%). It relabels them most often as Pressure (38\,\% of these passes).
+\end{enumerate}
+
+\textbf{Basis.} Out-of-fold predictions on 690{,}147 rows from 304 development matches, 5 match-grouped folds. No model was trained for this follow-up and the final test set was not used. Intervals are 95\,\% paired bootstrap intervals over matches ($B=1000$), not adjusted for multiple comparisons. All comparisons are exploratory.
+
+\section*{1. Formulas}
+\begin{align*}
+\text{Log loss:}\quad & \mathcal L=-\tfrac1n\textstyle\sum_i\ln p_{i,y_i} &
+\text{Brier:}\quad & B=\tfrac1n\textstyle\sum_i\sum_c(p_{ic}-\mathbf 1[y_i=c])^2\\
+\text{R0 (argmax):}\quad & \hat y=\arg\max_c\,p_c &
+\text{R1 (prior power):}\quad & \hat y=\arg\max_c\,(\ln p_c-\gamma\ln\pi_c)\\
+\text{R4 (class offsets):}\quad & \hat y=\arg\max_c\,(\ln p_c-\gamma\ln\pi_c+b_c) &
+\text{Macro-F1:}\quad & \tfrac1{15}\textstyle\sum_c 2\,TP_c/(\text{actual}_c+\text{predicted}_c)
+\end{align*}
+Here $\pi_c$ is the class frequency in the training folds. $\gamma$ and $b_c$ are chosen for macro-F1 by inner cross-validation, without the labels of the evaluated fold.
+
+\textbf{R1 can only switch to a rarer class.} If R1 replaces the argmax class $a$ by $b$, then $\gamma(\ln\pi_a-\ln\pi_b)>\ln p_a-\ln p_b\ge0$, so $\pi_b<\pi_a$. It can therefore never correct an error towards Pass, the most frequent class.
+
+\section*{2. XGBoost against MLP on H5+S+T}
+Until now only log loss had been compared directly. The MLP column is the mean of the metric over three training seeds.
+\tab{xgb_mlp}{XGB against MLP, pooled over folds}
+\tab{xgb_mlp_folds}{MLP $-$ XGB by outer fold (mean of three MLP seeds)}
+\begin{itemize}
+\item XGB is better on every metric in the first table, and for each MLP seed separately. Balanced accuracy under R1 is the exception: no clear difference ($-0.0006$ [$-0.0027$, $+0.0015$]).
+\item The log-loss difference (0.0011 nats) lies inside the $\pm0.002$ margin of Experiment 10 (90\,\% interval 0.0006 to 0.0016). XGB has the lower log loss in only 54--58\,\% of matches.
+\item By class, XGB's average precision is higher mainly for Block, Duel, Shot and Clearance (by 0.008 to 0.025, depending on seed). The MLP is higher for Ball Recovery (0.005 to 0.008).
+\item XGB was trained with one seed, so its own training variation is not known.
+\end{itemize}
+
+\section*{3. Decision rules R1 and R4}
+\tab{r1_r4}{R4 $-$ R1}
+\tab{per_class}{XGB on H5+S+T: precision and recall under each rule}
+\begin{itemize}
+\item \textbf{Complexity.} R1 has one parameter and needs 31 evaluations of the inner macro-F1. R4 adds 15 offsets, of which 14 are identifiable, and needs 1{,}876. With free offsets $\gamma$ is redundant in R4.
+\item \textbf{Stability.} For XGB on H5+S+T, $\gamma=0.45$ in all five folds. The R4 offset for 50/50 varies by 0.75 between folds; at H1 several R4 offsets reach the limit of the search grid ($\pm3$).
+\item \textbf{Global trade-off.} In all 14 evaluated cells (three of them MLP seeds) R4 has higher macro-F1 but lower accuracy and lower weighted F1. The two rules differ on 8.2\,\% of rows for XGB on H5+S+T; there R1 is right 22{,}663 times and R4 14{,}390 times.
+\item \textbf{Classes.} R4 moves recall towards Pressure, Interception and Foul Committed. It lowers recall for Shot, Clearance and Goal Keeper; precision rises strongly for Shot and Clearance.
+\end{itemize}
+
+\section*{4. What R1 changes in real matches}
+\tab{transitions}{Rows by outcome, XGB on H5+S+T}
+R1 corrects 32{,}582 rows and introduces 58{,}399 new errors. Of the new errors, 79\,\% are actual passes. The most frequent switch is Pass $\to$ Pressure: 13{,}233 corrected, 17{,}403 newly wrong, 2{,}363 wrong either way.
+\tab{examples}{Seven of the 37 examples (the 37 were selected by a fixed rule; these seven were chosen from them for illustration)}
+In the two ``both wrong'' cases the pass was incomplete. The model does not receive the pass outcome, because it is only known after the event, so it expects the team's own Carry.
+All 15 classes are covered in \texttt{examples\_r0\_r1.md}. Eight class--outcome combinations do not occur, for example a Pass corrected by R1.
+
+\section*{5. Corrections to earlier statements}
+No result changed. Details are in \texttt{docs/errata\_2026-12-28.md}, X4--X9.
+\begin{itemize}
+\item \textbf{Class imbalance.} Now stated as: no evidence of a learning failure in the tested settings. Good calibration alone does not show that rare classes were learned, since a model that always outputs the class frequencies is also calibrated.
+\item \textbf{Overfitting.} Now stated as: no evidence of harmful overfitting for MLR, XGB, MLP and LSTM. Random Forest with prior mixing is excluded, because some added features made it worse.
+\item \textbf{50/50 is not at chance level.} The best model ranks it well (AUC 0.953; average precision 0.015, which is 18 times its frequency). It is still unusable for decisions: the highest predicted probability is 0.27.
+\item \textbf{Clipped log loss.} Experiment 11 used the limit $10^{-15}$, the other evaluators $2.2\cdot10^{-16}$. This matters only for models with extremely small probabilities (up to 0.011 nats for Gaussian naive Bayes). Strict log loss is unaffected.
+\item \textbf{Storage.} 32-bit probabilities are rounded (relative error at most $2^{-24}$), not ``lossless''.
+\item \textbf{Interception precision} under R1 is 0.15, not at most 0.04 as one report said.
+\end{itemize}
+
+\section*{6. Questions for the meeting}
+\begin{enumerate}
+\item Which objective should the thesis use for class decisions: accuracy (R0), macro-F1 (R1) or balanced accuracy? The data cannot decide this.
+\item Is one main model enough (XGB), with the MLP reported as practically equivalent in log loss?
+\item Should R1 be fixed now, before the final test, with R4 only as a sensitivity check?
+\item Is there a football-specific cost for each type of error? Macro-F1 weights 50/50 (559 rows) as much as Pass (277{,}340 rows).
+\item Pressure after a Carry is the largest source of both corrections and new errors. Is a new study with possession and direction features (F6) worthwhile?
+\item When should the final test on the 83 held-out matches be run, and with which frozen choices?
+\end{enumerate}
+\textbf{Limits.} The rules were designed after earlier results on the same development matches were known, so a held-out confirmation is still missing. The LSTM and the logistic model with spatial and time features have no R1/R4 results.
+\end{document}

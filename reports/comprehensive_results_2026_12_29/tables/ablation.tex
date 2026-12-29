@@ -1,0 +1,14 @@
+\begin{table}[H]\centering\scriptsize
+\caption{Controlled feature ablation (MLP, identical rows / folds, flat input path).}\label{tab:ablation}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Input blocks & $\LL$ & mF1 & bAcc & Acc. & mAP \\\midrule
+$e_t$ + lags (H5) & 1.0520 & 0.1310 & 0.1386 & 0.6669 & 0.2039 \\
+lags only & 1.4284 & 0.0833 & 0.0987 & 0.5415 & 0.1213 \\
+$T_5$ only & 1.4889 & 0.0729 & 0.0854 & 0.4687 & 0.1122 \\
+S + $T_5$ & 1.2486 & 0.1375 & 0.1319 & 0.5627 & 0.2004 \\
+H5 + S + $T_5$ & 0.9315 & 0.2182 & 0.2025 & 0.6823 & 0.2915 \\
+lags + S + $T_5$ & 1.1167 & 0.1659 & 0.1562 & 0.6235 & 0.2340 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\src{results/experiment11\_audit\_behaviour\_imbalance\_2026-12-28/pilot/pilot\_metrics.csv}
+\end{table}

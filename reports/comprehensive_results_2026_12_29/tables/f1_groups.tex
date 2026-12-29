@@ -1,0 +1,36 @@
+{\scriptsize\begin{longtable}{@{}lllrrrrrr@{}}
+\caption{F1 frequency groups (frequent = Pass, Carry; intermediate = Pressure, Ball Recovery; infrequent = 11 classes): group means of per-class values.}\label{tab:f1_groups}\\\toprule
+Cell & Rule & Group & Recall & Prec. & F1 & FPR & pred. share & actual share \\\midrule\endfirsthead
+\toprule Cell & Rule & Group & Recall & Prec. & F1 & FPR & pred. share & actual share \\\midrule\endhead
+MARKOV$|$H1 & R0 argmax & frequent & 0.891 & 0.652 & 0.753 & 0.2789 & 1.000 & 0.732 \\
+MARKOV$|$H1 & R0 argmax & infrequent & 0.000 & -- & 0.000 & 0.0000 & 0.000 & 0.106 \\
+MARKOV$|$H1 & R0 argmax & intermediate & 0.000 & -- & 0.000 & 0.0000 & 0.000 & 0.162 \\
+MARKOV$|$H1 & R1 prior-power & frequent & 0.768 & 0.704 & 0.726 & 0.1843 & 0.788 & 0.732 \\
+MARKOV$|$H1 & R1 prior-power & infrequent & 0.132 & 0.126 & 0.069 & 0.0128 & 0.151 & 0.106 \\
+MARKOV$|$H1 & R1 prior-power & intermediate & 0.211 & 0.266 & 0.163 & 0.0233 & 0.061 & 0.162 \\
+MARKOV$|$H1 & R2 prior-power & frequent & 0.000 & -- & 0.000 & 0.0000 & 0.000 & 0.732 \\
+MARKOV$|$H1 & R2 prior-power & infrequent & 0.342 & 0.083 & 0.077 & 0.0873 & 0.979 & 0.106 \\
+MARKOV$|$H1 & R2 prior-power & intermediate & 0.076 & 0.285 & 0.099 & 0.0076 & 0.021 & 0.162 \\
+MARKOV$|$H1 & R3 balanced Bayes & frequent & 0.000 & -- & 0.000 & 0.0000 & 0.000 & 0.732 \\
+MARKOV$|$H1 & R3 balanced Bayes & infrequent & 0.343 & 0.083 & 0.077 & 0.0873 & 0.979 & 0.106 \\
+MARKOV$|$H1 & R3 balanced Bayes & intermediate & 0.076 & 0.285 & 0.099 & 0.0076 & 0.021 & 0.162 \\
+MARKOV$|$H1 & R4 class offsets & frequent & 0.758 & 0.702 & 0.720 & 0.1831 & 0.779 & 0.732 \\
+MARKOV$|$H1 & R4 class offsets & infrequent & 0.134 & 0.103 & 0.079 & 0.0136 & 0.160 & 0.106 \\
+MARKOV$|$H1 & R4 class offsets & intermediate & 0.211 & 0.265 & 0.163 & 0.0234 & 0.061 & 0.162 \\
+XGB$|$H5+S+T & R0 argmax & frequent & 0.888 & 0.707 & 0.785 & 0.2108 & 0.911 & 0.732 \\
+XGB$|$H5+S+T & R0 argmax & infrequent & 0.095 & 0.347 & 0.131 & 0.0014 & 0.027 & 0.106 \\
+XGB$|$H5+S+T & R0 argmax & intermediate & 0.206 & 0.433 & 0.267 & 0.0190 & 0.062 & 0.162 \\
+XGB$|$H5+S+T & R1 prior-power & frequent & 0.783 & 0.774 & 0.767 & 0.1324 & 0.733 & 0.732 \\
+XGB$|$H5+S+T & R1 prior-power & infrequent & 0.253 & 0.202 & 0.218 & 0.0088 & 0.125 & 0.106 \\
+XGB$|$H5+S+T & R1 prior-power & intermediate & 0.404 & 0.378 & 0.369 & 0.0476 & 0.141 & 0.162 \\
+XGB$|$H5+S+T & R2 prior-power & frequent & 0.417 & 0.880 & 0.565 & 0.0322 & 0.345 & 0.732 \\
+XGB$|$H5+S+T & R2 prior-power & infrequent & 0.462 & 0.107 & 0.164 & 0.0451 & 0.538 & 0.106 \\
+XGB$|$H5+S+T & R2 prior-power & intermediate & 0.263 & 0.328 & 0.289 & 0.0432 & 0.118 & 0.162 \\
+XGB$|$H5+S+T & R3 balanced Bayes & frequent & 0.469 & 0.872 & 0.605 & 0.0397 & 0.390 & 0.732 \\
+XGB$|$H5+S+T & R3 balanced Bayes & infrequent & 0.446 & 0.112 & 0.170 & 0.0401 & 0.482 & 0.106 \\
+XGB$|$H5+S+T & R3 balanced Bayes & intermediate & 0.295 & 0.331 & 0.306 & 0.0466 & 0.128 & 0.162 \\
+XGB$|$H5+S+T & R4 class offsets & frequent & 0.760 & 0.784 & 0.753 & 0.1246 & 0.706 & 0.732 \\
+XGB$|$H5+S+T & R4 class offsets & infrequent & 0.244 & 0.221 & 0.227 & 0.0093 & 0.129 & 0.106 \\
+XGB$|$H5+S+T & R4 class offsets & intermediate & 0.432 & 0.369 & 0.389 & 0.0566 & 0.165 & 0.162 \\
+\bottomrule\end{longtable}}
+\src{results/experiment11\_audit\_behaviour\_imbalance\_2026-12-28/f1\_decision/f1\_frequency\_groups.csv}

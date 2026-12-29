@@ -1,0 +1,16 @@
+\begin{table}[H]\centering\scriptsize
+\caption{Table D --- Spatio-temporal prediction. Strict NLL (nats/row; $\infty$ ($n$) = $n$ rows with a zero true-class probability) and argmax macro-F1. No bold: row-wise and column-wise bests are listed in the source file. Bracketed families use discretised states or are labelled estimator variants.}\label{tab:unified_D}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Family & $\LL$ H1+S+T & $\LL$ H2+S+T & $\LL$ H5+S+T & mF1 H1+S+T & mF1 H2+S+T & mF1 H5+S+T \\\midrule
+ST-MARKOV [S-DISC-ZP x T-DISC] & 1.0863 & 1.0112 & 1.0357 & 0.144 & 0.166 & 0.177 \\
+MLR & 1.0617 & 1.0286 & 1.0240 & 0.167 & 0.176 & 0.179 \\
+RF-orig & $\infty$ (59) & $\infty$ (27) & $\infty$ (17) & 0.182 & 0.193 & 0.182 \\
+RF-mix & 1.0161 & 0.9588 & 0.9683 & 0.182 & 0.193 & 0.181 \\
+XGB & 1.0017 & 0.9348 & 0.9306 & 0.206 & 0.232 & 0.236 \\
+MLP & 1.0015 & 0.9340 & 0.9319 & 0.196 & 0.221 & 0.223 \\
+LSTM & 1.0105 & 0.9439 & 0.9389 & 0.187 & 0.210 & 0.217 \\
+ST-MARKOV-HD [S-DISC-ZP x T-DISC, interp.] & 1.0857 & 1.0101 & 1.0104 & 0.139 & 0.158 & 0.156 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\src{results/experiment11\_audit\_behaviour\_imbalance\_2026-12-28/tables/table\_D\_spatio-temporal\_prediction.csv; revised\_tables.md}
+\end{table}

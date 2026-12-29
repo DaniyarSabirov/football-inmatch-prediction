@@ -1,0 +1,22 @@
+\begin{table}[H]\centering\scriptsize
+\caption{Table A --- History-based prediction. Strict NLL (nats/row; $\infty$ ($n$) = $n$ rows with a zero true-class probability) and argmax macro-F1. No bold: row-wise and column-wise bests are listed in the source file. Bracketed families use discretised states or are labelled estimator variants.}\label{tab:unified_A}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Family & $\LL$ H1 & $\LL$ H2 & $\LL$ H5 & mF1 H1 & mF1 H2 & mF1 H5 \\\midrule
+MARKOV & 1.1585 & 1.0678 & 1.0669 & 0.100 & 0.120 & 0.136 \\
+HMM & 1.2014 & 1.1464 & 1.1445 & 0.100 & 0.102 & 0.102 \\
+NB & 1.1585 & 1.1902 & 1.2810 & 0.100 & 0.127 & 0.154 \\
+HNB-hist & 1.1585 & 1.1902 & 1.2810 & 0.100 & 0.127 & 0.154 \\
+HNB-hist-T & 1.1585 & 1.1808 & 1.2458 & 0.100 & 0.127 & 0.154 \\
+HNB-gauss & 1.1585 & 1.1902 & 1.2810 & 0.100 & 0.127 & 0.154 \\
+HNB-gauss-T & 1.1585 & 1.1808 & 1.2458 & 0.100 & 0.127 & 0.154 \\
+MLR & 1.1585 & 1.1127 & 1.1030 & 0.100 & 0.120 & 0.122 \\
+RF-orig & $\infty$ (17) & $\infty$ (3) & 1.0682 & 0.100 & 0.109 & 0.110 \\
+RF-mix & 1.1586 & 1.0845 & 1.0682 & 0.100 & 0.109 & 0.110 \\
+XGB & 1.1586 & 1.0677 & 1.0523 & 0.100 & 0.121 & 0.133 \\
+MLP & 1.1594 & 1.0689 & 1.0522 & 0.100 & 0.121 & 0.129 \\
+LSTM & 1.1597 & 1.0688 & 1.0514 & 0.100 & 0.117 & 0.128 \\
+MARKOV-HD [interp. Dirichlet] & 1.1585 & 1.0681 & 1.0541 & 0.100 & 0.118 & 0.128 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\src{results/experiment11\_audit\_behaviour\_imbalance\_2026-12-28/tables/table\_A\_history-based\_prediction.csv; revised\_tables.md}
+\end{table}

@@ -1,0 +1,7 @@
+fold,train_matches,validation_matches,train_validation_match_intersection,train_union_validation_equals_tier_b,manifest_validation_matches_equal_folds_json,train_rows,validation_rows,validation_row_share,final_test_in_train,final_test_in_validation
+0,244.0,60,0.0,True,True,552724.0,137423,0.1991213466116639,0.0,0.0
+1,243.0,61,0.0,True,True,552322.0,137825,0.1997038312127706,0.0,0.0
+2,243.0,61,0.0,True,True,551095.0,139052,0.2014817133161486,0.0,0.0
+3,243.0,61,0.0,True,True,552457.0,137690,0.19950822071239896,0.0,0.0
+4,243.0,61,0.0,True,True,551990.0,138157,0.20018488814701796,0.0,0.0
+total,,304,,,,,690147,,,

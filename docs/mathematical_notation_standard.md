@@ -42,6 +42,10 @@
 - `S` = S-GEO, unless another group is named;
 - `T` = the aligned temporal set `T_w` = T-CLOCK ∪ T-GAP(w) (gaps for lags 1…w−1 only, so `H1+T` has no gap);
 - `T^(5)` = the design-C probe set with all 4 gaps regardless of w (exploratory, XGB only).
+- **Exception for count models (errata 2026-12-28 D20):** a count model cannot take the continuous `T_w` or `S`
+  blocks. Its discretised states are written in square brackets and are never presented as the same representation:
+  `T-MARKOV [T-DISC]` (one state: `t_in_stoppage` at w = 1, the bin of Δτ_{t,1} at w ≥ 2), `SMARKOV [S-DISC-ZP]`
+  (zone × pressure, 36 states), `ST-MARKOV [S-DISC-ZP × T-DISC]` (product state).
 
 ## 3. Outputs, models, losses
 
@@ -68,7 +72,7 @@
 | `g_{i,c}`, `g^{(2)}_{i,c}` | XGB gradient and second derivative | real | replace `h_i` |
 | `v` | outer fold index, v ∈ {0,…,4} (0-based as in code) | integer | replaces `f` |
 | `𝓛` | mean log loss (nats per row), `𝓛 = −(1/N) Σ_t log p_{t,y_t}` | real ≥ 0 or +∞ | the evaluator's `strict_nll` |
-| `𝓛_ε` | clipped mean log loss, with `p ← max(p, ε)`, ε = 2.22×10⁻¹⁶ | real | `clipped_nll` |
+| `𝓛_ε` | clipped mean log loss: the true-class entry is replaced by `clip(p_{t,y_t}, ε, 1−ε)`, ε = 2.22×10⁻¹⁶, without renormalisation (errata 2026-12-28 D22). Exception: experiment 11's own evaluator uses `max(p, 10⁻¹⁵)`; name ε whenever `𝓛_ε` is quoted (X7) | real | `clipped_nll` |
 | `Δ𝓛_T(m,w)` | `𝓛_m(H_w) − 𝓛_m(H_w+T_w)`; positive means T helps | real | — |
 | `Δ𝓛_{T\|S}(m,w)` | `𝓛_m(H_w+S) − 𝓛_m(H_w+S+T_w)` | real | — |
 | `B` | Brier score, unscaled: `Σ_c (p_{t,c} − 1[y_t=c])²` averaged over rows | [0,2] | — |

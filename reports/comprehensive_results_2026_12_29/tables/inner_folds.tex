@@ -1,0 +1,13 @@
+\begin{table}[H]\centering\scriptsize
+\caption{Inner (nested) partitions: for each outer fold the four inner-training sets (3 folds each), and the neural fit / early-stopping split of the outer-training matches. All overlaps are 0.}\label{tab:inner_folds}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lllrll@{}}\toprule
+Outer & Inner-train matches & Inner-train rows & Min class count & Neural fit/stop matches & Neural fit/stop rows \\\midrule
+0 & 183, 183, 183, 183 & 414{,}899, 413{,}672, 415{,}034, 414{,}567 & 307 & 220 / 24 & 500{,}172 / 52{,}552 \\
+1 & 183, 182, 182, 182 & 414{,}899, 413{,}270, 414{,}632, 414{,}165 & 335 & 219 / 24 & 497{,}462 / 54{,}860 \\
+2 & 183, 182, 182, 182 & 413{,}672, 413{,}270, 413{,}405, 412{,}938 & 307 & 219 / 24 & 496{,}378 / 54{,}717 \\
+3 & 183, 182, 182, 182 & 415{,}034, 414{,}632, 413{,}405, 414{,}300 & 316 & 219 / 24 & 495{,}863 / 56{,}594 \\
+4 & 183, 182, 182, 182 & 414{,}567, 414{,}165, 412{,}938, 414{,}300 & 335 & 219 / 24 & 498{,}034 / 53{,}956 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\src{results/experiment11\_audit\_behaviour\_imbalance\_2026-12-28/audit\_data/fold\_statistics\_full.csv}
+\end{table}

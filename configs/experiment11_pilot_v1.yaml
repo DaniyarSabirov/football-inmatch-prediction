@@ -1,0 +1,107 @@
+# Experiment 11 - exploratory pilot (development data only). Registered 2026-12-28 BEFORE any pilot run.
+# Task: actions15_360current_v1 (configs/actions15_360current_v1.yaml, unchanged). Final test: never loaded.
+# Status: EXPLORATORY. These runs inform the choice of the next research direction; they are not
+# confirmatory, and any method selected from them must be confirmed in a separately approved experiment.
+experiment: experiment11_pilot_v1
+task_version: actions15_360current_v1
+evaluation_population: "all 690,147 canonical rows, the 5 match-grouped outer folds of experiment 2 (unchanged)"
+
+# ------------------------------------------------------------------------------------------- reused protocol
+# MLP: experiment 9 fixed candidate F and training rules (configs/unified_spatial_benchmark_experiment9_v1.yaml,
+# families.MLP / neural_training): AdamW (decoupled weight decay 1e-4 on weight matrices), lr 1e-3, batch 512,
+# max 60 epochs, early stopping on 10 % of the outer-training matches (common.stopping_matches), patience 5,
+# best epoch restored, SpatialPreprocessor fitted on the outer-training rows, 1 torch thread.
+# Seeds: the stored cells' derivation (exp 9 run_worker.fold_neural; exp 10 seeds by the BASE name, so
+# H5+S+T uses the name "H5+S-GEO"), so that the baseline arm reproduces the stored OOF predictions.
+# XGB: experiment 8 theta_A (depth 6, eta 0.2, min_child_weight 20, reg_lambda 10, colsample 0.75), nthread 6,
+# seed 20261208, rounds = argmin of the pooled inner (leave-one-inner-fold-out) curve, patience 50,
+# min_delta 1e-5, max 3000 rounds, refit on all outer-training rows.
+reuse:
+  experiment9_config: configs/unified_spatial_benchmark_experiment9_v1.yaml
+  experiment8_config: configs/spatial_features_experiment8_v1.yaml
+  experiment10_config: configs/temporal_features_experiment10_v1.yaml
+
+feature_configurations:
+  H1:      {window: 1, spatial: [], temporal: []}
+  H5:      {window: 5, spatial: [], temporal: []}
+  H5+S+T:  {window: 5, spatial: [S-GEO], temporal: [T-CLOCK, T-GAP], seed_name: H5+S-GEO}
+  # ablations ("flat" representation: one-hot blocks passed unscaled next to the preprocessed S/T block,
+  # window = 0 in MLPFusion; mathematically the same function class as the embedding sum). Each ablation
+  # is compared with a flat reference of the full configuration trained by the same code path.
+  FLAT:H5:          {blocks: [e_t, lags1-4]}
+  FLAT:H5-noCur:    {blocks: [lags1-4]}
+  FLAT:T5:          {blocks: [T5]}
+  FLAT:S+T5:        {blocks: [S-GEO, T5]}
+  FLAT:H5+S+T:      {blocks: [e_t, lags1-4, S-GEO, T5]}
+  FLAT:H5+S+T-noCur: {blocks: [lags1-4, S-GEO, T5]}
+  # T5 = experiment 10 aligned T_5 block (T-CLOCK + T-GAP lags 1..4), identical columns to H5+S+T.
+  # proxy audit: the same flat networks trained to predict the CURRENT class e_t (not y_t) from blocks that
+  # exclude e_t; measures how much current-event information the remaining features carry.
+  PROXY:lags1-4:    {blocks: [lags1-4], target: current}
+  PROXY:S:          {blocks: [S-GEO], target: current}
+  PROXY:T5:         {blocks: [T5], target: current}
+  PROXY:S+T5:       {blocks: [S-GEO, T5], target: current}
+  PROXY:lags+S+T5:  {blocks: [lags1-4, S-GEO, T5], target: current}
+
+# ------------------------------------------------------------------------------------------- arms
+# Class weights (frequency-based, training-only): n_c = class counts of the rows the gradient sees
+# (MLP: fit partition = outer-training minus stopping matches; XGB: outer-training rows, inner fits use their
+# own inner-training rows). w_c = (N / (K n_c))^gamma, then rescaled so that the mean weight over those rows
+# is 1 (sum_i w_{y_i} = N); no cap is needed for gamma <= 1 (max ratio 500^gamma). Validation / final-test labels
+# never enter a weight.
+# Early-stopping / round-selection metric = the arm's own training objective on the stopping (inner-held)
+# rows: weighted NLL for weighted arms, focal loss for the focal arm, NLL otherwise.
+# torch F.cross_entropy(weight=w, reduction="mean") normalises by sum_i w_{y_i} of the batch (not by B);
+# XGBoost uses the weighted SUM (weights mean 1 -> same total hessian mass on average).
+arms:
+  base:      {loss: nll}
+  w0.5:      {loss: nll, class_weight_gamma: 0.5}
+  w1.0:      {loss: nll, class_weight_gamma: 1.0}
+  us0.5:     {loss: nll, undersample_keep: "rho_c = min(1, w_c(gamma=0.5))"}   # majority undersampling, fixed draw
+  focal2:    {loss: focal, focal_gamma: 2.0}
+  wd0:       {loss: nll, weight_decay: 0.0}
+  wd1e-3:    {loss: nll, weight_decay: 1.0e-3}
+  frac0.25:  {loss: nll, train_match_fraction: 0.25}   # fit matches subsampled (match-grouped); stop set unchanged
+  frac0.5:   {loss: nll, train_match_fraction: 0.5}
+seeds:
+  undersample: [20261228, 1]
+  match_subsample: [20261228, 2]
+
+# ------------------------------------------------------------------------------------------- run plan
+plan:
+  MLP:
+    - {arms: [base], configs: [H1, H5, H5+S+T], folds: [0], purpose: reproduction gate (bitwise vs stored)}
+    - {arms: [w0.5, w1.0], configs: [H1, H5, H5+S+T], folds: [0, 1, 2, 3, 4]}
+    - {arms: [us0.5, focal2], configs: [H5+S+T], folds: [0, 1, 2, 3, 4]}
+    - {arms: [wd0, wd1e-3], configs: [H5+S+T], folds: [0, 1, 2, 3, 4]}
+    - {arms: [frac0.25, frac0.5], configs: [H5, H5+S+T], folds: [0, 1, 2, 3, 4]}
+    - {arms: [base], configs: [FLAT:H5, FLAT:H5-noCur, FLAT:T5, FLAT:S+T5, FLAT:H5+S+T, FLAT:H5+S+T-noCur], folds: [0, 1, 2, 3, 4]}
+    - {arms: [base], configs: [PROXY:lags1-4, PROXY:S, PROXY:T5, PROXY:S+T5, PROXY:lags+S+T5], folds: [0, 1, 2, 3, 4]}
+  XGB:
+    - {arms: [base], configs: [H5+S+T], folds: [0], purpose: reproduction gate (bitwise vs stored exp 10)}
+    - {arms: [w0.5, w1.0], configs: [H5+S+T], folds: [0, 1]}
+
+# ------------------------------------------------------------------------------------------- coverage completion
+# (amendment 2026-12-28, registered before the run; no other pilot result had been inspected for this family)
+# ST-MARKOV: experiment 9 SpatialMarkov (hard back-off, n_min 20, alpha by the same nested inner CV, grid
+# [0.01 ... 10]) with the PRODUCT state q = q_ZP * L_T + q_T, where q_ZP = S-DISC-ZP (36 levels) and q_T = the
+# registered experiment-10 T-MARKOV state (H1: t_in_stoppage, 2 levels; H2/H5: bin(Delta tau_{t,1}), 6 levels).
+# Discretised S and T states: NOT the continuous S-GEO / T_w representation (labelled H_w+S-DISC-ZP+T-DISC).
+count_completion:
+  ST-MARKOV: {windows: [1, 2, 5], spatial_state: S-DISC-ZP, temporal_state: experiment-10 T-MARKOV state, folds: [0, 1, 2, 3, 4]}
+
+# ------------------------------------------------------------------------------------------- post-hoc (no training)
+# Decision rules and calibration maps are fitted on the OOF predictions of the OTHER four folds and applied to
+# the evaluated fold (cross-fitting): the evaluated fold's labels never choose a parameter.
+post_hoc:
+  decision_rules:
+    argmax: {}
+    prior_power: {gamma: [0.25, 0.5, 0.75, 1.0]}        # argmax_c p_c / pi_c^gamma, pi = training-fold priors
+    macro_f1_weights: {method: "coordinate ascent over log-weights", grid: "41 points in [-4, 4]", sweeps: 3}
+  calibration:
+    temperature: {}                                       # p ~ softmax(log p / T)
+    bias: {}                                              # p ~ p * exp(b_c), 15 parameters, convex NLL fit
+  prior_correction: "p_corrected ~ q / w_c (weighted arms); q / rho_c (undersampling arm)"
+metrics: [strict_nll, clipped_nll, brier, accuracy, macro_f1, weighted_f1, balanced_accuracy, macro_ap,
+          ece_top15_right, mean_classwise_ece, per-class P/R/F1/AP/NLL, argmax and mean-probability class frequencies]
+uncertainty: "paired match-level bootstrap (B = 1000, seed 7), 304 matches; exploratory, no multiplicity claim"

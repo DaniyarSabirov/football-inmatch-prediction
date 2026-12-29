@@ -1,0 +1,32 @@
+\begin{table}[H]\centering\scriptsize
+\caption{Random forest on all windows and blocks (RF-orig: unsmoothed; RF-mix: prior mixture, $\lambda$ by OOB). $n_0$ = rows with zero true-class probability.}\label{tab:rf}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Cell & $\LL$ & $n_0$ & clipped $\LL$ & mF1 & bAcc & mAP \\\midrule
+RF-mix$|$H1 (stored) & 1.1586 & 0 & 1.1586 & 0.1004 & 0.1188 & 0.1548 \\
+RF-orig$|$H1 (stored) & $\infty$ & 17 & 1.1591 & 0.1004 & 0.1188 & 0.1548 \\
+RF-mix$|$H1+S (stored) & 1.0129 & 0 & 1.0129 & 0.1853 & 0.1760 & 0.2634 \\
+RF-orig$|$H1+S (stored) & $\infty$ & 73 & 1.0151 & 0.1854 & 0.1761 & 0.2634 \\
+RF-mix$|$H1+T (F2) & 1.2372 & 0 & 1.2372 & 0.1084 & 0.1227 & 0.1539 \\
+RF-orig$|$H1+T (F2) & $\infty$ & 86 & 1.2550 & 0.1139 & 0.1260 & 0.1539 \\
+RF-mix$|$H1+S+T (F2) & 1.0161 & 0 & 1.0161 & 0.1823 & 0.1735 & 0.2630 \\
+RF-orig$|$H1+S+T (F2) & $\infty$ & 59 & 1.0178 & 0.1824 & 0.1735 & 0.2630 \\
+RF-mix$|$H2 (stored) & 1.0845 & 0 & 1.0845 & 0.1088 & 0.1251 & 0.1866 \\
+RF-orig$|$H2 (stored) & $\infty$ & 3 & 1.0846 & 0.1088 & 0.1251 & 0.1866 \\
+RF-mix$|$H2+S (stored) & 0.9618 & 0 & 0.9618 & 0.1929 & 0.1805 & 0.2825 \\
+RF-orig$|$H2+S (stored) & $\infty$ & 44 & 0.9630 & 0.1930 & 0.1806 & 0.2825 \\
+RF-mix$|$H2+T (F2) & 1.0672 & 0 & 1.0672 & 0.1163 & 0.1293 & 0.2016 \\
+RF-orig$|$H2+T (F2) & 1.0672 & 0 & 1.0672 & 0.1163 & 0.1293 & 0.2016 \\
+RF-mix$|$H2+S+T (F2) & 0.9588 & 0 & 0.9588 & 0.1927 & 0.1799 & 0.2850 \\
+RF-orig$|$H2+S+T (F2) & $\infty$ & 27 & 0.9595 & 0.1928 & 0.1799 & 0.2850 \\
+RF-mix$|$H5 (stored) & 1.0682 & 0 & 1.0682 & 0.1096 & 0.1256 & 0.2030 \\
+RF-orig$|$H5 (stored) & 1.0682 & 0 & 1.0682 & 0.1096 & 0.1256 & 0.2030 \\
+RF-mix$|$H5+S (stored) & 0.9752 & 0 & 0.9752 & 0.1791 & 0.1696 & 0.2809 \\
+RF-orig$|$H5+S (stored) & $\infty$ & 12 & 0.9754 & 0.1792 & 0.1696 & 0.2809 \\
+RF-mix$|$H5+T (F2) & 1.0491 & 0 & 1.0491 & 0.1162 & 0.1291 & 0.2162 \\
+RF-orig$|$H5+T (F2) & $\infty$ & 2 & 1.0491 & 0.1162 & 0.1291 & 0.2162 \\
+RF-mix$|$H5+S+T (F2) & 0.9683 & 0 & 0.9683 & 0.1813 & 0.1708 & 0.2848 \\
+RF-orig$|$H5+S+T (F2) & $\infty$ & 17 & 0.9686 & 0.1815 & 0.1709 & 0.2848 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\src{results/experiment11\_audit\_behaviour\_imbalance\_2026-12-28/phase2\_v2/phase2\_metrics.csv}
+\end{table}

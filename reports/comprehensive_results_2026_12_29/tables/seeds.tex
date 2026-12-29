@@ -1,0 +1,13 @@
+\begin{table}[H]\centering\scriptsize
+\caption{F5: decision-layer results for three training seeds of MLP$|$H5+S+T (macro-F1 and balanced accuracy).}\label{tab:seeds}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Rule & mF1 s0 & mF1 s1 & mF1 s2 & bAcc s0 & bAcc s1 & bAcc s2 \\\midrule
+R0 argmax & 0.2232 & 0.2210 & 0.2232 & 0.2079 & 0.2056 & 0.2057 \\
+R1 prior-power (macro-F1) & 0.3007 & 0.3004 & 0.3030 & 0.3435 & 0.3463 & 0.3400 \\
+R2 prior-power (balanced acc.) & 0.2352 & 0.2369 & 0.2421 & 0.4319 & 0.4320 & 0.4323 \\
+R3 balanced Bayes (gamma = 1) & 0.2391 & 0.2386 & 0.2421 & 0.4324 & 0.4321 & 0.4323 \\
+R4 class offsets (macro-F1) & 0.3116 & 0.3121 & 0.3125 & 0.3317 & 0.3348 & 0.3327 \\
+\bottomrule\end{tabular}\end{adjustbox}
+\src{results/experiment11\_audit\_behaviour\_imbalance\_2026-12-28/f1\_decision/f1\_seed\_robustness.csv}
+\end{table}

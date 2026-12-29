@@ -1,0 +1,64 @@
+R0,R1,both wrong,corrected,new error,switches
+Pass,Pressure,2363,13233,17403,32999
+Pass,Ball Recovery,5145,5134,7503,17782
+Pass,Dribble,3541,2013,5717,11271
+Pass,Dispossessed,3989,1394,4927,10310
+Carry,Ball Recovery,2459,1465,2266,6190
+Carry,Block,2739,973,2386,6098
+Carry,Duel,2683,704,1726,5113
+Pass,Foul Committed,1785,619,2409,4813
+Pass,Shot,1486,862,2068,4416
+Pass,Miscontrol,1553,628,1715,3896
+Carry,Clearance,1894,667,1255,3816
+Pass,Goal Keeper,942,885,1716,3543
+Pass,Duel,1124,504,945,2573
+Carry,Shot,775,599,1167,2541
+Pass,Block,585,457,810,1852
+Carry,Pressure,614,424,580,1618
+Carry,Interception,722,176,529,1427
+Pressure,Ball Recovery,484,359,469,1312
+Pass,Clearance,490,255,473,1218
+Pressure,Miscontrol,473,245,484,1202
+Pressure,Shot,384,229,416,1029
+Pass,Interception,206,82,211,499
+Pass,Carry,113,191,187,491
+Block,Goal Keeper,158,104,171,433
+Ball Recovery,Clearance,146,93,133,372
+Clearance,Duel,158,99,94,351
+Pass,50/50,170,9,125,304
+Pressure,50/50,126,9,94,229
+Pressure,Clearance,85,38,47,170
+Pressure,Duel,95,21,51,167
+Clearance,Goal Keeper,80,21,41,142
+Ball Recovery,50/50,84,6,45,135
+Pressure,Dribble,48,20,32,100
+Carry,Goal Keeper,56,8,21,85
+Carry,50/50,39,1,19,59
+Duel,Goal Keeper,34,5,20,59
+Pressure,Dispossessed,30,6,17,53
+Carry,Foul Committed,14,5,24,43
+Clearance,Shot,22,4,10,36
+Ball Recovery,Block,18,8,7,33
+Ball Recovery,Shot,9,4,19,32
+Pressure,Foul Committed,18,3,10,31
+Pressure,Interception,11,4,16,31
+Pressure,Block,19,5,2,26
+Carry,Miscontrol,9,0,13,22
+Ball Recovery,Goal Keeper,7,4,6,17
+Block,Shot,6,1,4,11
+Ball Recovery,Duel,5,0,5,10
+Block,Clearance,6,1,1,8
+Dribble,Dispossessed,3,0,2,5
+Clearance,Interception,3,1,1,5
+Clearance,Miscontrol,0,1,2,3
+Carry,Dispossessed,1,0,2,3
+Shot,Dispossessed,2,0,0,2
+Carry,Dribble,1,0,1,2
+Shot,Goal Keeper,2,0,0,2
+Dribble,Shot,1,1,0,2
+Dribble,Foul Committed,0,0,1,1
+Ball Recovery,Dispossessed,1,0,0,1
+Block,Miscontrol,0,0,1,1
+Block,Duel,0,1,0,1
+Block,Interception,1,0,0,1
+Ball Recovery,Interception,0,1,0,1

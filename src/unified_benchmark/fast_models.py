@@ -6,7 +6,7 @@ column k is always class k (no label encoder anywhere).
 
 Empirical Frequency  p_k = (N_k + a) / (N + K a), a = 1 (canonical baseline; no input).
 
-Markov Chain (order w-1, back-off). For context length j = w, w-1, ..., 2 the context is the
+Markov Chain (back-off chain of maximum order w; errata 2026-12-28 D6). For context length j = w, w-1, ..., 2 the context is the
 suffix (e_{t-j+1}, ..., e_t) of the window; the longest context with at least ``min_count``
 training rows is used with additive smoothing
 
